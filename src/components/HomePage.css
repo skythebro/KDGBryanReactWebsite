@@ -1,0 +1,23 @@
+.homepage-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+@media (max-width: 983px) {
+    .homepage-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .homepage-container > div {
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+}
+
+.custom-carousel {
+
+    min-width: 500px;
+    width: 100%;
+    max-width: 600px;
+}

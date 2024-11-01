@@ -1,0 +1,267 @@
+{
+  "departments": [
+    {
+      "id": 1,
+      "name": "Cardiology",
+      "desc": "Heart-related treatments",
+      "image": "images/departments/cardiology.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Neurology",
+      "desc": "Brain and nervous system treatments",
+      "image": "images/departments/neurology.jpeg"
+    }
+  ],
+  "rooms": [
+    {
+      "id": 1,
+      "name": "Room 101",
+      "type": "basis",
+      "coordinates": {
+        "x": 50,
+        "y": 100,
+        "width": 100,
+        "height": 120
+      },
+      "departmentId": 1,
+      "patientId": 1
+    },
+    {
+      "id": 2,
+      "name": "Room 102",
+      "type": "luxe",
+      "coordinates": {
+        "x": 200,
+        "y": 100,
+        "width": 120,
+        "height": 140
+      },
+      "departmentId": 1,
+      "patientId": 2
+    },
+    {
+      "id": 3,
+      "name": "Room 201",
+      "type": "luxe",
+      "coordinates": {
+        "x": 50,
+        "y": 50,
+        "width": 200,
+        "height": 200
+      },
+      "departmentId": 2,
+      "patientId": 3
+    },
+    {
+      "id": 4,
+      "name": "Room 202",
+      "type": "luxe",
+      "coordinates": {
+        "x": 50,
+        "y": 260,
+        "width": 200,
+        "height": 200
+      },
+      "departmentId": 2
+    },
+    {
+      "id": 5,
+      "name": "Room 203",
+      "type": "basis",
+      "coordinates": {
+        "x": 400,
+        "y": 50,
+        "width": 140,
+        "height": 160
+      },
+      "departmentId": 2
+    },
+    {
+      "id": 6,
+      "name": "Room 204",
+      "type": "basis",
+      "coordinates": {
+        "x": 400,
+        "y": 220,
+        "width": 140,
+        "height": 160
+      },
+      "departmentId": 2
+    },
+    {
+      "id": 7,
+      "name": "Room 205",
+      "type": "basis",
+      "coordinates": {
+        "x": 400,
+        "y": 390,
+        "width": 140,
+        "height": 160
+      },
+      "departmentId": 2
+    },
+    {
+      "id": 8,
+      "name": "Room 206",
+      "type": "basis",
+      "coordinates": {
+        "x": 550,
+        "y": 390,
+        "width": 140,
+        "height": 160
+      },
+      "departmentId": 2
+    },
+    {
+      "id": 9,
+      "name": "Room 207",
+      "type": "basis",
+      "coordinates": {
+        "x": 550,
+        "y": 220,
+        "width": 140,
+        "height": 160
+      },
+      "departmentId": 2
+    },
+    {
+      "id": 10,
+      "name": "Room 208",
+      "type": "basis",
+      "coordinates": {
+        "x": 550,
+        "y": 50,
+        "width": 140,
+        "height": 160
+      },
+      "departmentId": 2,
+      "patientId": 4
+    },
+    {
+      "id": 11,
+      "name": "Room 209",
+      "type": "luxe",
+      "coordinates": {
+        "x": 850,
+        "y": 50,
+        "width": 200,
+        "height": 200
+      },
+      "departmentId": 2
+    },
+    {
+      "id": 12,
+      "name": "Room 210",
+      "type": "luxe",
+      "coordinates": {
+        "x": 850,
+        "y": 260,
+        "width": 200,
+        "height": 200
+      },
+      "departmentId": 2
+    }
+  ],
+  "patients": [
+    {
+      "id": 1,
+      "voornaam": "John",
+      "naam": "Doe",
+      "rijksregisternummer": "12.34.56.789.01",
+      "geboortedatum": "1980-01-01T00:00:00.000Z",
+      "geslacht": "man",
+      "voorkeurVoeding": "standaard",
+      "redenVanOpname": "Heart surgery"
+    },
+    {
+      "id": 2,
+      "voornaam": "Jane",
+      "naam": "Smith",
+      "rijksregisternummer": "23.45.67.890.12",
+      "geboortedatum": "1990-02-02T00:00:00.000Z",
+      "geslacht": "vrouw",
+      "voorkeurVoeding": "vegetarisch",
+      "redenVanOpname": "Arrhythmia"
+    },
+    {
+      "id": 3,
+      "voornaam": "Alice",
+      "naam": "Johnson",
+      "rijksregisternummer": "34.56.78.901.23",
+      "geboortedatum": "1975-03-03T00:00:00.000Z",
+      "geslacht": "vrouw",
+      "voorkeurVoeding": "suikervrij",
+      "redenVanOpname": "Stroke"
+    },
+    {
+      "id": 4,
+      "voornaam": "Bob",
+      "naam": "Brown",
+      "rijksregisternummer": "45.67.89.012.34",
+      "geboortedatum": "1965-04-04T00:00:00.000Z",
+      "geslacht": "man",
+      "voorkeurVoeding": "standaard",
+      "redenVanOpname": "Epilepsy"
+    }
+  ],
+  "medications": [
+    {
+      "id": 1,
+      "patientId": 1,
+      "type": "Aspirin",
+      "hoeveelheid": 100,
+      "dagelijksTijdstipVanToediening": "08:00",
+      "reden": "Pain relief",
+      "laatstEffectiefToegediend": "2023-10-01T08:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "patientId": 1,
+      "type": "Aspirin",
+      "hoeveelheid": 100,
+      "dagelijksTijdstipVanToediening": "18:00",
+      "reden": "Pain relief",
+      "laatstEffectiefToegediend": "2023-10-01T18:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "patientId": 1,
+      "type": "Beta Blocker",
+      "hoeveelheid": 50,
+      "dagelijksTijdstipVanToediening": "12:00",
+      "reden": "Blood pressure control"
+    },
+    {
+      "id": 4,
+      "patientId": 2,
+      "type": "Amiodarone",
+      "hoeveelheid": 200,
+      "dagelijksTijdstipVanToediening": "09:00",
+      "reden": "Heart rhythm control"
+    },
+    {
+      "id": 5,
+      "type": "Clopidogrel",
+      "hoeveelheid": 75,
+      "dagelijksTijdstipVanToediening": "10:00",
+      "reden": "Blood thinner"
+    },
+    {
+      "id": 6,
+      "patientId": 4,
+      "type": "Levetiracetam",
+      "hoeveelheid": 500,
+      "dagelijksTijdstipVanToediening": "11:00",
+      "reden": "Seizure control"
+    },
+    {
+      "id": 7,
+      "patientId": 4,
+      "type": "Lamotrigine",
+      "hoeveelheid": 100,
+      "dagelijksTijdstipVanToediening": "18:00",
+      "reden": "Seizure control"
+    }
+  ]
+}

@@ -1,35 +1,62 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import {useState} from 'react'
+import {ThemeProvider} from "@emotion/react";
+import CssBaseline from '@mui/material/CssBaseline';
+import UserContextProvider from "./context/UserContextProvider.tsx";
+import {Header} from "./components/nav/Header.tsx";
 import './App.css'
+import axios from "axios";
+import {BrowserRouter, Route, Routes} from "react-router-dom";
+import {darkTheme, lightTheme} from './styles/theme';
+import HomePage from "./components/HomePage.tsx";
+import Departments from "./components/department/Departments.tsx";
+import DepartmentDetail from "./components/department/DepartmentDetail.tsx";
+import DataContextProvider from "./context/DataContextProvider.tsx";
+
+
+axios.defaults.baseURL = import.meta.env.VITE_BACKEND_URL
 
 function App() {
-  const [count, setCount] = useState(0)
+    const [darkMode, setDarkMode] = useState(false);
+    const [drawerOpen, setDrawerOpen] = useState(false);
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    const toggleDarkMode = () => {
+        setDarkMode(!darkMode);
+    };
+
+    const handleDrawerToggle = () => {
+        setDrawerOpen(!drawerOpen);
+    };
+
+    return (
+        <>
+            <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
+                <CssBaseline/>
+                <UserContextProvider>
+                    <DataContextProvider>
+                        <BrowserRouter>
+                            <Header isOpen={drawerOpen}
+                                    onClose={() => setDrawerOpen(false)}
+                                    onOpenDrawer={handleDrawerToggle}
+                                    toggleDarkMode={toggleDarkMode}
+                                    darkMode={darkMode}/>
+                            <main className="mb-5" style={{marginLeft: '40px', marginRight: '40px'}}>
+                                <Routes>
+                                    <Route path="/" element={<HomePage/>}/>
+                                    <Route path="/departments" element={<Departments/>}/>
+                                    <Route
+                                        path="/departments/:id"
+                                        element={<DepartmentDetail/>}
+                                    />
+                                    {/*<Route path="/settings" element={<Settings/>}/>*/}
+                                </Routes>
+                            </main>
+                        </BrowserRouter>
+                    </DataContextProvider>
+                    {/*<Footer/>*/}
+                </UserContextProvider>
+            </ThemeProvider>
+        </>
+    )
 }
 
 export default App
