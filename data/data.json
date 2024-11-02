@@ -17,12 +17,12 @@
     {
       "id": 1,
       "name": "Room 101",
-      "type": "basis",
+      "type": "luxe",
       "coordinates": {
         "x": 50,
-        "y": 100,
-        "width": 100,
-        "height": 120
+        "y": 50,
+        "width": 200,
+        "height": 200
       },
       "departmentId": 1,
       "patientId": 1
@@ -32,10 +32,10 @@
       "name": "Room 102",
       "type": "luxe",
       "coordinates": {
-        "x": 200,
-        "y": 100,
-        "width": 120,
-        "height": 140
+        "x": 50,
+        "y": 260,
+        "width": 200,
+        "height": 200
       },
       "departmentId": 1,
       "patientId": 2
@@ -166,43 +166,67 @@
   "patients": [
     {
       "id": 1,
-      "voornaam": "John",
-      "naam": "Doe",
+      "roomId": 1,
+      "gebruikersnaam": "JefTheGreat",
+      "voornaam": "Jef",
+      "naam": "Jefke",
+      "email": "JefTheGreat@gmail.com",
+      "telefoonnummer": "04824586439",
+      "adres": "Jefstraat 1, 1000 Jefstad",
       "rijksregisternummer": "12.34.56.789.01",
       "geboortedatum": "1980-01-01T00:00:00.000Z",
       "geslacht": "man",
       "voorkeurVoeding": "standaard",
-      "redenVanOpname": "Heart surgery"
+      "redenVanOpname": "Heart surgery",
+      "hulpNodig": true
     },
     {
       "id": 2,
+      "roomId": 2,
+      "gebruikersnaam": "JaneSmith",
       "voornaam": "Jane",
       "naam": "Smith",
+      "email": "JaneSmith@gmail.com",
+      "telefoonnummer": "04894422859",
+      "adres": "JaneStreet 2, 2000 Janestad",
       "rijksregisternummer": "23.45.67.890.12",
       "geboortedatum": "1990-02-02T00:00:00.000Z",
       "geslacht": "vrouw",
       "voorkeurVoeding": "vegetarisch",
-      "redenVanOpname": "Arrhythmia"
+      "redenVanOpname": "Arrhythmia",
+      "hulpNodig": false
     },
     {
       "id": 3,
+      "roomId": 3,
+      "gebruikersnaam": "AliceJ",
       "voornaam": "Alice",
       "naam": "Johnson",
+      "email": "AliceJ@gmail.com",
+      "telefoonnummer": "04792429809",
+      "adres": "AliceStreet 3, 3000 Alicetown",
       "rijksregisternummer": "34.56.78.901.23",
       "geboortedatum": "1975-03-03T00:00:00.000Z",
       "geslacht": "vrouw",
       "voorkeurVoeding": "suikervrij",
-      "redenVanOpname": "Stroke"
+      "redenVanOpname": "Stroke",
+      "hulpNodig": false
     },
     {
       "id": 4,
+      "roomId": 10,
+      "gebruikersnaam": "BobBr",
       "voornaam": "Bob",
       "naam": "Brown",
+      "email": "BobBr@gmail.com",
+      "telefoonnummer": "04763429809",
+      "adres": "BobStreet 4, 4000 Bobtown",
       "rijksregisternummer": "45.67.89.012.34",
       "geboortedatum": "1965-04-04T00:00:00.000Z",
       "geslacht": "man",
       "voorkeurVoeding": "standaard",
-      "redenVanOpname": "Epilepsy"
+      "redenVanOpname": "Epilepsy",
+      "hulpNodig": true
     }
   ],
   "medications": [

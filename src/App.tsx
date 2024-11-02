@@ -11,6 +11,7 @@ import HomePage from "./components/HomePage.tsx";
 import Departments from "./components/department/Departments.tsx";
 import DepartmentDetail from "./components/department/DepartmentDetail.tsx";
 import DataContextProvider from "./context/DataContextProvider.tsx";
+import ProfilePage from "./components/ProfilePage.tsx";
 
 
 axios.defaults.baseURL = import.meta.env.VITE_BACKEND_URL
@@ -47,6 +48,8 @@ function App() {
                                         path="/departments/:id"
                                         element={<DepartmentDetail/>}
                                     />
+                                    <Route path="/profile" element={<ProfilePage/>}/>
+
                                     {/*<Route path="/settings" element={<Settings/>}/>*/}
                                 </Routes>
                             </main>

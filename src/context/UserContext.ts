@@ -1,7 +1,9 @@
 import {createContext} from 'react';
 
 export interface User {
-    username: string;
+    userName: string;
+    firstName: string;
+    lastName: string;
     role: 'patient' | 'nurse' | 'doctor' | null;
 }
 

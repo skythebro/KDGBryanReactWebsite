@@ -1,40 +1,113 @@
-import {ReactElement, useEffect, useState} from 'react';
-import {Department} from '../model/Department';
-import {Room} from '../model/Room';
+import {ReactElement} from 'react';
+import {getDepartmentById, getDepartments} from '../services/DepartmentsService';
+import {getRooms, getRoomsByDepartmentId} from '../services/RoomsService';
+import {getMedications, getMedicationsByPatientId} from '../services/MedicationsService';
+import {getPatientByNameAndUsername, getPatients, getPatientsByRoomId} from '../services/PatientsService';
 import DataContext from './DataContext';
-import {getDepartments} from '../services/DepartmentsService';
-import {getRooms} from '../services/RoomsService';
+import {Department} from '../model/Department';
+import {Patient} from '../model/Patient';
 
 interface IWithChildren {
     children: ReactElement | ReactElement[];
 }
 
 export default function DataContextProvider({children}: IWithChildren) {
-    const [departments, setDepartments] = useState<Department[]>([]);
-    const [rooms, setRooms] = useState<Room[]>([]);
-
-    const fetchData = async () => {
+    const fetchDepartments = async () => {
         try {
-            const departments = await getDepartments();
-            setDepartments(departments);
-            const rooms = await getRooms();
-            setRooms(rooms);
+            return await getDepartments();
         } catch (error) {
-            console.error('Error fetching data:', error);
+            console.error('Error fetching departments:', error);
+            return [];
         }
     };
 
-    useEffect(() => {
-        fetchData();
-    }, []);
+    const fetchDepartmentById = async (id: number) => {
+        try {
+            return await getDepartmentById(id);
+        } catch (error) {
+            console.error('Error fetching department by id:', error);
+            return {} as Department;
+        }
+    };
 
-    const triggerFetch = () => {
-        fetchData();
+    const fetchRooms = async () => {
+        try {
+            return await getRooms();
+        } catch (error) {
+            console.error('Error fetching rooms:', error);
+            return [];
+        }
+    };
+
+    const fetchRoomsByDepartmentId = async (departmentId: number) => {
+        try {
+            return await getRoomsByDepartmentId(departmentId);
+        } catch (error) {
+            console.error('Error fetching rooms by department id:', error);
+            return [];
+        }
+    };
+
+    const fetchMedications = async () => {
+        try {
+            return await getMedications();
+        } catch (error) {
+            console.error('Error fetching medications:', error);
+            return [];
+        }
+    };
+
+    const fetchMedicationsByPatientId = async (patientId: number) => {
+        try {
+            return await getMedicationsByPatientId(patientId);
+        } catch (error) {
+            console.error('Error fetching medications by patient id:', error);
+            return [];
+        }
+    };
+
+    const fetchPatients = async () => {
+        try {
+            return await getPatients();
+        } catch (error) {
+            console.error('Error fetching patients:', error);
+            return [];
+        }
+    };
+
+    const fetchPatientsByRoomId = async (roomId: number) => {
+        try {
+            return await getPatientsByRoomId(roomId);
+        } catch (error) {
+            console.error('Error fetching patient by room id:', error);
+            return [];
+        }
+    };
+
+    const fetchPatientByNameAndUsername = async (firstName: string, lastName: string, userName: string): Promise<Patient[]> => {
+        try {
+            return await getPatientByNameAndUsername(firstName, lastName, userName);
+        } catch (error) {
+            console.error('Error fetching patient by name:', error);
+            return [];
+        }
     };
 
     return (
-        <DataContext.Provider value={{departments, rooms, triggerFetch}}>
+        <DataContext.Provider value={{
+            fetchDepartments,
+            fetchDepartmentById,
+            fetchRooms,
+            fetchRoomsByDepartmentId,
+            fetchMedications,
+            fetchMedicationsByPatientId,
+            fetchPatients,
+            fetchPatientsByRoomId,
+            fetchPatientByNameAndUsername
+        }}>
             {children}
         </DataContext.Provider>
     );
-};
+}
+
+export {DataContext};

@@ -22,7 +22,6 @@ export default function useMenuItems() {
 
     const toggleDarkMode = () => {
         setDarkMode(!darkMode);
-        // Add functionality to toggle light/dark mode here
     };
 
     const menuItems: MenuItem[] = [
@@ -39,38 +38,50 @@ export default function useMenuItems() {
     ];
 
     if (user) {
+        if (user.role === "patient") {
+            menuItems.push(
+                {
+                    label: user.userName,
+                    link: "/profile",
+                    icon: <PatientIcon/>,
+                }
+            );
+        } else {
+            menuItems.push(
+                {
+                    label: user.userName,
+                    link: "/",
+                    icon: <StaffIcon/>,
+                },
+            );
+        }
         menuItems.push(
             {
-                label: user.username,
-                link: "/profile",
-                icon: <PatientIcon/>,
-            },
-            {
                 label: "Log Out",
-                link: "#",
+                link: "/",
                 icon: <LogoutIcon/>,
                 onClick: logout,
             }
-        );
+        )
     } else {
         menuItems.push(
             {
                 label: "Log in as Patient",
                 link: "#",
                 icon: <PatientIcon/>,
-                onClick: () => login({username: "Jef Jefke", role: "patient"}),
+                onClick: () => login({userName: "JefTheGreat", firstName: "Jef", lastName: "Jefke", role: "patient"}),
             },
             {
                 label: "Log in as Nurse",
                 link: "#",
                 icon: <StaffIcon/>,
-                onClick: () => login({username: "Kate", role: "nurse"}),
+                onClick: () => login({userName: "Kate", firstName: "Kate", lastName: "Katerson", role: "nurse"}),
             },
             {
                 label: "Log in as Doctor",
                 link: "#",
                 icon: <DoctorIcon/>,
-                onClick: () => login({username: "Mike", role: "doctor"}),
+                onClick: () => login({userName: "Mike", firstName: "Mike", lastName: "Mikerson", role: "doctor"}),
             }
         );
     }

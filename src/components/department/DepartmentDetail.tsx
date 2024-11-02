@@ -1,9 +1,11 @@
-import React, {useContext, useEffect, useRef, useState} from 'react';
+import React, {useCallback, useContext, useEffect, useRef, useState} from 'react';
 import {useParams} from 'react-router-dom';
 import {Alert, CircularProgress, FormControlLabel, Switch, useTheme} from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import RoomCard from './RoomCard';
 import MapRoom from "./MapRoom.tsx";
+import {Department} from '../../model/Department.ts';
+import {Room} from '../../model/Room.ts';
 import DataContext from "../../context/DataContext.tsx";
 import './DepartmentDetail.css'; // Import the CSS file
 
@@ -12,45 +14,54 @@ const DepartmentDetail: React.FC = () => {
     const theme = useTheme();
     const dataContext = useContext(DataContext);
     const [isMapView, setMapView] = useState(false);
+    const [department, setDepartment] = useState<Department | null>(null);
+    const [rooms, setRooms] = useState<Room[]>([]);
     const pollingRef = useRef<number | null>(null);
 
+    const fetchDepartmentAndRooms = async () => {
+        if (dataContext && id) {
+            const departmentData = await dataContext.fetchDepartmentById(parseInt(id));
+            setDepartment(departmentData);
+            const roomsData = await dataContext.fetchRoomsByDepartmentId(parseInt(id));
+            setRooms(roomsData);
+        }
+    };
+
+    const memoizedFetchDepartmentAndRooms = useCallback(fetchDepartmentAndRooms, [dataContext, id]);
     useEffect(() => {
         if (dataContext) {
             const startPolling = () => {
-                pollingRef.current = setInterval(() => {
-                    dataContext.triggerFetch();
-                }, 30000); // Poll every 30 seconds
+                if (pollingRef.current === null) { // Only start polling if it hasn't started yet
+                    pollingRef.current = window.setInterval(() => {
+                        memoizedFetchDepartmentAndRooms();
+                    }, 30000); // Poll every 30 seconds
+                }
             };
+
+            memoizedFetchDepartmentAndRooms();
             startPolling();
 
             return () => {
                 if (pollingRef.current !== null) {
                     clearInterval(pollingRef.current);
+                    pollingRef.current = null;
                 }
             };
         }
-    }, [dataContext]);
-
-    if (!dataContext) {
-        return <CircularProgress color="secondary" size="6rem"/>;
-    }
+    }, [dataContext, memoizedFetchDepartmentAndRooms, id]);
 
     if (id) {
-        const {departments, rooms} = dataContext;
-        if (!departments || !rooms) {
+        if (!department || !rooms) {
             return <CircularProgress color="secondary" size="6rem"/>;
         }
 
-        const department = departments.find((dept) => dept.id === parseInt(id));
-        const departmentRooms = rooms.filter((room) => room.departmentId === parseInt(id));
-
         return (
             <div>
-                <h1>Department {department?.name}</h1>
-                <p>{department?.desc}</p>
+                <h1>Department {department.name}</h1>
+                <p>{department.desc}</p>
                 <div
                     style={{
-                        backgroundImage: `url(${import.meta.env.VITE_PUBLIC_URL}/${department?.image})`,
+                        backgroundImage: `url(${import.meta.env.VITE_PUBLIC_URL}/${department.image})`,
                         backgroundSize: 'cover',
                         backgroundPosition: 'center',
                         width: '100%',
@@ -63,14 +74,14 @@ const DepartmentDetail: React.FC = () => {
                 />
                 {isMapView ? (
                     <div style={{backgroundColor: theme.palette.primary.dark}} className="hospital-plan">
-                        {departmentRooms?.map((room) => (
+                        {rooms.map((room) => (
                             <MapRoom key={room.id} room={room} className="room"/>
                         ))}
                     </div>
                 ) : (
                     <Grid container spacing={{xs: 2, md: 3}} columns={{xs: 4, sm: 8, md: 12}}
                           style={{marginTop: '20px', marginBottom: '20px'}}>
-                        {departmentRooms?.map((room) => (
+                        {rooms.map((room) => (
                             <Grid key={room.id} size={{xs: 2, sm: 4, md: 4}}>
                                 <RoomCard room={room}/>
                             </Grid>

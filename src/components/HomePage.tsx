@@ -17,7 +17,7 @@ const HomePage: React.FC = () => {
     return (
         <div className="homepage-container" style={{marginTop: '50px', marginBottom: '50px'}}>
             <div style={{flex: 1, marginRight: '200px'}}>
-                <h1>Welcome{user ? `, ${user.username}` : ''}!</h1>
+                <h1>Welcome{user ? `, ${user.userName}` : ''}!</h1>
                 <div>
                     {user ? (
                         user.role === 'patient' ? <PatientContent/> : <GeneralContent/>
