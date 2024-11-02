@@ -5,7 +5,7 @@ import PatientIcon from "@mui/icons-material/Person";
 import StaffIcon from "@mui/icons-material/Group";
 import DoctorIcon from "@mui/icons-material/LocalHospital";
 import LogoutIcon from "@mui/icons-material/Logout";
-
+import ListIcon from "@mui/icons-material/List";
 
 import {useUser} from "../context/UseUser.tsx";
 
@@ -48,6 +48,11 @@ export default function useMenuItems() {
             );
         } else {
             menuItems.push(
+                {
+                    label: "Patient List",
+                    link: "/patients",
+                    icon: <ListIcon/>,
+                },
                 {
                     label: user.userName,
                     link: "/",

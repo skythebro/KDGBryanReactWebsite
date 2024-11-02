@@ -6,8 +6,8 @@ import {Medication} from "../../model/Medication";
 import {useUser} from "../../context/UseUser";
 import DataContext from "../../context/DataContext";
 import {useNavigate} from 'react-router-dom';
-import {handleHelpStatusReset} from "./utils/handleHelpStatusReset";
-import {getUrgencyColor} from "./utils/getUrgencyColor";
+import {handleHelpStatusReset} from "../utils/HandleHelpStatusReset.ts";
+import {getSharedLogic} from '../utils/RoomUtils.ts';
 
 interface RoomCardProps {
     room: Room;
@@ -31,19 +31,14 @@ const RoomCard: React.FC<RoomCardProps> = ({room, patient, medications = []}) =>
         isNurseOrDoctor = user.role === 'nurse' || user.role === 'doctor';
     }
 
-    const handleViewProfile = () => {
-        navigate(`/profile/${patient?.id}`);
-    };
-
-    const medicationTimes = medications.map(med => med.dagelijksTijdstipVanToediening);
-    let urgencyColor = 'green';
-    if (user && isNurseOrDoctor) {
-        urgencyColor = medications.length > 0 ? getUrgencyColor(medicationTimes) : 'green';
-    }
-
-    const borderColor = !user || !isNurseOrDoctor
-        ? room.patientId ? 'orange' : 'green'
-        : patientNeedsHelp && isNurseOrDoctor ? 'red' : room.patientId ? urgencyColor : 'green';
+    const {handleViewProfile, borderColor} = getSharedLogic({
+        user,
+        patient,
+        room,
+        medications,
+        patientNeedsHelp,
+        navigate
+    });
 
     return (
         <div style={{
@@ -53,7 +48,7 @@ const RoomCard: React.FC<RoomCardProps> = ({room, patient, medications = []}) =>
             borderRadius: '10px'
         }}>
             <Card sx={{
-                backgroundColor: theme => theme.palette.background.default,
+                backgroundColor: theme.palette.background.default,
                 position: 'relative',
                 height: '100%'
             }}>

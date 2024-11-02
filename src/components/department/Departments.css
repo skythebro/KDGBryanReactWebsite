@@ -31,3 +31,21 @@
     height: auto;
     border-radius: 8px 8px 0 0;
 }
+
+.main-content {
+    margin-left: 40px;
+    margin-right: 40px;
+}
+
+@media (max-width: 1200px) {
+    .main-content {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 983px) {
+    main {
+        margin-top: 80px;
+    }
+}

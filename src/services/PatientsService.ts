@@ -42,3 +42,15 @@ export const updatePatientHelpStatusByUserName = async (userName: string, helpNe
 export const updatePatientHelpStatusById = async (patientId: number, helpNeeded: boolean): Promise<Patient> => {
     return await axios.patch<Patient>(`/patients/${patientId}`, {hulpNodig: helpNeeded}).then((res) => res.data);
 };
+
+export const updatePatient = async (patient: Patient): Promise<Patient> => {
+    return await axios.put<Patient>(`/patients/${patient.id}`, patient).then((res) => res.data);
+};
+
+export const addPatient = async (patient: Patient): Promise<Patient> => {
+    return await axios.post<Patient>("/patients", patient).then((res) => res.data);
+}
+
+export const removePatient = async (patientId: number) => {
+    return await axios.delete(`/patients/${patientId}`);
+}

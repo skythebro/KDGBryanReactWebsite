@@ -1,6 +1,12 @@
 import {ReactElement} from 'react';
 import {getDepartmentById, getDepartments} from '../services/DepartmentsService';
-import {getRoomByPatientId, getRooms, getRoomsByDepartmentId} from '../services/RoomsService';
+import {
+    addPatientToRoom,
+    getRoomByPatientId,
+    getRooms,
+    getRoomsByDepartmentId,
+    removePatientFromRoom
+} from '../services/RoomsService';
 import {
     getMedications,
     getMedicationsByPatientId,
@@ -8,10 +14,13 @@ import {
     updateMedicationAdministered
 } from '../services/MedicationsService';
 import {
+    addPatient,
     getPatientById,
     getPatientByNameAndUsername,
     getPatients,
     getPatientsByRoomId,
+    removePatient,
+    updatePatient,
     updatePatientHelpStatusById,
     updatePatientHelpStatusByUserName
 } from '../services/PatientsService';
@@ -133,15 +142,6 @@ export default function DataContextProvider({children}: IWithChildren) {
         }
     };
 
-    const fetchPatientById = async (patientId: number): Promise<Patient> => {
-        try {
-            return await getPatientById(patientId);
-        } catch (error) {
-            console.error('Error fetching patient by name:', error);
-            return {} as Patient;
-        }
-    };
-
     const fetchUpdatePatientHelpStatusByUserName = async (userName: string, helpNeeded: boolean): Promise<Patient> => {
         try {
             return await updatePatientHelpStatusByUserName(userName, helpNeeded);
@@ -160,6 +160,57 @@ export default function DataContextProvider({children}: IWithChildren) {
         }
     }
 
+    const fetchUpdatePatient = async (patient: Patient): Promise<Patient> => {
+        try {
+            return await updatePatient(patient);
+        } catch (error) {
+            console.error('Error updating patient:', error);
+            return {} as Patient;
+        }
+    }
+
+    const fetchPatientById = async (patientId: number): Promise<Patient> => {
+        try {
+            return await getPatientById(patientId);
+        } catch (error) {
+            console.error('Error fetching patient by name:', error);
+            return {} as Patient;
+        }
+    };
+
+    const fetchRemovePatient = async (patientId: number): Promise<void> => {
+        try {
+            await removePatient(patientId);
+        } catch (error) {
+            console.error('Error removing patient:', error);
+        }
+    }
+
+    const fetchRemovePatientFromRoom = async (patientId: number): Promise<void> => {
+        try {
+            await removePatientFromRoom(patientId);
+        } catch (error) {
+            console.error('Error removing patient from room:', error);
+        }
+    }
+
+    const fetchAddPatientToRoom = async (patientId: number, roomId: number): Promise<void> => {
+        try {
+            await addPatientToRoom(patientId, roomId);
+        } catch (error) {
+            console.error('Error adding patient to room:', error);
+        }
+    }
+
+    const fetchAddPatient = async (patient: Patient): Promise<Patient> => {
+        try {
+            return await addPatient(patient);
+        } catch (error) {
+            console.error('Error adding patient:', error);
+            return {} as Patient;
+        }
+    };
+
     return (
         <DataContext.Provider value={{
             fetchDepartments,
@@ -176,7 +227,12 @@ export default function DataContextProvider({children}: IWithChildren) {
             fetchPatientByNameAndUsername,
             fetchUpdatePatientHelpStatusByUserName,
             fetchUpdatePatientHelpStatusById,
-            fetchPatientById
+            fetchUpdatePatient,
+            fetchPatientById,
+            fetchRemovePatient,
+            fetchRemovePatientFromRoom,
+            fetchAddPatientToRoom,
+            fetchAddPatient
         }}>
             {children}
         </DataContext.Provider>

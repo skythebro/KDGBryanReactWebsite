@@ -20,7 +20,11 @@ export interface DataContextProps {
     fetchUpdatePatientHelpStatusByUserName: (userName: string, helpNeeded: boolean) => Promise<Patient>;
     fetchUpdatePatientHelpStatusById: (patientId: number, helpNeeded: boolean) => Promise<Patient>;
     fetchPatientById: (patientId: number) => Promise<Patient>;
-
+    fetchUpdatePatient: (patient: Patient) => Promise<Patient>;
+    fetchRemovePatient: (patientId: number) => Promise<void>;
+    fetchRemovePatientFromRoom: (patientId: number) => Promise<void>;
+    fetchAddPatientToRoom: (patientId: number, roomId: number) => Promise<void>;
+    fetchAddPatient: (patient: Patient) => Promise<Patient>;
 }
 
 const DataContext = createContext<DataContextProps>({
@@ -40,7 +44,15 @@ const DataContext = createContext<DataContextProps>({
     fetchPatientByNameAndUsername: async () => ({} as Patient),
     fetchUpdatePatientHelpStatusByUserName: async () => ({} as Patient),
     fetchUpdatePatientHelpStatusById: async () => ({} as Patient),
-    fetchPatientById: async () => ({} as Patient)
+    fetchPatientById: async () => ({} as Patient),
+    fetchUpdatePatient: async () => ({} as Patient),
+    fetchRemovePatient: async () => {
+    },
+    fetchRemovePatientFromRoom: async () => {
+    },
+    fetchAddPatientToRoom: async () => {
+    },
+    fetchAddPatient: async () => ({} as Patient),
 });
 
 export default DataContext;

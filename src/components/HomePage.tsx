@@ -25,8 +25,8 @@ const HomePage: React.FC = () => {
     useEffect(() => {
         if (user && user.role === 'patient') {
             dataContext.fetchPatientByNameAndUsername(user.firstName, user.lastName, user.userName).then(patient => {
-                if (patient[0]) {
-                    setNeedsHelp(patient[0]?.hulpNodig);
+                if (patient) {
+                    setNeedsHelp(patient?.hulpNodig);
                 }
             });
         }

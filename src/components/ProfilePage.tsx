@@ -82,6 +82,11 @@ const ProfilePage: React.FC = () => {
         }
     };
 
+    const handleSavePatient = async (updatedPatient: Patient) => {
+        await dataContext.fetchUpdatePatient(updatedPatient);
+        setPatient(updatedPatient);
+    };
+
     if (error) {
         return <Alert sx={{marginTop: '70px'}} severity="error">An error occurred no user found or no patient found. If
             you think this is not
@@ -97,7 +102,7 @@ const ProfilePage: React.FC = () => {
             <Typography variant="h4">
                 {user && (user.role === 'nurse' || user.role === 'doctor') ? room?.name : 'Medical Profile'}
             </Typography>
-            <PatientCard patient={patient}/>
+            <PatientCard patient={patient} onSave={handleSavePatient}/>
             <Typography variant="h5" style={{margin: '20px 0'}}>Medications</Typography>
             {medications.length > 0 ? (
                 <div style={{display: 'flex', flexWrap: 'wrap', gap: '30px'}}>

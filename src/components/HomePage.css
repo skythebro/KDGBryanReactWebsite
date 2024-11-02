@@ -21,3 +21,15 @@
     width: 100%;
     max-width: 600px;
 }
+
+.main-content {
+    margin-left: 40px;
+    margin-right: 40px;
+}
+
+@media (max-width: 800px) {
+    .main-content {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}

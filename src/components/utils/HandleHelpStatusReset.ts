@@ -1,6 +1,6 @@
-import {Patient} from "../../../model/Patient.ts";
-import {User} from "../../../context/UserContext.ts";
-import {DataContextProps} from "../../../context/DataContext"; // Import the correct type
+import {Patient} from "../../model/Patient.ts";
+import {User} from "../../context/UserContext.ts";
+import {DataContextProps} from "../../context/DataContext.tsx"; // Import the correct type
 
 export const handleHelpStatusReset = async (
     patient: Patient | null,
