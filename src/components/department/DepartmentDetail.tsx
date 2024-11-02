@@ -9,8 +9,8 @@ import {Room} from '../../model/Room.ts';
 import {Patient} from '../../model/Patient.ts';
 import {Medication} from '../../model/Medication.ts';
 import DataContext from "../../context/DataContext.tsx";
-import './DepartmentDetail.css'; // Import the CSS file
-
+import './DepartmentDetail.css';
+//todo: during loading before fetching need to add a loading spinner
 const DepartmentDetail: React.FC = () => {
     const {id} = useParams<{ id: string }>();
     const theme = useTheme();
@@ -19,7 +19,10 @@ const DepartmentDetail: React.FC = () => {
     const [department, setDepartment] = useState<Department | null>(null);
     const [rooms, setRooms] = useState<Room[]>([]);
     const [patients, setPatients] = useState<{ [key: number]: Patient | null }>({});
+    const [noRoomPatients, setNoRoomPatients] = useState<Patient[]>([]);
     const [medications, setMedications] = useState<{ [key: number]: Medication[] }>({});
+    const [loading, setLoading] = useState(true);
+    const [firstLoad, setFirstLoad] = useState(true);
     const pollingRef = useRef<number | null>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const isDragging = useRef(false);
@@ -28,10 +31,13 @@ const DepartmentDetail: React.FC = () => {
 
     const fetchDepartmentAndRooms = async () => {
         if (dataContext && id) {
+            setLoading(true);
             const departmentData = await dataContext.fetchDepartmentById(parseInt(id));
             setDepartment(departmentData);
             const roomsData = await dataContext.fetchRoomsByDepartmentId(parseInt(id));
             setRooms(roomsData);
+            const noRoomPatientsData = await dataContext.fetchPatientsWithoutRoom();
+            setNoRoomPatients(noRoomPatientsData);
 
             const patientsData: { [key: number]: Patient | null } = {};
             const medicationsData: { [key: number]: Medication[] } = {};
@@ -45,12 +51,19 @@ const DepartmentDetail: React.FC = () => {
                     medicationsData[room.id] = [];
                 }
             }
+
             setPatients(patientsData);
             setMedications(medicationsData);
+            setLoading(false);
+            setFirstLoad(false);
         }
     };
 
     const memoizedFetchDepartmentAndRooms = useCallback(fetchDepartmentAndRooms, [dataContext, id]);
+
+    const refreshData = () => {
+        memoizedFetchDepartmentAndRooms();
+    };
 
     useEffect(() => {
         if (dataContext) {
@@ -118,13 +131,14 @@ const DepartmentDetail: React.FC = () => {
         };
     }, [isMapView]);
 
+    if (firstLoad && loading) {
+        return <CircularProgress color="info" size="6rem"/>;
+    }
+
     if (id) {
-        if (!department && !rooms) {
-            return <CircularProgress color="secondary" size="6rem"/>;
-        } else if (!department) {
-            return <Alert severity="error">An error occurred no department id provided. If
-                you think this is not
-                right contact administrators.</Alert>;
+        if (!department) {
+            return <Alert severity="error">An error occurred no department id provided. If you think this is not right
+                contact administrators.</Alert>;
         }
 
         return (
@@ -149,7 +163,9 @@ const DepartmentDetail: React.FC = () => {
                         <div style={{backgroundColor: theme.palette.primary.dark}} className="hospital-plan">
                             {rooms.map((room) => (
                                 <MapRoomCard key={room.id} room={room} patient={patients[room.id]}
-                                             medications={medications[room.id]} className="room"/>
+                                             medications={medications[room.id]} patients={noRoomPatients}
+                                             refreshData={refreshData}
+                                             className="room"/>
                             ))}
                         </div>
                     </div>
@@ -158,7 +174,9 @@ const DepartmentDetail: React.FC = () => {
                           style={{marginTop: '20px', marginBottom: '20px'}}>
                         {rooms.map((room) => (
                             <Grid key={room.id} size={{xs: 2, sm: 4, md: 4}}>
-                                <RoomCard room={room} patient={patients[room.id]} medications={medications[room.id]}/>
+                                <RoomCard room={room} patient={patients[room.id]} medications={medications[room.id]}
+                                          refreshData={refreshData}
+                                          patients={noRoomPatients}/>
                             </Grid>
                         ))}
                     </Grid>

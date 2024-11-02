@@ -1,5 +1,5 @@
 import React, {useContext, useEffect, useState} from 'react';
-import {Button} from '@mui/material';
+import {Button, CircularProgress} from '@mui/material';
 import {Carousel} from 'react-responsive-carousel';
 import {useNavigate} from 'react-router-dom';
 import 'react-responsive-carousel/lib/styles/carousel.min.css';
@@ -31,6 +31,10 @@ const HomePage: React.FC = () => {
             });
         }
     }, [user, dataContext]);
+
+    if (!user) {
+        return <CircularProgress color="info" size="6rem"/>;
+    }
 
     return (
         <div className="homepage-container" style={{marginTop: '50px', marginBottom: '50px'}}>

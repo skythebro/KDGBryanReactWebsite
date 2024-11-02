@@ -11,7 +11,6 @@ interface DesktopNavigationProps {
 
 export default function DesktopNavigation({toggleDarkMode, darkMode}: DesktopNavigationProps) {
     const {menuItems} = useMenuItems();
-
     return (
         <nav className="desktop-nav">
             <List sx={{display: 'flex', flexDirection: 'row', padding: 0}}>

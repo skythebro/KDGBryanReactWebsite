@@ -1,5 +1,5 @@
-import localForage from 'localforage'
-import {useEffect, useState} from 'react'
+import localForage from 'localforage';
+import {useEffect, useState} from 'react';
 
 export default function useLocalStorage<T>(
     key: string,

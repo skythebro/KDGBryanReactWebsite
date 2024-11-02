@@ -1,20 +1,20 @@
-import {ReactElement, useState} from 'react';
+import {ReactElement} from 'react';
 import UserContext, {User} from './UserContext';
+import useLocalStorage from '../hooks/useLocalStorage';
 
 interface IWithChildren {
     children: ReactElement | ReactElement[];
 }
 
 export default function UserContextProvider({children}: IWithChildren) {
-    const [user, setUser] = useState<User | null>(null);
+    const [user, setUser, removeUser] = useLocalStorage<User>('user', null);
 
     const login = (user: User) => setUser(user);
-    const logout = () => setUser(null);
+    const logout = () => removeUser();
 
     return (
         <UserContext.Provider value={{user, login, logout}}>
             {children}
         </UserContext.Provider>
     );
-};
-
+}

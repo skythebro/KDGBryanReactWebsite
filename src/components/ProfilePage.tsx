@@ -15,7 +15,6 @@ const ProfilePage: React.FC = () => {
     const dataContext = useContext(DataContext);
     const [patient, setPatient] = useState<Patient | null>(null);
     const [room, setRoom] = useState<Room | null>(null);
-
     const [error, setError] = useState(false);
     const [medications, setMedications] = useState<Medication[]>([]);
     const pollingRef = useRef<number | null>(null);
@@ -29,6 +28,7 @@ const ProfilePage: React.FC = () => {
                     const room = await dataContext.fetchRoomByPatientId(parseInt(id));
                     setRoom(room)
                 } else {
+                    console.log('No id found');
                     setError(true);
                 }
             } else {
@@ -40,12 +40,10 @@ const ProfilePage: React.FC = () => {
                 const patientMedications = await dataContext.fetchMedicationsByPatientId(patient.id);
                 setMedications(patientMedications);
             }
-        } else {
-            setError(true);
         }
     };
 
-    const memoizedFetchPatientAndMedications = useCallback(fetchPatientAndMedications, [dataContext]);
+    const memoizedFetchPatientAndMedications = useCallback(fetchPatientAndMedications, [dataContext, user]);
 
     useEffect(() => {
         if (dataContext) {
@@ -94,7 +92,7 @@ const ProfilePage: React.FC = () => {
     }
 
     if (!patient) {
-        return <CircularProgress color="secondary" size="6rem"/>;
+        return <CircularProgress color="info" size="6rem"/>;
     }
 
     return (

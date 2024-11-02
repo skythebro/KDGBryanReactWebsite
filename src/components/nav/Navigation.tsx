@@ -8,7 +8,7 @@ interface NavigationProps {
     isOpen: boolean;
     onClose: () => void;
     toggleDarkMode: () => void;
-    darkMode: boolean;
+    darkMode: boolean | null;
 }
 
 export default function Navigation({isOpen, onClose, toggleDarkMode, darkMode}: NavigationProps) {

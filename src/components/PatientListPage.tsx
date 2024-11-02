@@ -36,15 +36,18 @@ const PatientListPage: React.FC = () => {
 
     useEffect(() => {
         const fetchPatients = async () => {
-            if (dataContext && (user?.role === 'nurse' || user?.role === 'doctor')) {
-                try {
-                    const patients = await dataContext.fetchPatients();
-                    setPatients(patients);
-                } catch (error) {
+            if (dataContext && user) {
+                if (user?.role === 'nurse' || user?.role === 'doctor') {
+                    try {
+                        const patients = await dataContext.fetchPatients();
+                        setPatients(patients);
+                    } catch (error) {
+                        console.error(error);
+                        setError(true);
+                    }
+                } else {
                     setError(true);
                 }
-            } else {
-                setError(true);
             }
         };
 
@@ -66,7 +69,7 @@ const PatientListPage: React.FC = () => {
     };
 
     if (error) {
-        return <Typography variant="h6" color="error">Failed to load patients.</Typography>;
+        return <Typography variant="h6" color="error">Failed to load patients, do you have permission?</Typography>;
     }
 
     return (
