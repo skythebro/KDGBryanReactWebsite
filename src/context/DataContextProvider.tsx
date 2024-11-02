@@ -2,6 +2,7 @@ import {ReactElement} from 'react';
 import {getDepartmentById, getDepartments} from '../services/DepartmentsService';
 import {
     addPatientToRoom,
+    getRoomById,
     getRoomByPatientId,
     getRooms,
     getRoomsByDepartmentId,
@@ -19,6 +20,7 @@ import {
     getPatientByNameAndUsername,
     getPatients,
     getPatientsByRoomId,
+    getPatientsWithoutRoom,
     removePatient,
     updatePatient,
     updatePatientHelpStatusById,
@@ -60,6 +62,15 @@ export default function DataContextProvider({children}: IWithChildren) {
             return [];
         }
     };
+
+    const fetchRoomById = async (roomId: number) => {
+        try {
+            return await getRoomById(roomId);
+        } catch (error) {
+            console.error('Error fetching room by id:', error);
+            return {} as Room;
+        }
+    }
 
     const fetchRoomsByDepartmentId = async (departmentId: number) => {
         try {
@@ -186,9 +197,9 @@ export default function DataContextProvider({children}: IWithChildren) {
         }
     }
 
-    const fetchRemovePatientFromRoom = async (patientId: number): Promise<void> => {
+    const fetchRemovePatientFromRoom = async (roomId: number): Promise<void> => {
         try {
-            await removePatientFromRoom(patientId);
+            await removePatientFromRoom(roomId);
         } catch (error) {
             console.error('Error removing patient from room:', error);
         }
@@ -211,11 +222,21 @@ export default function DataContextProvider({children}: IWithChildren) {
         }
     };
 
+    const fetchPatientsWithoutRoom = async (): Promise<Patient[]> => {
+        try {
+            return await getPatientsWithoutRoom();
+        } catch (error) {
+            console.error('Error fetching patients without room:', error);
+            return [];
+        }
+    }
+
     return (
         <DataContext.Provider value={{
             fetchDepartments,
             fetchDepartmentById,
             fetchRooms,
+            fetchRoomById,
             fetchRoomsByDepartmentId,
             fetchRoomByPatientId,
             fetchMedications,
@@ -232,7 +253,8 @@ export default function DataContextProvider({children}: IWithChildren) {
             fetchRemovePatient,
             fetchRemovePatientFromRoom,
             fetchAddPatientToRoom,
-            fetchAddPatient
+            fetchAddPatient,
+            fetchPatientsWithoutRoom
         }}>
             {children}
         </DataContext.Provider>

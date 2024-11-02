@@ -8,23 +8,39 @@ import DataContext from "../../context/DataContext";
 import {useNavigate} from 'react-router-dom';
 import {handleHelpStatusReset} from "../utils/HandleHelpStatusReset.ts";
 import {getSharedLogic} from '../utils/RoomUtils.ts';
+import AddPatientDialog from './AddPatientDialog.tsx';
+import {handleAddPatientToRoom, handleConfirmAddPatient, handleRemovePatientFromRoom} from '../utils/RoomHelper.ts';
 
 interface RoomCardProps {
     room: Room;
     patient: Patient | null;
-    medications?: Medication[]; // Make medications optional
+    patients?: Patient[];
+    medications?: Medication[];
+    refreshData: () => void;
 }
 
-const RoomCard: React.FC<RoomCardProps> = ({room, patient, medications = []}) => { // Default to empty array
+const RoomCard: React.FC<RoomCardProps> = ({
+                                               room: initialRoom,
+                                               patient: initialPatient,
+                                               patients = [],
+                                               medications = [],
+                                               refreshData
+                                           }) => {
     const {user} = useUser();
     const dataContext = useContext(DataContext);
     const theme = useTheme();
     const navigate = useNavigate();
-    const [patientNeedsHelp, setPatientNeedsHelp] = useState(patient?.hulpNodig || false);
+    const [room, setRoom] = useState(initialRoom);
+    const [patient, setPatient] = useState<Patient | null>(initialPatient);
+    const [patientNeedsHelp, setPatientNeedsHelp] = useState(initialPatient?.hulpNodig || false);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedPatientId, setSelectedPatientId] = useState<string>('');
 
     useEffect(() => {
-        setPatientNeedsHelp(patient?.hulpNodig || false);
-    }, [patient]);
+        setRoom(initialRoom);
+        setPatient(initialPatient);
+        setPatientNeedsHelp(initialPatient?.hulpNodig || false);
+    }, [initialRoom, initialPatient]);
 
     let isNurseOrDoctor = false;
     if (user) {
@@ -60,7 +76,7 @@ const RoomCard: React.FC<RoomCardProps> = ({room, patient, medications = []}) =>
                                     border: '2px solid black',
                                     padding: '10px',
                                     position: 'absolute',
-                                    bottom: '20px',
+                                    top: '20px',
                                     right: '15px',
                                     backgroundColor: '#CB0000',
                                     '&:hover': {
@@ -74,8 +90,11 @@ const RoomCard: React.FC<RoomCardProps> = ({room, patient, medications = []}) =>
                             </Button>
                         </Tooltip>
                     )}
-                    <Typography
-                        variant="h5">{room.name} {room.type} is {room.patientId ? 'occupied' : 'free'}</Typography>
+                    <Typography variant="h5">
+                        {room.name} {room.type} <br/>
+                        <span
+                            style={{color: room.patientId ? 'orange' : 'green'}}>{room.patientId ? 'Occupied' : 'Free'}</span>
+                    </Typography>
                     {isNurseOrDoctor && patient && (
                         <>
                             <Typography variant="body2">Patient: {patient.voornaam} {patient.naam}</Typography>
@@ -85,10 +104,34 @@ const RoomCard: React.FC<RoomCardProps> = ({room, patient, medications = []}) =>
                                     onClick={handleViewProfile}>
                                 View room
                             </Button>
+                            <Button variant="contained" color="error" sx={{marginTop: '10px', marginLeft: '10px'}}
+                                    onClick={async () => {
+                                        await handleRemovePatientFromRoom(patient, room, dataContext);
+                                        refreshData();
+                                    }}>
+                                Remove from room
+                            </Button>
                         </>
+                    )}
+                    {isNurseOrDoctor && !patient && (
+                        <Button variant="contained" color="primary" sx={{marginTop: '10px'}}
+                                onClick={() => handleAddPatientToRoom(setIsModalOpen)}>
+                            Add Patient
+                        </Button>
                     )}
                 </CardContent>
             </Card>
+            <AddPatientDialog
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                patients={patients}
+                selectedPatientId={selectedPatientId}
+                onSelectPatient={(id) => setSelectedPatientId(id)}
+                onConfirm={async () => {
+                    await handleConfirmAddPatient(selectedPatientId, room, dataContext, setIsModalOpen);
+                    refreshData();
+                }}
+            />
         </div>
     );
 };

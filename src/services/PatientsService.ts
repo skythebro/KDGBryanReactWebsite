@@ -1,5 +1,6 @@
 import axios from "axios";
 import {Patient} from "../model/Patient.ts";
+import {Room} from "../model/Room.ts";
 
 export const getPatients = async () => {
     return await axios.get<Patient[]>("/patients").then((res) => res.data);
@@ -23,6 +24,13 @@ export const getPatientByNameAndUsername = async (firstName: string, lastName: s
     }).then((res) => res.data);
 
     return patients.length > 0 ? patients[0] : {} as Patient;
+};
+
+export const getPatientsWithoutRoom = async (): Promise<Patient[]> => {
+    const patients = await axios.get<Patient[]>("/patients").then((res) => res.data);
+    const rooms = await axios.get<Room[]>("/rooms").then((res) => res.data);
+    const patientIdsInRooms = new Set(rooms.map(room => room.patientId).filter(id => id !== undefined));
+    return patients.filter(patient => !patientIdsInRooms.has(patient.id));
 };
 
 export const updatePatientHelpStatusByUserName = async (userName: string, helpNeeded: boolean): Promise<Patient> => {

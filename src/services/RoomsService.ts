@@ -5,6 +5,10 @@ export const getRooms = async () => {
     return await axios.get<Room[]>("/rooms").then((res) => res.data);
 };
 
+export const getRoomById = async (roomId: number) => {
+    return await axios.get<Room>(`/rooms/${roomId}`).then((res) => res.data);
+}
+
 export const getRoomsByDepartmentId = async (departmentId: number) => {
     return await axios.get<Room[]>(`/departments/${departmentId}/rooms`).then((res) => res.data);
 
@@ -15,10 +19,10 @@ export const getRoomByPatientId = async (patientId: number) => {
     return rooms.length > 0 ? rooms[0] : {} as Room;
 }
 
-export const removePatientFromRoom = async (patientId: number) => {
-    return await axios.delete(`/patients/${patientId}/rooms`);
+export const removePatientFromRoom = async (roomId: number) => {
+    return await axios.patch(`/rooms/${roomId}`, {patientId: null});
 }
 
 export const addPatientToRoom = async (patientId: number, roomId: number) => {
-    return await axios.post(`/patients/${patientId}/rooms`, {roomId});
+    return await axios.patch(`/rooms/${roomId}`, {patientId});
 }

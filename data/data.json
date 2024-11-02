@@ -63,28 +63,30 @@
         "width": 250,
         "height": 300
       },
-      "departmentId": 2
+      "departmentId": 2,
+      "patientId": 5
     },
     {
       "id": 5,
       "name": "Room 204",
       "type": "basis",
       "coordinates": {
-        "x": 600,
+        "x": 550,
         "y": 50,
-        "width": 200,
+        "width": 250,
         "height": 250
       },
-      "departmentId": 2
+      "departmentId": 2,
+      "patientId": null
     },
     {
       "id": 6,
       "name": "Room 205",
       "type": "basis",
       "coordinates": {
-        "x": 600,
+        "x": 550,
         "y": 310,
-        "width": 200,
+        "width": 250,
         "height": 250
       },
       "departmentId": 2
@@ -94,9 +96,9 @@
       "name": "Room 206",
       "type": "basis",
       "coordinates": {
-        "x": 600,
+        "x": 550,
         "y": 570,
-        "width": 200,
+        "width": 250,
         "height": 250
       },
       "departmentId": 2
@@ -108,7 +110,7 @@
       "coordinates": {
         "x": 810,
         "y": 570,
-        "width": 200,
+        "width": 250,
         "height": 250
       },
       "departmentId": 2
@@ -120,7 +122,7 @@
       "coordinates": {
         "x": 810,
         "y": 310,
-        "width": 200,
+        "width": 250,
         "height": 250
       },
       "departmentId": 2
@@ -132,7 +134,7 @@
       "coordinates": {
         "x": 810,
         "y": 50,
-        "width": 200,
+        "width": 250,
         "height": 250
       },
       "departmentId": 2,
@@ -185,6 +187,21 @@
         "height": 300
       },
       "departmentId": 2
+    },
+    {
+      "roomId": 4,
+      "patientId": "5",
+      "id": 15
+    },
+    {
+      "roomId": 15,
+      "patientId": "5",
+      "id": 16
+    },
+    {
+      "roomId": 5,
+      "patientId": "5",
+      "id": 17
     }
   ],
   "patients": [
