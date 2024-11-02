@@ -47,8 +47,8 @@
       "coordinates": {
         "x": 50,
         "y": 50,
-        "width": 200,
-        "height": 200
+        "width": 250,
+        "height": 300
       },
       "departmentId": 2,
       "patientId": 1
@@ -59,106 +59,130 @@
       "type": "luxe",
       "coordinates": {
         "x": 50,
-        "y": 260,
-        "width": 200,
-        "height": 200
+        "y": 360,
+        "width": 250,
+        "height": 300
       },
       "departmentId": 2
     },
     {
       "id": 5,
-      "name": "Room 203",
+      "name": "Room 204",
       "type": "basis",
       "coordinates": {
-        "x": 400,
+        "x": 600,
         "y": 50,
-        "width": 140,
-        "height": 160
+        "width": 200,
+        "height": 250
       },
       "departmentId": 2
     },
     {
       "id": 6,
-      "name": "Room 204",
+      "name": "Room 205",
       "type": "basis",
       "coordinates": {
-        "x": 400,
-        "y": 220,
-        "width": 140,
-        "height": 160
+        "x": 600,
+        "y": 310,
+        "width": 200,
+        "height": 250
       },
       "departmentId": 2
     },
     {
       "id": 7,
-      "name": "Room 205",
+      "name": "Room 206",
       "type": "basis",
       "coordinates": {
-        "x": 400,
-        "y": 390,
-        "width": 140,
-        "height": 160
+        "x": 600,
+        "y": 570,
+        "width": 200,
+        "height": 250
       },
       "departmentId": 2
     },
     {
       "id": 8,
-      "name": "Room 206",
+      "name": "Room 207",
       "type": "basis",
       "coordinates": {
-        "x": 550,
-        "y": 390,
-        "width": 140,
-        "height": 160
+        "x": 810,
+        "y": 570,
+        "width": 200,
+        "height": 250
       },
       "departmentId": 2
     },
     {
       "id": 9,
-      "name": "Room 207",
+      "name": "Room 208",
       "type": "basis",
       "coordinates": {
-        "x": 550,
-        "y": 220,
-        "width": 140,
-        "height": 160
+        "x": 810,
+        "y": 310,
+        "width": 200,
+        "height": 250
       },
       "departmentId": 2
     },
     {
       "id": 10,
-      "name": "Room 208",
+      "name": "Room 209",
       "type": "basis",
       "coordinates": {
-        "x": 550,
+        "x": 810,
         "y": 50,
-        "width": 140,
-        "height": 160
+        "width": 200,
+        "height": 250
       },
       "departmentId": 2,
       "patientId": 4
     },
     {
       "id": 11,
-      "name": "Room 209",
+      "name": "Room 210",
       "type": "luxe",
       "coordinates": {
-        "x": 850,
+        "x": 1300,
         "y": 50,
-        "width": 200,
-        "height": 200
+        "width": 250,
+        "height": 300
       },
       "departmentId": 2
     },
     {
       "id": 12,
-      "name": "Room 210",
+      "name": "Room 211",
       "type": "luxe",
       "coordinates": {
-        "x": 850,
-        "y": 260,
-        "width": 200,
-        "height": 200
+        "x": 1300,
+        "y": 360,
+        "width": 250,
+        "height": 300
+      },
+      "departmentId": 2
+    },
+    {
+      "id": 13,
+      "name": "Room 212",
+      "type": "luxe",
+      "coordinates": {
+        "x": 1300,
+        "y": 670,
+        "width": 250,
+        "height": 300
+      },
+      "departmentId": 2
+    },
+    {
+      "id": 14,
+      "name": "Room 203",
+      "type": "luxe",
+      "coordinates": {
+        "x": 50,
+        "y": 670,
+        "width": 250,
+        "height": 300
       },
       "departmentId": 2
     }
@@ -233,7 +257,7 @@
       "hoeveelheid": 100,
       "dagelijksTijdstipVanToediening": "08:00",
       "reden": "Pain relief",
-      "laatstEffectiefToegediend": "2023-10-01T08:00:00.000Z"
+      "laatstEffectiefToegediend": "2024-11-02T05:58:09.782Z"
     },
     {
       "id": 2,
@@ -242,7 +266,7 @@
       "hoeveelheid": 100,
       "dagelijksTijdstipVanToediening": "18:00",
       "reden": "Pain relief",
-      "laatstEffectiefToegediend": "2023-10-01T18:00:00.000Z"
+      "laatstEffectiefToegediend": "2024-11-02T05:58:17.976Z"
     },
     {
       "id": 3,
@@ -250,7 +274,8 @@
       "type": "Beta Blocker",
       "hoeveelheid": 50,
       "dagelijksTijdstipVanToediening": "12:00",
-      "reden": "Blood pressure control"
+      "reden": "Blood pressure control",
+      "laatstEffectiefToegediend": "2024-11-02T05:58:18.580Z"
     },
     {
       "id": 4,
@@ -262,10 +287,12 @@
     },
     {
       "id": 5,
+      "patientId": 4,
       "type": "Clopidogrel",
       "hoeveelheid": 75,
       "dagelijksTijdstipVanToediening": "10:00",
-      "reden": "Blood thinner"
+      "reden": "Blood thinner",
+      "laatstEffectiefToegediend": "2024-11-01T09:51:18.580Z"
     },
     {
       "id": 6,
@@ -273,15 +300,17 @@
       "type": "Levetiracetam",
       "hoeveelheid": 500,
       "dagelijksTijdstipVanToediening": "11:00",
-      "reden": "Seizure control"
+      "reden": "Seizure control",
+      "laatstEffectiefToegediend": "2024-11-01T10:57:30.220Z"
     },
     {
       "id": 7,
       "patientId": 4,
       "type": "Lamotrigine",
       "hoeveelheid": 100,
-      "dagelijksTijdstipVanToediening": "18:00",
-      "reden": "Seizure control"
+      "dagelijksTijdstipVanToediening": "09:00",
+      "reden": "Seizure control",
+      "laatstEffectiefToegediend": "2024-11-01T08:56:50.520Z"
     }
   ]
 }

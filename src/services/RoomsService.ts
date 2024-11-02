@@ -9,3 +9,8 @@ export const getRoomsByDepartmentId = async (departmentId: number) => {
     return await axios.get<Room[]>(`/departments/${departmentId}/rooms`).then((res) => res.data);
 
 }
+
+export const getRoomByPatientId = async (patientId: number) => {
+    const rooms = await axios.get<Room[]>(`/patients/${patientId}/rooms`).then((res) => res.data);
+    return rooms.length > 0 ? rooms[0] : {} as Room;
+}

@@ -40,7 +40,7 @@ function App() {
                                     onOpenDrawer={handleDrawerToggle}
                                     toggleDarkMode={toggleDarkMode}
                                     darkMode={darkMode}/>
-                            <main className="mb-5" style={{marginLeft: '40px', marginRight: '40px'}}>
+                            <main className="mb-5 main-content">
                                 <Routes>
                                     <Route path="/" element={<HomePage/>}/>
                                     <Route path="/departments" element={<Departments/>}/>
@@ -49,6 +49,7 @@ function App() {
                                         element={<DepartmentDetail/>}
                                     />
                                     <Route path="/profile" element={<ProfilePage/>}/>
+                                    <Route path="/profile/:id" element={<ProfilePage/>}/>
 
                                     {/*<Route path="/settings" element={<Settings/>}/>*/}
                                 </Routes>

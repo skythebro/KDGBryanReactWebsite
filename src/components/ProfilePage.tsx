@@ -1,28 +1,52 @@
 import React, {useCallback, useContext, useEffect, useRef, useState} from 'react';
-import {Card, CardContent, CircularProgress, Typography} from '@mui/material';
-import UserContext from '../context/UserContext';
+import {useParams} from 'react-router-dom';
+import {Alert, CircularProgress, Typography} from '@mui/material';
+import {useUser} from "../context/UseUser.tsx";
 import DataContext from '../context/DataContext';
 import {Patient} from '../model/Patient';
 import {Medication} from '../model/Medication';
+import {Room} from '../model/Room';
+import MedicationCard from './MedicationCard';
+import PatientCard from "./PatientCard.tsx";
 
 const ProfilePage: React.FC = () => {
-    const userContext = useContext(UserContext);
+    const {id} = useParams<{ id: string }>();
+    const {user} = useUser();
     const dataContext = useContext(DataContext);
     const [patient, setPatient] = useState<Patient | null>(null);
+    const [room, setRoom] = useState<Room | null>(null);
+
+    const [error, setError] = useState(false);
     const [medications, setMedications] = useState<Medication[]>([]);
     const pollingRef = useRef<number | null>(null);
 
     const fetchPatientAndMedications = async () => {
-        if (dataContext && userContext && userContext.user) {
-            const patient = await dataContext.fetchPatientByNameAndUsername(userContext.user.firstName, userContext.user.lastName, userContext.user.userName);
+        if (dataContext && user) {
+            let patient;
+            if (user.role === 'nurse' || user.role === 'doctor') {
+                if (id) {
+                    patient = await dataContext.fetchPatientById(parseInt(id));
+                    const room = await dataContext.fetchRoomByPatientId(parseInt(id));
+                    setRoom(room)
+                } else {
+                    setError(true);
+                }
+            } else {
+                patient = await dataContext.fetchPatientByNameAndUsername(user.firstName, user.lastName, user.userName);
+            }
+
             if (patient) {
-                setPatient(patient[0]);
-                const patientMedications = await dataContext.fetchMedicationsByPatientId(patient[0].id);
+                setPatient(patient);
+                const patientMedications = await dataContext.fetchMedicationsByPatientId(patient.id);
                 setMedications(patientMedications);
             }
+        } else {
+            setError(true);
         }
     };
-    const memoizedFetchPatientAndMedications = useCallback(fetchPatientAndMedications, [dataContext, userContext]);
+
+    const memoizedFetchPatientAndMedications = useCallback(fetchPatientAndMedications, [dataContext]);
+
     useEffect(() => {
         if (dataContext) {
             const startPolling = () => {
@@ -43,48 +67,53 @@ const ProfilePage: React.FC = () => {
                 }
             };
         }
-    }, [dataContext, memoizedFetchPatientAndMedications, userContext]);
+    }, [dataContext, memoizedFetchPatientAndMedications]);
+
+    const handleMedicationAdministered = async (medicationId: number) => {
+        await dataContext.fetchUpdateMedicationAdministered(medicationId);
+        memoizedFetchPatientAndMedications();
+    };
+
+    const handleRemoveMedication = async (medicationId: number) => {
+        const isConfirmed = window.confirm("Are you sure you want to remove this medication?");
+        if (isConfirmed) {
+            await dataContext.fetchRemoveMedication(medicationId);
+            memoizedFetchPatientAndMedications();
+        }
+    };
+
+    if (error) {
+        return <Alert sx={{marginTop: '70px'}} severity="error">An error occurred no user found or no patient found. If
+            you think this is not
+            right contact administrators.</Alert>;
+    }
 
     if (!patient) {
         return <CircularProgress color="secondary" size="6rem"/>;
     }
 
     return (
-        <div>
-            <Typography variant="h4">Profile</Typography>
-            <Card>
-                <CardContent>
-                    <Typography variant="body1">Name: {patient.voornaam} {patient.naam}</Typography>
-                    <Typography variant="body1">Username: {patient.gebruikersnaam}</Typography>
-                    <Typography variant="body1">Email: {patient.email}</Typography>
-                    <Typography variant="body1">Number: {patient.telefoonnummer}</Typography>
-                    <Typography variant="body1">Adress: {patient.adres}</Typography>
-                    <Typography variant="body1">
-                        National registration number: {patient.rijksregisternummer}</Typography>
-                    <Typography
-                        variant="body1">Date of
-                        brith: {new Date(patient.geboortedatum).toLocaleDateString()}</Typography>
-                    <Typography variant="body1">Gender: {patient.geslacht}</Typography>
-                    <Typography variant="body1">Preferred Food: {patient.voorkeurVoeding}</Typography>
-                    <Typography variant="body1">Reason for Admission: {patient.redenVanOpname}</Typography>
-                </CardContent>
-            </Card>
-            <Typography variant="h5" style={{marginTop: '20px'}}>Medications</Typography>
+        <div style={{margin: '20px 0'}}>
+            <Typography variant="h4">
+                {user && (user.role === 'nurse' || user.role === 'doctor') ? room?.name : 'Medical Profile'}
+            </Typography>
+            <PatientCard patient={patient}/>
+            <Typography variant="h5" style={{margin: '20px 0'}}>Medications</Typography>
             {medications.length > 0 ? (
-                medications.map((med) => (
-                    <Card key={med.id} style={{marginTop: '10px'}}>
-                        <CardContent>
-                            <Typography variant="body1">Medication type: {med.type}, {med.hoeveelheid}mg</Typography>
-                            <Typography variant="body1">Daily Time of
-                                Administration: {med.dagelijksTijdstipVanToediening}</Typography>
-                            <Typography variant="body1">Reason for admission : {med.reden}</Typography>
-                            {med.laatstEffectiefToegediend && (
-                                <Typography variant="body1">Last Effectively
-                                    Administered: {new Date(med.laatstEffectiefToegediend).toLocaleString()}</Typography>
-                            )}
-                        </CardContent>
-                    </Card>
-                ))
+                <div style={{display: 'flex', flexWrap: 'wrap', gap: '30px'}}>
+                    {medications.map((med) => {
+                        const needsAdministering = !med.laatstEffectiefToegediend || new Date(med.laatstEffectiefToegediend).toLocaleDateString() !== new Date().toLocaleDateString();
+                        return (
+                            <MedicationCard
+                                key={med.id}
+                                med={med}
+                                needsAdministering={needsAdministering}
+                                handleMedicationAdministered={handleMedicationAdministered}
+                                handleRemoveMedication={handleRemoveMedication}
+                            />
+                        );
+                    })}
+                </div>
             ) : (
                 <Typography variant="body1">No medication assigned</Typography>
             )}

@@ -8,3 +8,13 @@ export const getMedications = async () => {
 export const getMedicationsByPatientId = async (patientId: number) => {
     return await axios.get<Medication[]>(`/patients/${patientId}/medications`).then((res) => res.data);
 };
+
+export const updateMedicationAdministered = async (medicationId: number) => {
+    await axios.patch(`/medications/${medicationId}`, {
+        laatstEffectiefToegediend: new Date().toISOString()
+    });
+}
+
+export const removeMedication = async (medicationId: number) => {
+    await axios.delete(`/medications/${medicationId}`);
+}

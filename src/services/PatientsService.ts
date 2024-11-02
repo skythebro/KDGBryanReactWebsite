@@ -13,14 +13,16 @@ export const getPatientsByRoomId = async (roomId: number) => {
     return await axios.get<Patient[]>(`/rooms/${roomId}/patients`).then((res) => res.data);
 }
 
-export const getPatientByNameAndUsername = async (firstName: string, lastName: string, userName: string) => {
-    return await axios.get<Patient[]>(`/patients`, {
+export const getPatientByNameAndUsername = async (firstName: string, lastName: string, userName: string): Promise<Patient> => {
+    const patients = await axios.get<Patient[]>(`/patients`, {
         params: {
             voornaam: firstName,
             naam: lastName,
             gebruikersnaam: userName
         }
     }).then((res) => res.data);
+
+    return patients.length > 0 ? patients[0] : {} as Patient;
 };
 
 export const updatePatientHelpStatusByUserName = async (userName: string, helpNeeded: boolean): Promise<Patient> => {

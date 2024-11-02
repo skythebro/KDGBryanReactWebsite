@@ -3,10 +3,11 @@ import {useParams} from 'react-router-dom';
 import {Alert, CircularProgress, FormControlLabel, Switch, useTheme} from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import RoomCard from './RoomCard';
-import MapRoom from "./MapRoom.tsx";
+import MapRoomCard from "./MapRoomCard.tsx";
 import {Department} from '../../model/Department.ts';
 import {Room} from '../../model/Room.ts';
 import {Patient} from '../../model/Patient.ts';
+import {Medication} from '../../model/Medication.ts';
 import DataContext from "../../context/DataContext.tsx";
 import './DepartmentDetail.css'; // Import the CSS file
 
@@ -18,7 +19,12 @@ const DepartmentDetail: React.FC = () => {
     const [department, setDepartment] = useState<Department | null>(null);
     const [rooms, setRooms] = useState<Room[]>([]);
     const [patients, setPatients] = useState<{ [key: number]: Patient | null }>({});
+    const [medications, setMedications] = useState<{ [key: number]: Medication[] }>({});
     const pollingRef = useRef<number | null>(null);
+    const containerRef = useRef<HTMLDivElement>(null);
+    const isDragging = useRef(false);
+    const startX = useRef(0);
+    const scrollLeft = useRef(0);
 
     const fetchDepartmentAndRooms = async () => {
         if (dataContext && id) {
@@ -28,14 +34,19 @@ const DepartmentDetail: React.FC = () => {
             setRooms(roomsData);
 
             const patientsData: { [key: number]: Patient | null } = {};
+            const medicationsData: { [key: number]: Medication[] } = {};
             for (const room of roomsData) {
                 if (room.patientId) {
-                    patientsData[room.id] = await dataContext.fetchPatientById(room.patientId);
+                    const patient = await dataContext.fetchPatientById(room.patientId);
+                    patientsData[room.id] = patient;
+                    medicationsData[room.id] = await dataContext.fetchMedicationsByPatientId(patient.id);
                 } else {
                     patientsData[room.id] = null;
+                    medicationsData[room.id] = [];
                 }
             }
             setPatients(patientsData);
+            setMedications(medicationsData);
         }
     };
 
@@ -63,9 +74,57 @@ const DepartmentDetail: React.FC = () => {
         }
     }, [dataContext, memoizedFetchDepartmentAndRooms, id]);
 
+    useEffect(() => {
+        if (!isMapView) return;
+
+        const container = containerRef.current;
+
+        if (!container) return;
+        const handleMouseDown = (e: MouseEvent) => {
+            isDragging.current = true;
+            startX.current = e.pageX - container.offsetLeft;
+            scrollLeft.current = container.scrollLeft;
+            container.classList.add('no-select');
+        };
+
+        const handleMouseLeave = () => {
+            isDragging.current = false;
+            container.classList.remove('no-select');
+        };
+
+        const handleMouseUp = () => {
+            isDragging.current = false;
+            container.classList.remove('no-select');
+        };
+
+        const handleMouseMove = (e: MouseEvent) => {
+            if (!isDragging.current) return;
+            e.preventDefault();
+            const x = e.pageX - container.offsetLeft;
+            const walk = (x - startX.current) * 2; // Scroll-fast
+            container.scrollLeft = scrollLeft.current - walk;
+        };
+
+        container.addEventListener('mousedown', handleMouseDown);
+        container.addEventListener('mouseleave', handleMouseLeave);
+        container.addEventListener('mouseup', handleMouseUp);
+        container.addEventListener('mousemove', handleMouseMove);
+
+        return () => {
+            container.removeEventListener('mousedown', handleMouseDown);
+            container.removeEventListener('mouseleave', handleMouseLeave);
+            container.removeEventListener('mouseup', handleMouseUp);
+            container.removeEventListener('mousemove', handleMouseMove);
+        };
+    }, [isMapView]);
+
     if (id) {
-        if (!department || !rooms) {
+        if (!department && !rooms) {
             return <CircularProgress color="secondary" size="6rem"/>;
+        } else if (!department) {
+            return <Alert severity="error">An error occurred no department id provided. If
+                you think this is not
+                right contact administrators.</Alert>;
         }
 
         return (
@@ -86,17 +145,20 @@ const DepartmentDetail: React.FC = () => {
                     label="Map View"
                 />
                 {isMapView ? (
-                    <div style={{backgroundColor: theme.palette.primary.dark}} className="hospital-plan">
-                        {rooms.map((room) => (
-                            <MapRoom key={room.id} room={room} patient={patients[room.id]} className="room"/>
-                        ))}
+                    <div className="hospital-plan-container" ref={containerRef}>
+                        <div style={{backgroundColor: theme.palette.primary.dark}} className="hospital-plan">
+                            {rooms.map((room) => (
+                                <MapRoomCard key={room.id} room={room} patient={patients[room.id]}
+                                             medications={medications[room.id]} className="room"/>
+                            ))}
+                        </div>
                     </div>
                 ) : (
                     <Grid container spacing={{xs: 2, md: 3}} columns={{xs: 4, sm: 8, md: 12}}
                           style={{marginTop: '20px', marginBottom: '20px'}}>
                         {rooms.map((room) => (
                             <Grid key={room.id} size={{xs: 2, sm: 4, md: 4}}>
-                                <RoomCard room={room} patient={patients[room.id]}/>
+                                <RoomCard room={room} patient={patients[room.id]} medications={medications[room.id]}/>
                             </Grid>
                         ))}
                     </Grid>
@@ -104,7 +166,10 @@ const DepartmentDetail: React.FC = () => {
             </div>
         );
     } else {
-        return <Alert severity="error">Error occurred</Alert>;
+        return <Alert severity="error">An error occurred no department id provided. If
+            you think this is not
+            right contact administrators.</Alert>;
+
     }
 };
 
