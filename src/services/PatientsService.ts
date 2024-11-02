@@ -5,6 +5,10 @@ export const getPatients = async () => {
     return await axios.get<Patient[]>("/patients").then((res) => res.data);
 };
 
+export const getPatientById = async (patientId: number) => {
+    return await axios.get<Patient>(`/patients/${patientId}`).then((res) => res.data);
+}
+
 export const getPatientsByRoomId = async (roomId: number) => {
     return await axios.get<Patient[]>(`/rooms/${roomId}/patients`).then((res) => res.data);
 }
@@ -17,4 +21,22 @@ export const getPatientByNameAndUsername = async (firstName: string, lastName: s
             gebruikersnaam: userName
         }
     }).then((res) => res.data);
+};
+
+export const updatePatientHelpStatusByUserName = async (userName: string, helpNeeded: boolean): Promise<Patient> => {
+    const patient = await axios.get<Patient[]>(`/patients`, {
+        params: {
+            gebruikersnaam: userName
+        }
+    }).then((res) => res.data[0]);
+
+    if (!patient) {
+        throw new Error(`Patient with username ${userName} not found`);
+    }
+
+    return await axios.patch<Patient>(`/patients/${patient.id}`, {hulpNodig: helpNeeded}).then((res) => res.data);
+};
+
+export const updatePatientHelpStatusById = async (patientId: number, helpNeeded: boolean): Promise<Patient> => {
+    return await axios.patch<Patient>(`/patients/${patientId}`, {hulpNodig: helpNeeded}).then((res) => res.data);
 };

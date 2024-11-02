@@ -25,7 +25,7 @@
         "height": 200
       },
       "departmentId": 1,
-      "patientId": 1
+      "patientId": 3
     },
     {
       "id": 2,
@@ -51,7 +51,7 @@
         "height": 200
       },
       "departmentId": 2,
-      "patientId": 3
+      "patientId": 1
     },
     {
       "id": 4,
@@ -166,7 +166,6 @@
   "patients": [
     {
       "id": 1,
-      "roomId": 1,
       "gebruikersnaam": "JefTheGreat",
       "voornaam": "Jef",
       "naam": "Jefke",
@@ -182,7 +181,6 @@
     },
     {
       "id": 2,
-      "roomId": 2,
       "gebruikersnaam": "JaneSmith",
       "voornaam": "Jane",
       "naam": "Smith",
@@ -198,7 +196,6 @@
     },
     {
       "id": 3,
-      "roomId": 3,
       "gebruikersnaam": "AliceJ",
       "voornaam": "Alice",
       "naam": "Johnson",
@@ -214,7 +211,6 @@
     },
     {
       "id": 4,
-      "roomId": 10,
       "gebruikersnaam": "BobBr",
       "voornaam": "Bob",
       "naam": "Brown",
@@ -226,7 +222,7 @@
       "geslacht": "man",
       "voorkeurVoeding": "standaard",
       "redenVanOpname": "Epilepsy",
-      "hulpNodig": true
+      "hulpNodig": false
     }
   ],
   "medications": [

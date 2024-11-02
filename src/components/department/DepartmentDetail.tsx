@@ -6,6 +6,7 @@ import RoomCard from './RoomCard';
 import MapRoom from "./MapRoom.tsx";
 import {Department} from '../../model/Department.ts';
 import {Room} from '../../model/Room.ts';
+import {Patient} from '../../model/Patient.ts';
 import DataContext from "../../context/DataContext.tsx";
 import './DepartmentDetail.css'; // Import the CSS file
 
@@ -16,6 +17,7 @@ const DepartmentDetail: React.FC = () => {
     const [isMapView, setMapView] = useState(false);
     const [department, setDepartment] = useState<Department | null>(null);
     const [rooms, setRooms] = useState<Room[]>([]);
+    const [patients, setPatients] = useState<{ [key: number]: Patient | null }>({});
     const pollingRef = useRef<number | null>(null);
 
     const fetchDepartmentAndRooms = async () => {
@@ -24,10 +26,21 @@ const DepartmentDetail: React.FC = () => {
             setDepartment(departmentData);
             const roomsData = await dataContext.fetchRoomsByDepartmentId(parseInt(id));
             setRooms(roomsData);
+
+            const patientsData: { [key: number]: Patient | null } = {};
+            for (const room of roomsData) {
+                if (room.patientId) {
+                    patientsData[room.id] = await dataContext.fetchPatientById(room.patientId);
+                } else {
+                    patientsData[room.id] = null;
+                }
+            }
+            setPatients(patientsData);
         }
     };
 
     const memoizedFetchDepartmentAndRooms = useCallback(fetchDepartmentAndRooms, [dataContext, id]);
+
     useEffect(() => {
         if (dataContext) {
             const startPolling = () => {
@@ -75,7 +88,7 @@ const DepartmentDetail: React.FC = () => {
                 {isMapView ? (
                     <div style={{backgroundColor: theme.palette.primary.dark}} className="hospital-plan">
                         {rooms.map((room) => (
-                            <MapRoom key={room.id} room={room} className="room"/>
+                            <MapRoom key={room.id} room={room} patient={patients[room.id]} className="room"/>
                         ))}
                     </div>
                 ) : (
@@ -83,7 +96,7 @@ const DepartmentDetail: React.FC = () => {
                           style={{marginTop: '20px', marginBottom: '20px'}}>
                         {rooms.map((room) => (
                             <Grid key={room.id} size={{xs: 2, sm: 4, md: 4}}>
-                                <RoomCard room={room}/>
+                                <RoomCard room={room} patient={patients[room.id]}/>
                             </Grid>
                         ))}
                     </Grid>

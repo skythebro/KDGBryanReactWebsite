@@ -2,7 +2,14 @@ import {ReactElement} from 'react';
 import {getDepartmentById, getDepartments} from '../services/DepartmentsService';
 import {getRooms, getRoomsByDepartmentId} from '../services/RoomsService';
 import {getMedications, getMedicationsByPatientId} from '../services/MedicationsService';
-import {getPatientByNameAndUsername, getPatients, getPatientsByRoomId} from '../services/PatientsService';
+import {
+    getPatientById,
+    getPatientByNameAndUsername,
+    getPatients,
+    getPatientsByRoomId,
+    updatePatientHelpStatusById,
+    updatePatientHelpStatusByUserName
+} from '../services/PatientsService';
 import DataContext from './DataContext';
 import {Department} from '../model/Department';
 import {Patient} from '../model/Patient';
@@ -93,6 +100,33 @@ export default function DataContextProvider({children}: IWithChildren) {
         }
     };
 
+    const fetchPatientById = async (patientId: number): Promise<Patient> => {
+        try {
+            return await getPatientById(patientId);
+        } catch (error) {
+            console.error('Error fetching patient by name:', error);
+            return {} as Patient;
+        }
+    };
+
+    const fetchUpdatePatientHelpStatusByUserName = async (userName: string, helpNeeded: boolean): Promise<Patient> => {
+        try {
+            return await updatePatientHelpStatusByUserName(userName, helpNeeded);
+        } catch (error) {
+            console.error('Error updating patient help status:', error);
+            return {} as Patient;
+        }
+    }
+
+    const fetchUpdatePatientHelpStatusById = async (patientId: number, helpNeeded: boolean): Promise<Patient> => {
+        try {
+            return await updatePatientHelpStatusById(patientId, helpNeeded);
+        } catch (error) {
+            console.error('Error updating patient help status:', error);
+            return {} as Patient;
+        }
+    }
+
     return (
         <DataContext.Provider value={{
             fetchDepartments,
@@ -103,7 +137,10 @@ export default function DataContextProvider({children}: IWithChildren) {
             fetchMedicationsByPatientId,
             fetchPatients,
             fetchPatientsByRoomId,
-            fetchPatientByNameAndUsername
+            fetchPatientByNameAndUsername,
+            fetchUpdatePatientHelpStatusByUserName,
+            fetchUpdatePatientHelpStatusById,
+            fetchPatientById
         }}>
             {children}
         </DataContext.Provider>
