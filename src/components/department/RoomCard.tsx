@@ -33,10 +33,18 @@ const RoomCard: React.FC<RoomCardProps> = ({room, patient}) => {
 
     return (
         <Card sx={{
-            backgroundColor: patientNeedsHelp && isNurseOrDoctor ? 'red' : room.patientId ? 'yellow' : 'green',
+            backgroundColor: patientNeedsHelp && isNurseOrDoctor ? 'red' : room.patientId ? 'orange' : 'green',
         }}>
             <CardContent>
                 <Typography variant="h5">{room.name} {room.type} is {room.patientId ? 'occupied' : 'free'}</Typography>
+                {isNurseOrDoctor && patient && (
+                    <>
+                        <Typography
+                            variant="body2">Patient: {patient.voornaam} {patient.naam}</Typography>
+                        <Typography variant="body2">Gender: {patient.geslacht}</Typography>
+                        <Typography variant="body2">Food Preference: {patient.voorkeurVoeding}</Typography>
+                    </>
+                )}
                 {patientNeedsHelp && isNurseOrDoctor && (
                     <Tooltip title="Click to mark help request as resolved">
                         <Button

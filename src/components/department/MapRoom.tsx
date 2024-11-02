@@ -40,13 +40,19 @@ const MapRoom: React.FC<MapRoomProps> = ({room, patient, className}) => {
                   top: `${y}px`,
                   width: `${width}px`,
                   height: `${height}px`,
-                  backgroundColor: patientNeedsHelp && isNurseOrDoctor ? 'red' : room.patientId ? 'yellow' : 'green',
+                  backgroundColor: patientNeedsHelp && isNurseOrDoctor ? 'red' : room.patientId ? 'orange' : 'green',
               }}
         >
             <CardContent>
-                <Typography variant="h5">{room.name}</Typography>
-                <Typography variant="body2">Type: {room.type}</Typography>
-                <Typography variant="body2">Occupied: {room.patientId ? 'Yes' : 'No'}</Typography>
+                <Typography variant="h5">{room.name} {room.type} is {room.patientId ? 'occupied' : 'free'}</Typography>
+                {isNurseOrDoctor && patient && (
+                    <>
+                        <Typography
+                            variant="body2">Patient: {patient.voornaam} {patient.naam}</Typography>
+                        <Typography variant="body2">Gender: {patient.geslacht}</Typography>
+                        <Typography variant="body2">Food Preference: {patient.voorkeurVoeding}</Typography>
+                    </>
+                )}
                 {patientNeedsHelp && isNurseOrDoctor && (
                     <Tooltip title="Click to mark help request as resolved">
                         <Button
