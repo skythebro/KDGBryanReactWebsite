@@ -1,20 +1,23 @@
 import React, {useEffect, useState} from 'react';
 import {Button, Card, CardContent, Tooltip, Typography, useTheme} from '@mui/material';
-import {Room} from '../../model/Room';
-import {Patient} from "../../model/Patient";
-import {Medication} from "../../model/Medication";
+import {Room} from '../../model/Room.ts';
+import {Patient} from "../../model/Patient.ts";
+import {PatientMedication} from "../../model/PatientMedication.ts";
 import {useUser} from "../../hooks/UseUser.tsx";
 import {useNavigate} from 'react-router-dom';
 import {getSharedLogic} from '../utils/RoomLogicUtil.ts';
-import AddPatientDialog from "./AddPatientDialog.tsx";
+import AddPatientDialog from "../pages/department/AddPatientDialog.tsx";
 import {handleAddPatientToRoom} from "../utils/PatientRoomHandlers.ts";
 import {User} from "../../context/UserContext.ts";
+import PatientIcon from "@mui/icons-material/Person";
+import RestaurantIcon from "@mui/icons-material/Restaurant";
+import {getGenderIcons, getOccupancyIcon, getRoomTypeIcon} from '../utils/GetIcons.tsx';
 
 interface MapRoomProps {
     room: Room;
     patient: Patient | null;
     patients?: Patient[];
-    medications?: Medication[];
+    medications?: PatientMedication[];
     className?: string;
     handleConfirmAddPatient: (selectedPatientId: string, room: Room, setIsModalOpen: (isOpen: boolean) => void) => Promise<void>;
     handleRemovePatientFromRoom: (patient: Patient | null, room: Room) => Promise<void>;
@@ -55,7 +58,7 @@ const MapRoomCard: React.FC<MapRoomProps> = ({
         user,
         patient,
         room,
-        medications,
+        listMedications: medications,
         patientNeedsHelp,
         navigate
     });
@@ -80,18 +83,24 @@ const MapRoomCard: React.FC<MapRoomProps> = ({
             >
                 <CardContent>
                     <Typography variant="h5">
-                        {room.name} {room.type} <br/>
-                        <span
-                            style={{color: room.patientId ? 'orange' : 'green'}}>{room.patientId ? 'Occupied' : 'Free'}</span>
+                        {room.name} {getRoomTypeIcon(room.type)} <br/>
+                        <span style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            color: room.patientId ? 'orange' : 'green'
+                        }}>
+                            {getOccupancyIcon(!!room.patientId)} {room.patientId ? 'Occupied' : 'Free'}
+                        </span>
                     </Typography> {isNurseOrDoctor && patient && (
                     <>
-                        <Typography variant="body2">Patient: {patient.voornaam} {patient.naam}</Typography>
-                        <Typography variant="body2">Gender: {patient.geslacht}</Typography>
-                        <Typography variant="body2">Food Preference: {patient.voorkeurVoeding}</Typography>
-                        <Button variant="contained" color="primary" sx={{marginTop: '10px'}}
-                                onClick={handleViewProfile}>
-                            View room
-                        </Button>
+                        <Typography variant="body1"><PatientIcon/> {patient.voornaam} {patient.naam}</Typography>
+                        <Typography
+                            variant="body1">{getGenderIcons(patient.geslacht)} {patient.geslacht}</Typography>
+                        <Typography variant="body1"><RestaurantIcon/> {patient.voorkeurVoeding}
+                        </Typography> <Button variant="contained" color="primary" sx={{marginTop: '10px'}}
+                                              onClick={handleViewProfile}>
+                        View room
+                    </Button>
                         <Button variant="contained" color="error" sx={{marginTop: '10px', marginLeft: '10px'}}
                                 onClick={async () => {
                                     await handleRemovePatientFromRoom(patient, room);

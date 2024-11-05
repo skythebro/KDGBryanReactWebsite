@@ -2,16 +2,16 @@ import React, {useEffect, useRef, useState} from 'react';
 import {useParams} from 'react-router-dom';
 import {Alert, CircularProgress, FormControlLabel, Switch, useTheme} from '@mui/material';
 import Grid from '@mui/material/Grid2';
-import RoomCard from './RoomCard';
-import MapRoomCard from "./MapRoomCard.tsx";
-import './DepartmentDetail.css';
-import {useDepartmentById} from "../../hooks/useDepartments.ts";
-import {useRoomsByDepartmentId} from "../../hooks/useRooms.ts";
-import {usePatientsWithoutRoom} from "../../hooks/usePatients.ts";
-import useRoomData from '../../hooks/useRoomsData.ts';
-import {setupRoomHandlers} from "../utils/PatientRoomHandlers.ts";
+import RoomCard from '../../cards/RoomCard.tsx';
+import MapRoomCard from "../../cards/MapRoomCard.tsx";
+import './DepartmentDetailPage.css';
+import {useDepartmentById} from "../../../hooks/useDepartments.ts";
+import {useRoomsByDepartmentId} from "../../../hooks/useRooms.ts";
+import {usePatientsWithoutRoom} from "../../../hooks/usePatients.ts";
+import useRoomData from '../../../hooks/useRoomsData.ts';
+import {setupRoomHandlers} from "../../utils/PatientRoomHandlers.ts";
 
-const DepartmentDetail: React.FC = () => {
+const DepartmentDetailPage: React.FC = () => {
     const {id} = useParams<{ id: string }>();
     const departmentId = id ? parseInt(id) : 0;
     const theme = useTheme();
@@ -146,4 +146,4 @@ const DepartmentDetail: React.FC = () => {
     );
 };
 
-export default DepartmentDetail;
+export default DepartmentDetailPage;

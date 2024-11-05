@@ -1,10 +1,10 @@
 import React from 'react';
-import DepartmentCard from './DepartmentCard.tsx';
-import './Departments.css';
+import DepartmentCard from '../../cards/DepartmentCard.tsx';
+import './DepartmentsPage.css';
 import {CircularProgress, useTheme} from "@mui/material";
-import {useDepartments} from "../../hooks/useDepartments.ts";
+import {useDepartments} from "../../../hooks/useDepartments.ts";
 
-const Departments: React.FC = () => {
+const DepartmentsPage: React.FC = () => {
     const theme = useTheme();
     const {
         departments: departments,
@@ -31,4 +31,4 @@ const Departments: React.FC = () => {
     );
 };
 
-export default Departments;
+export default DepartmentsPage;

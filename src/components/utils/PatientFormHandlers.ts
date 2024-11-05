@@ -37,6 +37,7 @@ export const usePatientForm = (initialPatient: Patient) => {
         const cleanedVoorkeurVoeding = stripHTML(editedPatient.voorkeurVoeding).trim();
         const cleanedRedenVanOpname = stripHTML(editedPatient.redenVanOpname).trim();
         const cleanedGebruikersnaam = stripHTML(editedPatient.gebruikersnaam).trim();
+        const cleanedOpmerkingen = stripHTML(editedPatient.opmerkingen).trim();
 
         if (!/^\d{11}$/.test(cleanedRijksregisternummer)) {
             newErrors.rijksregisternummer = 'National registration number must be 11 digits';
@@ -61,6 +62,10 @@ export const usePatientForm = (initialPatient: Patient) => {
         }
         if (cleanedGebruikersnaam.length > 50) {
             newErrors.gebruikersnaam = 'Username cannot exceed 50 characters';
+        }
+
+        if (cleanedOpmerkingen.length > 300) {
+            newErrors.cleanedOpmerkingen = 'Remarks cannot go over 300 characters';
         }
 
         setErrors(newErrors);

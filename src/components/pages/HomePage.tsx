@@ -4,8 +4,8 @@ import {Carousel} from 'react-responsive-carousel';
 import {useNavigate} from 'react-router-dom';
 import 'react-responsive-carousel/lib/styles/carousel.min.css';
 import './HomePage.css';
-import {useUser} from "../hooks/UseUser.tsx";
-import {usePatientByUsername, useUpdatePatientHelpStatusByUserName} from "../hooks/usePatients.ts";
+import {useUser} from "../../hooks/UseUser.tsx";
+import {usePatientByUsername, useUpdatePatientHelpStatusByUserName} from "../../hooks/usePatients.ts";
 
 const HomePage: React.FC = () => {
     const {user} = useUser();

@@ -1,8 +1,9 @@
 import MenuIcon from "@mui/icons-material/Menu";
 import {useNavigate} from "react-router-dom";
-import {AppBar, IconButton, ListItemButton, Toolbar, Typography, useMediaQuery, useTheme} from "@mui/material";
+import {AppBar, Box, IconButton, ListItemButton, Toolbar, Typography, useMediaQuery, useTheme} from "@mui/material";
 import Navigation from "./Navigation.tsx";
 import DesktopNavigation from "./DesktopNavigation.tsx";
+
 
 type HeaderProps = {
     onOpenDrawer: () => void;
@@ -46,11 +47,13 @@ export function Header({onOpenDrawer, isOpen, onClose, toggleDarkMode, darkMode}
                     justifyContent: "space-between",
                     backgroundColor: theme.palette.primary.main
                 }}>
-                    <ListItemButton onClick={() => navigate(`/`)}>
-                        <Typography variant="h6" className="">
-                            Little River General Hospital
-                        </Typography>
-                    </ListItemButton>
+                    <Box sx={{display: 'inline-flex'}}>
+                        <ListItemButton onClick={() => navigate(`/`)}>
+                            <Typography variant="h6">
+                                Little River General Hospital
+                            </Typography>
+                        </ListItemButton>
+                    </Box>
                     <DesktopNavigation toggleDarkMode={toggleDarkMode} darkMode={darkMode}/>
                 </Toolbar>
             )}

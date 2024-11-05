@@ -2,13 +2,8 @@ export interface SettingsModel {
     warningColorClose: string;
     warningColorMid: string;
     warningColorFar: string;
-    defaultColor: string;
-    emptyColor: string;
-    lowColor: string;
-    goodColor: string;
     medicationWarningThresholds: {
         close: number;
-        mid: number;
         far: number;
     };
     patientDataVisibility: {

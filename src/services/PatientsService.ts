@@ -1,7 +1,7 @@
 import axios from "axios";
 import {Patient} from "../model/Patient.ts";
 import {Room} from "../model/Room.ts";
-import {Medication} from "../model/Medication.ts";
+import {PatientMedication} from "../model/PatientMedication.ts";
 
 export const getPatients = async () => {
     return await axios.get<Patient[]>("/patients").then((res) => res.data);
@@ -30,8 +30,8 @@ export const getPatientsByIds = async (ids: number[]): Promise<Patient[]> => {
     return allPatients.filter(patient => ids.includes(patient.id));
 };
 
-export const getMedicationsByPatientIds = async (ids: number[]): Promise<Medication[]> => {
-    const allMedications = await axios.get<Medication[]>('/medications').then(res => res.data);
+export const getMedicationsByPatientIds = async (ids: number[]): Promise<PatientMedication[]> => {
+    const allMedications = await axios.get<PatientMedication[]>('/medications').then(res => res.data);
     return allMedications.filter(medication => ids.includes(medication.patientId));
 };
 

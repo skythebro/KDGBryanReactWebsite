@@ -114,7 +114,7 @@ export const useUpdatePatient = () => {
         mutationFn: (patient: Patient) => updatePatient(patient),
         onSuccess: (updatedPatient) => {
             queryClient.invalidateQueries({queryKey: ['patients']});
-            queryClient.invalidateQueries({queryKey: ['patient', updatedPatient.id]}); // Invalidate the specific patient query
+            queryClient.invalidateQueries({queryKey: ['patient', updatedPatient.id]});
         }
     });
     return {mutate, isUpdatingPatient, isErrorUpdatingPatient};

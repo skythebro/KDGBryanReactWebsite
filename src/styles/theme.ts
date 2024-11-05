@@ -13,6 +13,24 @@ export const lightTheme = createTheme({
             paper: '#ffffff',
         },
     },
+    components: {
+        MuiSlider: {
+            styleOverrides: {
+                root: {
+                    height: 8,
+                },
+                track: {
+                    backgroundColor: '#808080',
+                },
+                rail: {
+                    backgroundColor: '#b0b0b0',
+                },
+                thumb: {
+                    backgroundColor: '#808080',
+                },
+            },
+        },
+    },
 });
 export const darkTheme = createTheme({
     palette: {

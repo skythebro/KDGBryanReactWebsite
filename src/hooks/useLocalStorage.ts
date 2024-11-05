@@ -4,7 +4,7 @@ import {useEffect, useState} from 'react';
 export default function useLocalStorage<T>(
     key: string,
     defaultValue: T
-): [T, (v: T) => void, () => void] {
+): [T, (v: T | ((prevValue: T) => T)) => void, () => void] {
     const [value, setValue] = useState<T>(defaultValue);
 
     useEffect(() => {
@@ -15,10 +15,11 @@ export default function useLocalStorage<T>(
         getValue();
     }, [key, defaultValue]);
 
-    const setter = (newValue: T) => {
-        if (newValue !== value) {
-            localForage.setItem(key, newValue);
-            setValue(newValue);
+    const setter = (newValue: T | ((prevValue: T) => T)) => {
+        const valueToStore = newValue instanceof Function ? newValue(value) : newValue;
+        if (valueToStore !== value) {
+            localForage.setItem(key, valueToStore);
+            setValue(valueToStore);
         }
     };
 

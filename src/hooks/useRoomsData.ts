@@ -1,4 +1,4 @@
-import {Medication} from "../model/Medication.ts";
+import {PatientMedication} from "../model/PatientMedication.ts";
 import {Patient} from "../model/Patient.ts";
 import {Room} from "../model/Room.ts";
 import {useMedicationsByPatientIds, usePatientsByIds} from "./usePatients.ts";
@@ -18,7 +18,7 @@ const useRoomData = (roomsData: Room[]) => {
         medications
     } = useMedicationsByPatientIds(patientIds);
     const patientsData: { [key: number]: Patient | null } = {};
-    const medicationsData: { [key: number]: Medication[] } = {};
+    const medicationsData: { [key: number]: PatientMedication[] } = {};
 
     if (!isLoadingPatients && !isErrorPatients && patients) {
         roomsData.forEach(room => {

@@ -7,12 +7,13 @@ import './App.css'
 import axios from "axios";
 import {BrowserRouter, Route, Routes} from "react-router-dom";
 import {darkTheme, lightTheme} from './styles/theme';
-import HomePage from "./components/HomePage.tsx";
-import Departments from "./components/department/Departments.tsx";
-import DepartmentDetail from "./components/department/DepartmentDetail.tsx";
-import ProfilePage from "./components/ProfilePage.tsx";
-import PatientListPage from "./components/PatientListPage.tsx";
+import HomePage from "./components/pages/HomePage.tsx";
+import DepartmentsPage from "./components/pages/department/DepartmentsPage.tsx";
+import DepartmentDetailPage from "./components/pages/department/DepartmentDetailPage.tsx";
+import ProfilePage from "./components/pages/ProfilePage.tsx";
+import PatientListPage from "./components/pages/PatientListPage.tsx";
 import useLocalStorage from "./hooks/useLocalStorage.ts";
+import SettingsPage from "./components/settings/Settings.tsx";
 
 
 axios.defaults.baseURL = import.meta.env.VITE_BACKEND_URL
@@ -28,6 +29,7 @@ function App() {
     const handleDrawerToggle = () => {
         setDrawerOpen(!drawerOpen);
     };
+
     return (
         <>
             <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
@@ -42,16 +44,15 @@ function App() {
                         <main className="mb-5 main-content">
                             <Routes>
                                 <Route path="/" element={<HomePage/>}/>
-                                <Route path="/departments" element={<Departments/>}/>
+                                <Route path="/departments" element={<DepartmentsPage/>}/>
                                 <Route
                                     path="/departments/:id"
-                                    element={<DepartmentDetail/>}
+                                    element={<DepartmentDetailPage/>}
                                 />
                                 <Route path="/profile" element={<ProfilePage/>}/>
                                 <Route path="/profile/:id" element={<ProfilePage/>}/>
                                 <Route path="/patients" element={<PatientListPage/>}/>
-
-                                {/*<Route path="/settings" element={<Settings/>}/>*/}
+                                <Route path="/settings" element={<SettingsPage/>}/>
                             </Routes>
                         </main>
                     </BrowserRouter>

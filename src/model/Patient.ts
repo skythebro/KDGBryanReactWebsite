@@ -12,4 +12,5 @@ export interface Patient {
     voorkeurVoeding: string;
     redenVanOpname: string;
     hulpNodig: boolean;
+    opmerkingen: string;
 }

@@ -10,7 +10,7 @@ import {
     MenuItem,
     Select
 } from '@mui/material';
-import {Patient} from '../../model/Patient';
+import {Patient} from '../../../model/Patient.ts';
 
 interface AddPatientDialogProps {
     isOpen: boolean;

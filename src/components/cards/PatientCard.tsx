@@ -1,8 +1,14 @@
 import React, {useEffect} from 'react';
-import {Button, Card, CardContent, MenuItem, TextField, Typography} from '@mui/material';
-import {Patient} from '../model/Patient';
-import {useUser} from '../hooks/UseUser.tsx';
-import {usePatientForm} from './utils/PatientFormHandlers.ts';
+import {Card, CardContent, MenuItem, TextField, Typography} from '@mui/material';
+import {Patient} from '../../model/Patient.ts';
+import {useUser} from '../../hooks/UseUser.tsx';
+import {usePatientForm} from '../utils/PatientFormHandlers.ts';
+import Fab from '@mui/material/Fab';
+import EditIcon from '@mui/icons-material/Edit';
+import SaveIcon from '@mui/icons-material/Save';
+import CancelIcon from '@mui/icons-material/Cancel';
+import Tooltip from '@mui/material/Tooltip';
+
 
 interface PatientCardProps {
     patient: Patient;
@@ -43,14 +49,16 @@ const PatientCard: React.FC<PatientCardProps> = ({
         <Card sx={{margin: '20px 0', maxWidth: '500px', position: 'relative'}}>
             <CardContent>
                 {user && (user.role === 'nurse' || user.role === 'doctor') && !isEditing && (
-                    <Button
-                        variant="contained"
-                        color="primary"
-                        onClick={() => handleEditClick(patient)}
-                        sx={{position: 'absolute', top: '10px', right: '10px'}}
-                    >
-                        Edit
-                    </Button>
+                    <Tooltip title="Edit">
+                        <Fab
+                            color="primary"
+                            aria-label="edit"
+                            onClick={() => handleEditClick(patient)}
+                            sx={{position: 'absolute', top: '10px', right: '10px'}}
+                        >
+                            <EditIcon/>
+                        </Fab>
+                    </Tooltip>
                 )}
                 {isEditing ? (
                     <>
@@ -61,6 +69,7 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             onChange={handleChange}
                             fullWidth
                             margin="normal"
+                            required={true}
                         />
                         <TextField
                             label="LastName"
@@ -69,6 +78,7 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             onChange={handleChange}
                             fullWidth
                             margin="normal"
+                            required={true}
                         />
                         <TextField
                             label="Username"
@@ -79,6 +89,7 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             margin="normal"
                             error={!!errors.gebruikersnaam}
                             helperText={errors.gebruikersnaam}
+                            required={true}
                         />
                         <TextField
                             label="Email"
@@ -89,6 +100,7 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             margin="normal"
                             error={!!errors.email}
                             helperText={errors.email}
+                            required={true}
                         />
                         <TextField
                             label="Number"
@@ -99,6 +111,7 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             margin="normal"
                             error={!!errors.telefoonnummer}
                             helperText={errors.telefoonnummer}
+                            required={true}
                         />
                         <TextField
                             label="Address"
@@ -107,6 +120,7 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             onChange={handleChange}
                             fullWidth
                             margin="normal"
+                            required={true}
                         />
                         <TextField
                             label="National registration number"
@@ -117,6 +131,7 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             margin="normal"
                             error={!!errors.rijksregisternummer}
                             helperText={errors.rijksregisternummer}
+                            required={true}
                         />
                         <TextField
                             label="Date of birth"
@@ -131,6 +146,7 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             slotProps={{
                                 inputLabel: {shrink: true}
                             }}
+                            required={true}
                         />
                         <TextField
                             label="Gender"
@@ -142,6 +158,7 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             select
                             error={!!errors.geslacht}
                             helperText={errors.geslacht}
+                            required={true}
                         >
                             <MenuItem value="male">Male</MenuItem>
                             <MenuItem value="female">Female</MenuItem>
@@ -157,6 +174,7 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             select
                             error={!!errors.voorkeurVoeding}
                             helperText={errors.voorkeurVoeding}
+                            required={true}
                         >
                             <MenuItem value="standaard">Standaard</MenuItem>
                             <MenuItem value="vegetarisch">Vegetarisch</MenuItem>
@@ -171,23 +189,38 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             margin="normal"
                             error={!!errors.redenVanOpname}
                             helperText={errors.redenVanOpname}
+                            required={true}
                         />
-                        <Button
-                            variant="contained"
-                            color="primary"
-                            onClick={() => handleSaveClick(onSave)}
-                            sx={{marginTop: '20px'}}
-                        >
-                            Save
-                        </Button>
-                        <Button
-                            variant="contained"
-                            color="primary"
-                            onClick={() => handleCancelClick()}
-                            sx={{marginTop: '20px', marginLeft: '10px'}}
-                        >
-                            Cancel
-                        </Button>
+                        <TextField
+                            label="Remarks"
+                            name="opmerkingen"
+                            value={editedPatient.opmerkingen}
+                            onChange={handleChange}
+                            fullWidth
+                            margin="normal"
+                            error={!!errors.opmerkingen}
+                            helperText={errors.opmerkingen}
+                        />
+                        <Tooltip title="Save">
+                            <Fab
+                                color="primary"
+                                aria-label="save"
+                                onClick={() => handleSaveClick(onSave)}
+                                sx={{marginTop: '20px'}}
+                            >
+                                <SaveIcon/>
+                            </Fab>
+                        </Tooltip>
+                        <Tooltip title="Cancel">
+                            <Fab
+                                color="primary"
+                                aria-label="cancel"
+                                onClick={() => handleCancelClick()}
+                                sx={{marginTop: '20px', marginLeft: '10px'}}
+                            >
+                                <CancelIcon/>
+                            </Fab>
+                        </Tooltip>
                     </>
                 ) : (
                     <>
@@ -203,6 +236,8 @@ const PatientCard: React.FC<PatientCardProps> = ({
                         <Typography variant="body1"><b>Gender</b>: {patient.geslacht}</Typography>
                         <Typography variant="body1"><b>Preferred Food</b>: {patient.voorkeurVoeding}</Typography>
                         <Typography variant="body1"><b>Reason for Admission</b>: {patient.redenVanOpname}</Typography>
+                        <Typography variant="body1"><b>Remarks</b>: {patient.opmerkingen ? patient.opmerkingen : 'none'}
+                        </Typography>
                     </>
                 )}
             </CardContent>

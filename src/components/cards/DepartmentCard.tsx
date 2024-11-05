@@ -1,6 +1,6 @@
 import React from 'react';
 import {useNavigate} from 'react-router-dom';
-import {Department} from '../../model/Department';
+import {Department} from '../../model/Department.ts';
 import {useTheme} from "@mui/material";
 
 interface DepartmentCardProps {

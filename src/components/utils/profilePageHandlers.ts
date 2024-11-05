@@ -1,11 +1,19 @@
-import {useRemoveMedication, useUpdateMedicationAdministered} from "../../hooks/useMedications.ts";
+import {
+    useAddMedication,
+    useRemoveMedication,
+    useUpdateMedication,
+    useUpdateMedicationAdministered
+} from "../../hooks/usePatientMedications.ts";
 import {useUpdatePatient} from "../../hooks/usePatients.ts";
 import {Patient} from '../../model/Patient';
+import {PatientMedication} from '../../model/PatientMedication.ts';
 
-export const setupProfileHandlers = () => {
+export const setupProfileHandlers = (patientId: number) => {
     const {mutate: updateMedicationAdministered} = useUpdateMedicationAdministered();
     const {mutate: removeMedication} = useRemoveMedication();
     const {mutate: updatePatient} = useUpdatePatient();
+    const {mutate: addMedication} = useAddMedication(patientId);
+    const {mutate: updateMedication} = useUpdateMedication(patientId);
 
     const handleMedicationAdministered = async (medicationId: number) => {
         updateMedicationAdministered(medicationId);
@@ -22,5 +30,19 @@ export const setupProfileHandlers = () => {
         updatePatient(updatedPatient);
     };
 
-    return {handleMedicationAdministered, handleRemoveMedication, handleSavePatient};
+    const handleAddMedication = async (newMedication: PatientMedication) => {
+        addMedication(newMedication);
+    };
+
+    const handleUpdateMedication = async (updatedMedication: PatientMedication) => {
+        updateMedication(updatedMedication);
+    };
+
+    return {
+        handleMedicationAdministered,
+        handleRemoveMedication,
+        handleSavePatient,
+        handleAddMedication,
+        handleUpdateMedication
+    };
 };
