@@ -10,7 +10,6 @@ import {darkTheme, lightTheme} from './styles/theme';
 import HomePage from "./components/HomePage.tsx";
 import Departments from "./components/department/Departments.tsx";
 import DepartmentDetail from "./components/department/DepartmentDetail.tsx";
-import DataContextProvider from "./context/DataContextProvider.tsx";
 import ProfilePage from "./components/ProfilePage.tsx";
 import PatientListPage from "./components/PatientListPage.tsx";
 import useLocalStorage from "./hooks/useLocalStorage.ts";
@@ -29,42 +28,39 @@ function App() {
     const handleDrawerToggle = () => {
         setDrawerOpen(!drawerOpen);
     };
-    if (darkMode) {
-        return (
-            <>
-                <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
-                    <CssBaseline/>
-                    <UserContextProvider>
-                        <DataContextProvider>
-                            <BrowserRouter>
-                                <Header isOpen={drawerOpen}
-                                        onClose={() => setDrawerOpen(false)}
-                                        onOpenDrawer={handleDrawerToggle}
-                                        toggleDarkMode={toggleDarkMode}
-                                        darkMode={darkMode}/>
-                                <main className="mb-5 main-content">
-                                    <Routes>
-                                        <Route path="/" element={<HomePage/>}/>
-                                        <Route path="/departments" element={<Departments/>}/>
-                                        <Route
-                                            path="/departments/:id"
-                                            element={<DepartmentDetail/>}
-                                        />
-                                        <Route path="/profile" element={<ProfilePage/>}/>
-                                        <Route path="/profile/:id" element={<ProfilePage/>}/>
-                                        <Route path="/patients" element={<PatientListPage/>}/>
+    return (
+        <>
+            <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
+                <CssBaseline/>
+                <UserContextProvider>
+                    <BrowserRouter>
+                        <Header isOpen={drawerOpen}
+                                onClose={() => setDrawerOpen(false)}
+                                onOpenDrawer={handleDrawerToggle}
+                                toggleDarkMode={toggleDarkMode}
+                                darkMode={darkMode}/>
+                        <main className="mb-5 main-content">
+                            <Routes>
+                                <Route path="/" element={<HomePage/>}/>
+                                <Route path="/departments" element={<Departments/>}/>
+                                <Route
+                                    path="/departments/:id"
+                                    element={<DepartmentDetail/>}
+                                />
+                                <Route path="/profile" element={<ProfilePage/>}/>
+                                <Route path="/profile/:id" element={<ProfilePage/>}/>
+                                <Route path="/patients" element={<PatientListPage/>}/>
 
-                                        {/*<Route path="/settings" element={<Settings/>}/>*/}
-                                    </Routes>
-                                </main>
-                            </BrowserRouter>
-                        </DataContextProvider>
-                        {/*<Footer/>*/}
-                    </UserContextProvider>
-                </ThemeProvider>
-            </>
-        )
-    }
+                                {/*<Route path="/settings" element={<Settings/>}/>*/}
+                            </Routes>
+                        </main>
+                    </BrowserRouter>
+                    {/*<Footer/>*/}
+                </UserContextProvider>
+            </ThemeProvider>
+        </>
+    )
+
 }
 
 export default App

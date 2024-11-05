@@ -3,29 +3,29 @@ import {useEffect, useState} from 'react';
 
 export default function useLocalStorage<T>(
     key: string,
-    defaultValue: T | null = null
-): [T | null, (v: T) => void, () => void] {
-    const [value, setValue] = useState<T | null>(defaultValue)
+    defaultValue: T
+): [T, (v: T) => void, () => void] {
+    const [value, setValue] = useState<T>(defaultValue);
 
     useEffect(() => {
         const getValue = async () => {
-            const storageValue = await localForage.getItem<T>(key)
-            setValue(storageValue)
-        }
-        getValue()
-    }, [key])
+            const storageValue = await localForage.getItem<T>(key);
+            setValue(storageValue ?? defaultValue);
+        };
+        getValue();
+    }, [key, defaultValue]);
 
     const setter = (newValue: T) => {
         if (newValue !== value) {
-            localForage.setItem(key, newValue)
-            setValue(newValue)
+            localForage.setItem(key, newValue);
+            setValue(newValue);
         }
-    }
+    };
 
     const remove = () => {
-        localForage.removeItem(key)
-        setValue(null)
-    }
+        localForage.removeItem(key);
+        setValue(defaultValue);
+    };
 
-    return [value, setter, remove]
+    return [value, setter, remove];
 }

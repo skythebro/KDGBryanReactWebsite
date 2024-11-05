@@ -1,40 +1,38 @@
-import React, {useContext, useEffect, useState} from 'react';
-import {Button, CircularProgress} from '@mui/material';
+import React, {useState} from 'react';
+import {Button} from '@mui/material';
 import {Carousel} from 'react-responsive-carousel';
 import {useNavigate} from 'react-router-dom';
 import 'react-responsive-carousel/lib/styles/carousel.min.css';
 import './HomePage.css';
-import {useUser} from "../context/UseUser.tsx";
-import DataContext from "../context/DataContext.tsx";
+import {useUser} from "../hooks/UseUser.tsx";
+import {usePatientByUsername, useUpdatePatientHelpStatusByUserName} from "../hooks/usePatients.ts";
 
 const HomePage: React.FC = () => {
     const {user} = useUser();
-    const dataContext = useContext(DataContext);
     const navigate = useNavigate();
     const [needsHelp, setNeedsHelp] = useState(false);
+    const {mutate: updatePatientHelpStatus} = useUpdatePatientHelpStatusByUserName();
+    const result = usePatientByUsername(user?.userName);
+
+    if (user?.role == 'patient') {
+        if (result) {
+            const {patient, isLoading, isError} = result;
+
+            if (!isLoading && !isError && patient) {
+                if (patient.hulpNodig !== needsHelp) {
+                    setNeedsHelp(patient.hulpNodig || false);
+                }
+            }
+        }
+    }
+
     const handleClick = () => {
         navigate(`/departments`);
     };
 
     const handleHelpButtonClick = async () => {
-        if (user) {
-            await dataContext.fetchUpdatePatientHelpStatusByUserName(user.userName, true);
-        }
+        updatePatientHelpStatus({userName: user?.userName, helpNeeded: true});
     };
-
-    useEffect(() => {
-        if (user && user.role === 'patient') {
-            dataContext.fetchPatientByNameAndUsername(user.firstName, user.lastName, user.userName).then(patient => {
-                if (patient) {
-                    setNeedsHelp(patient?.hulpNodig);
-                }
-            });
-        }
-    }, [user, dataContext]);
-
-    if (!user) {
-        return <CircularProgress color="info" size="6rem"/>;
-    }
 
     return (
         <div className="homepage-container" style={{marginTop: '50px', marginBottom: '50px'}}>

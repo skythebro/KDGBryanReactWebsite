@@ -1,46 +1,42 @@
-import React, {useContext, useEffect, useState} from 'react';
+import React, {useState} from 'react';
 import {Button, Card, CardContent, Tooltip, Typography, useTheme} from '@mui/material';
 import {Room} from '../../model/Room';
 import {Patient} from "../../model/Patient";
 import {Medication} from "../../model/Medication";
-import {useUser} from "../../context/UseUser";
-import DataContext from "../../context/DataContext";
+import {useUser} from "../../hooks/UseUser.tsx";
 import {useNavigate} from 'react-router-dom';
-import {handleHelpStatusReset} from "../utils/HandleHelpStatusReset.ts";
-import {getSharedLogic} from '../utils/RoomUtils.ts';
+import {getSharedLogic} from '../utils/RoomLogicUtil.ts';
 import AddPatientDialog from './AddPatientDialog.tsx';
-import {handleAddPatientToRoom, handleConfirmAddPatient, handleRemovePatientFromRoom} from '../utils/RoomHelper.ts';
+import {handleAddPatientToRoom} from '../utils/PatientRoomHandlers.ts';
+import {User} from '../../context/UserContext.ts';
 
 interface RoomCardProps {
     room: Room;
     patient: Patient | null;
     patients?: Patient[];
     medications?: Medication[];
-    refreshData: () => void;
+    handleConfirmAddPatient: (selectedPatientId: string, room: Room, setIsModalOpen: (isOpen: boolean) => void) => Promise<void>;
+    handleRemovePatientFromRoom: (patient: Patient | null, room: Room) => Promise<void>;
+    handleHelpStatusReset: (patient: Patient | null, user: User | null, isNurseOrDoctor: boolean) => void;
+
+
 }
 
 const RoomCard: React.FC<RoomCardProps> = ({
-                                               room: initialRoom,
-                                               patient: initialPatient,
+                                               room,
+                                               patient,
                                                patients = [],
                                                medications = [],
-                                               refreshData
+                                               handleConfirmAddPatient,
+                                               handleRemovePatientFromRoom,
+                                               handleHelpStatusReset
                                            }) => {
     const {user} = useUser();
-    const dataContext = useContext(DataContext);
     const theme = useTheme();
     const navigate = useNavigate();
-    const [room, setRoom] = useState(initialRoom);
-    const [patient, setPatient] = useState<Patient | null>(initialPatient);
-    const [patientNeedsHelp, setPatientNeedsHelp] = useState(initialPatient?.hulpNodig || false);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedPatientId, setSelectedPatientId] = useState<string>('');
 
-    useEffect(() => {
-        setRoom(initialRoom);
-        setPatient(initialPatient);
-        setPatientNeedsHelp(initialPatient?.hulpNodig || false);
-    }, [initialRoom, initialPatient]);
 
     let isNurseOrDoctor = false;
     if (user) {
@@ -49,10 +45,10 @@ const RoomCard: React.FC<RoomCardProps> = ({
 
     const {handleViewProfile, borderColor} = getSharedLogic({
         user,
-        patient,
-        room,
+        patient: patient || null,
+        room: room || null,
         medications,
-        patientNeedsHelp,
+        patientNeedsHelp: patient?.hulpNodig || false,
         navigate
     });
 
@@ -69,7 +65,7 @@ const RoomCard: React.FC<RoomCardProps> = ({
                 height: '100%'
             }}>
                 <CardContent>
-                    {patientNeedsHelp && isNurseOrDoctor && (
+                    {(patient?.hulpNodig || false) && isNurseOrDoctor && (
                         <Tooltip title="Click to mark help request as resolved">
                             <Button
                                 sx={{
@@ -84,7 +80,7 @@ const RoomCard: React.FC<RoomCardProps> = ({
                                         boxShadow: '0px 4px 8px rgba(0, 0, 0, 0.5)',
                                     }
                                 }}
-                                onClick={() => handleHelpStatusReset(patient, user, isNurseOrDoctor, dataContext, setPatientNeedsHelp)}
+                                onClick={() => handleHelpStatusReset(patient, user, isNurseOrDoctor)}
                             >
                                 <Typography variant="body2" color={"textPrimary"}>Patient needs help!</Typography>
                             </Button>
@@ -106,8 +102,7 @@ const RoomCard: React.FC<RoomCardProps> = ({
                             </Button>
                             <Button variant="contained" color="error" sx={{marginTop: '10px', marginLeft: '10px'}}
                                     onClick={async () => {
-                                        await handleRemovePatientFromRoom(patient, room, dataContext);
-                                        refreshData();
+                                        await handleRemovePatientFromRoom(patient, room);
                                     }}>
                                 Remove from room
                             </Button>
@@ -128,8 +123,7 @@ const RoomCard: React.FC<RoomCardProps> = ({
                 selectedPatientId={selectedPatientId}
                 onSelectPatient={(id) => setSelectedPatientId(id)}
                 onConfirm={async () => {
-                    await handleConfirmAddPatient(selectedPatientId, room, dataContext, setIsModalOpen);
-                    refreshData();
+                    await handleConfirmAddPatient(selectedPatientId, room, setIsModalOpen);
                 }}
             />
         </div>

@@ -1,7 +1,7 @@
 import React from 'react';
 import {Button, Card, CardContent, Typography} from '@mui/material';
 import {Medication} from '../model/Medication';
-import {useUser} from "../context/UseUser.tsx";
+import {useUser} from "../hooks/UseUser.tsx";
 
 interface MedicationCardProps {
     med: Medication;
@@ -30,14 +30,16 @@ const MedicationCard: React.FC<MedicationCardProps> = ({
                         <Typography variant="body1"><b>Last Effectively
                             Administered</b>: {new Date(med.laatstEffectiefToegediend).toLocaleString()}</Typography>
                     )}
-                    <Button
-                        variant="contained"
-                        color="primary"
-                        onClick={() => handleMedicationAdministered(med.id)}
-                        disabled={!needsAdministering}
-                    >
-                        {needsAdministering ? 'Administer Medication' : 'Medication Already Administered'}
-                    </Button>
+                    {(user.role === 'nurse' || user.role === 'doctor') && (
+                        <Button
+                            variant="contained"
+                            color="primary"
+                            onClick={() => handleMedicationAdministered(med.id)}
+                            disabled={!needsAdministering}
+                        >
+                            {needsAdministering ? 'Administer Medication' : 'Medication Already Administered'}
+                        </Button>
+                    )}
                     {user.role === 'doctor' && (
                         <Button
                             variant="contained"

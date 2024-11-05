@@ -20,7 +20,7 @@ export const getRoomByPatientId = async (patientId: number) => {
 }
 
 export const removePatientFromRoom = async (roomId: number) => {
-    return await axios.patch(`/rooms/${roomId}`, {patientId: null});
+    return await axios.patch(`/rooms/${roomId}`, {patientId: -1});
 }
 
 export const addPatientToRoom = async (patientId: number, roomId: number) => {

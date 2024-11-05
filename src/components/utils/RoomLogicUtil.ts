@@ -7,7 +7,7 @@ import {NavigateFunction} from "react-router-dom";
 interface SharedLogicParams {
     user: any;
     patient: Patient | null;
-    room: Room;
+    room: Room | null;
     medications: Medication[];
     patientNeedsHelp: boolean;
     navigate: NavigateFunction;
@@ -25,8 +25,8 @@ export const getSharedLogic = ({user, patient, room, medications, patientNeedsHe
     }
 
     const borderColor = !user || (user.role !== 'nurse' && user.role !== 'doctor')
-        ? room.patientId ? 'orange' : 'green'
-        : patientNeedsHelp ? 'red' : room.patientId ? urgencyColor : 'green';
+        ? room?.patientId ? 'orange' : 'green'
+        : patientNeedsHelp ? 'red' : room?.patientId ? urgencyColor : 'green';
 
     return {handleViewProfile, borderColor};
 };

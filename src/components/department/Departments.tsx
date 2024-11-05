@@ -1,47 +1,23 @@
-import React, {useCallback, useContext, useEffect, useRef, useState} from 'react';
+import React from 'react';
 import DepartmentCard from './DepartmentCard.tsx';
 import './Departments.css';
 import {CircularProgress, useTheme} from "@mui/material";
-import DataContext from "../../context/DataContext.tsx";
-import {Department} from "../../model/Department.ts";
+import {useDepartments} from "../../hooks/useDepartments.ts";
 
 const Departments: React.FC = () => {
-    const dataContext = useContext(DataContext);
     const theme = useTheme();
-    const pollingRef = useRef<number | null>(null);
-    const [departments, setDepartments] = useState<Department[] | null>(null);
-    const fetchDepartments = async () => {
-        if (dataContext) {
-            const data = await dataContext.fetchDepartments();
-            setDepartments(data);
-        }
-    };
+    const {
+        departments: departments,
+        isLoading: isDepartmentsLoading,
+        isError: isDepartmentsError
+    } = useDepartments();
 
-    const memoizedFetchDepartments = useCallback(fetchDepartments, [dataContext]);
-    useEffect(() => {
-        if (dataContext) {
-            const startPolling = () => {
-                if (pollingRef.current === null) { // Only start polling if it hasn't started yet
-                    pollingRef.current = window.setInterval(() => {
-                        memoizedFetchDepartments();
-                    }, 30000); // Poll every 30 seconds
-                }
-            };
+    if (isDepartmentsLoading) {
+        return <CircularProgress color="info" size="6rem"/>;
+    }
 
-            memoizedFetchDepartments();
-            startPolling();
-
-            return () => {
-                if (pollingRef.current !== null) {
-                    clearInterval(pollingRef.current);
-                    pollingRef.current = null;
-                }
-            };
-        }
-    }, [dataContext, memoizedFetchDepartments]);
-
-    if (!departments) {
-        return <CircularProgress color="secondary" size="6rem"/>;
+    if (isDepartmentsError) {
+        return <div>Failed to load departments</div>;
     }
 
     return (

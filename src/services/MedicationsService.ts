@@ -10,11 +10,11 @@ export const getMedicationsByPatientId = async (patientId: number) => {
 };
 
 export const updateMedicationAdministered = async (medicationId: number) => {
-    await axios.patch(`/medications/${medicationId}`, {
+    return await axios.patch(`/medications/${medicationId}`, {
         laatstEffectiefToegediend: new Date().toISOString()
     });
 }
 
 export const removeMedication = async (medicationId: number) => {
-    await axios.delete(`/medications/${medicationId}`);
+    return await axios.delete(`/medications/${medicationId}`);
 }

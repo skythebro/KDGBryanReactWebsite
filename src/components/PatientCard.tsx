@@ -1,16 +1,22 @@
 import React, {useEffect} from 'react';
 import {Button, Card, CardContent, MenuItem, TextField, Typography} from '@mui/material';
 import {Patient} from '../model/Patient';
-import {useUser} from '../context/UseUser';
-import {usePatientForm} from './utils/PatientFormUtils';
+import {useUser} from '../hooks/UseUser.tsx';
+import {usePatientForm} from './utils/PatientFormHandlers.ts';
 
 interface PatientCardProps {
     patient: Patient;
     onSave: (updatedPatient: Patient) => void;
     isEditing?: boolean;
+    onCancel?: () => void;
 }
 
-const PatientCard: React.FC<PatientCardProps> = ({patient, onSave, isEditing: initialEditing = false}) => {
+const PatientCard: React.FC<PatientCardProps> = ({
+                                                     patient,
+                                                     onSave,
+                                                     isEditing: initialEditing = false,
+                                                     onCancel
+                                                 }) => {
     const {user} = useUser();
     const {
         isEditing,
@@ -26,6 +32,13 @@ const PatientCard: React.FC<PatientCardProps> = ({patient, onSave, isEditing: in
         setIsEditing(initialEditing);
     }, [initialEditing, setIsEditing]);
 
+    const handleCancelClick = () => {
+        setIsEditing(false);
+        if (onCancel) {
+            onCancel();
+        }
+    };
+
     return (
         <Card sx={{margin: '20px 0', maxWidth: '500px', position: 'relative'}}>
             <CardContent>
@@ -33,7 +46,7 @@ const PatientCard: React.FC<PatientCardProps> = ({patient, onSave, isEditing: in
                     <Button
                         variant="contained"
                         color="primary"
-                        onClick={handleEditClick}
+                        onClick={() => handleEditClick(patient)}
                         sx={{position: 'absolute', top: '10px', right: '10px'}}
                     >
                         Edit
@@ -166,6 +179,14 @@ const PatientCard: React.FC<PatientCardProps> = ({patient, onSave, isEditing: in
                             sx={{marginTop: '20px'}}
                         >
                             Save
+                        </Button>
+                        <Button
+                            variant="contained"
+                            color="primary"
+                            onClick={() => handleCancelClick()}
+                            sx={{marginTop: '20px', marginLeft: '10px'}}
+                        >
+                            Cancel
                         </Button>
                     </>
                 ) : (

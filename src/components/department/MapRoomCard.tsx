@@ -1,15 +1,14 @@
-import React, {useContext, useEffect, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {Button, Card, CardContent, Tooltip, Typography, useTheme} from '@mui/material';
 import {Room} from '../../model/Room';
-import DataContext from "../../context/DataContext";
 import {Patient} from "../../model/Patient";
 import {Medication} from "../../model/Medication";
-import {useUser} from "../../context/UseUser";
+import {useUser} from "../../hooks/UseUser.tsx";
 import {useNavigate} from 'react-router-dom';
-import {handleHelpStatusReset} from "../utils/HandleHelpStatusReset.ts";
-import {getSharedLogic} from '../utils/RoomUtils.ts';
+import {getSharedLogic} from '../utils/RoomLogicUtil.ts';
 import AddPatientDialog from "./AddPatientDialog.tsx";
-import {handleAddPatientToRoom, handleConfirmAddPatient, handleRemovePatientFromRoom} from '../utils/RoomHelper.ts';
+import {handleAddPatientToRoom} from "../utils/PatientRoomHandlers.ts";
+import {User} from "../../context/UserContext.ts";
 
 interface MapRoomProps {
     room: Room;
@@ -17,7 +16,10 @@ interface MapRoomProps {
     patients?: Patient[];
     medications?: Medication[];
     className?: string;
-    refreshData: () => void;
+    handleConfirmAddPatient: (selectedPatientId: string, room: Room, setIsModalOpen: (isOpen: boolean) => void) => Promise<void>;
+    handleRemovePatientFromRoom: (patient: Patient | null, room: Room) => Promise<void>;
+    handleHelpStatusReset: (patient: Patient | null, user: User | null, isNurseOrDoctor: boolean) => void;
+
 }
 
 const MapRoomCard: React.FC<MapRoomProps> = ({
@@ -26,10 +28,11 @@ const MapRoomCard: React.FC<MapRoomProps> = ({
                                                  patients = [],
                                                  medications = [],
                                                  className,
-                                                 refreshData
+                                                 handleConfirmAddPatient,
+                                                 handleRemovePatientFromRoom,
+                                                 handleHelpStatusReset
                                              }) => {
     const {user} = useUser();
-    const dataContext = useContext(DataContext);
     const theme = useTheme();
     const navigate = useNavigate();
     const [room, setRoom] = useState(initialRoom);
@@ -91,8 +94,7 @@ const MapRoomCard: React.FC<MapRoomProps> = ({
                         </Button>
                         <Button variant="contained" color="error" sx={{marginTop: '10px', marginLeft: '10px'}}
                                 onClick={async () => {
-                                    await handleRemovePatientFromRoom(patient, room, dataContext);
-                                    refreshData();
+                                    await handleRemovePatientFromRoom(patient, room);
                                 }}>
                             Remove from room
                         </Button>
@@ -117,7 +119,7 @@ const MapRoomCard: React.FC<MapRoomProps> = ({
                                         boxShadow: '0px 4px 8px rgba(0, 0, 0, 0.5)',
                                     }
                                 }}
-                                onClick={() => handleHelpStatusReset(patient, user, isNurseOrDoctor, dataContext, setPatientNeedsHelp)}
+                                onClick={() => handleHelpStatusReset(patient, user, isNurseOrDoctor)}
                             >
                                 <Typography variant="body2" color={"textPrimary"}>Patient needs help!</Typography>
                             </Button>
@@ -132,8 +134,7 @@ const MapRoomCard: React.FC<MapRoomProps> = ({
                 selectedPatientId={selectedPatientId}
                 onSelectPatient={(id) => setSelectedPatientId(id)}
                 onConfirm={async () => {
-                    await handleConfirmAddPatient(selectedPatientId, room, dataContext, setIsModalOpen);
-                    refreshData();
+                    await handleConfirmAddPatient(selectedPatientId, room, setIsModalOpen);
                 }}
             />
         </div>

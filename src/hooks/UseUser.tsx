@@ -1,5 +1,5 @@
 import React from "react";
-import UserContext from "./UserContext.ts";
+import UserContext from "../context/UserContext.ts";
 
 export const useUser = () => {
     const context = React.useContext(UserContext);

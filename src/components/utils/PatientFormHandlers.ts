@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import React, {useState} from 'react';
 import {Patient} from '../../model/Patient';
 
 export const usePatientForm = (initialPatient: Patient) => {
@@ -6,7 +6,10 @@ export const usePatientForm = (initialPatient: Patient) => {
     const [editedPatient, setEditedPatient] = useState<Patient>({...initialPatient});
     const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
-    const handleEditClick = () => {
+    const handleEditClick = (patient?: Patient) => {
+        if (patient) {
+            setEditedPatient(patient);
+        }
         setIsEditing(true);
     };
 
@@ -67,6 +70,7 @@ export const usePatientForm = (initialPatient: Patient) => {
     return {
         isEditing,
         setIsEditing,
+        setEditedPatient,
         editedPatient,
         errors,
         handleEditClick,

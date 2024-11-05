@@ -76,8 +76,7 @@
         "width": 250,
         "height": 250
       },
-      "departmentId": 2,
-      "patientId": null
+      "departmentId": 2
     },
     {
       "id": 6,
@@ -230,7 +229,7 @@
       "adres": "JaneStreet 2, 2000 Janestad",
       "rijksregisternummer": "23.45.67.890.12",
       "geboortedatum": "1990-02-02",
-      "geslacht": "vrouw",
+      "geslacht": "female",
       "voorkeurVoeding": "vegetarisch",
       "redenVanOpname": "Arrhythmia",
       "hulpNodig": false
@@ -245,7 +244,7 @@
       "adres": "AliceStreet 3, 3000 Alicetown",
       "rijksregisternummer": "34.56.78.901.23",
       "geboortedatum": "1975-03-03",
-      "geslacht": "vrouw",
+      "geslacht": "male",
       "voorkeurVoeding": "suikervrij",
       "redenVanOpname": "Stroke",
       "hulpNodig": false
@@ -278,6 +277,21 @@
       "geslacht": "male",
       "voorkeurVoeding": "vegetarisch",
       "redenVanOpname": "Big ouch",
+      "hulpNodig": false
+    },
+    {
+      "id": 6,
+      "voornaam": "João",
+      "naam": "Souza Silva",
+      "gebruikersnaam": "JoãoSouzaSilva",
+      "email": "teste@exemplo.us",
+      "telefoonnummer": "0479821253",
+      "adres": "Rua Inexistente, 2000",
+      "rijksregisternummer": "67.23.32.140.12",
+      "geboortedatum": "2001-06-14",
+      "geslacht": "male",
+      "voorkeurVoeding": "vegetarisch",
+      "redenVanOpname": "Pain",
       "hulpNodig": false
     }
   ],
