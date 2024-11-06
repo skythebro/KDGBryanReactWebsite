@@ -27,7 +27,8 @@ export const useRoomById = (roomId: number) => {
 export const useRoomsByDepartmentId = (departmentId: number) => {
     const {isLoading, isError, data: rooms} = useQuery({
         queryKey: ['rooms', departmentId],
-        queryFn: () => getRoomsByDepartmentId(departmentId)
+        queryFn: () => getRoomsByDepartmentId(departmentId),
+        refetchInterval: 30000
     });
     return {isLoading, isError, rooms};
 };
@@ -35,7 +36,8 @@ export const useRoomsByDepartmentId = (departmentId: number) => {
 export const useRoomByPatientId = (patientId: number) => {
     const {isLoading, isError, data: room} = useQuery({
         queryKey: ['room', patientId],
-        queryFn: () => getRoomByPatientId(patientId)
+        queryFn: () => getRoomByPatientId(patientId),
+        refetchInterval: 30000
     });
     return {isLoading, isError, room};
 };

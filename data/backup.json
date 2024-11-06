@@ -21,8 +21,8 @@
       "coordinates": {
         "x": 50,
         "y": 50,
-        "width": 200,
-        "height": 200
+        "width": 400,
+        "height": 400
       },
       "departmentId": 1,
       "patientId": 3
@@ -33,9 +33,9 @@
       "type": "luxe",
       "coordinates": {
         "x": 50,
-        "y": 260,
-        "width": 200,
-        "height": 200
+        "y": 460,
+        "width": 400,
+        "height": 400
       },
       "departmentId": 1,
       "patientId": 2
@@ -47,8 +47,8 @@
       "coordinates": {
         "x": 50,
         "y": 50,
-        "width": 250,
-        "height": 300
+        "width": 400,
+        "height": 400
       },
       "departmentId": 2,
       "patientId": 1
@@ -59,95 +59,83 @@
       "type": "luxe",
       "coordinates": {
         "x": 50,
-        "y": 360,
-        "width": 250,
+        "y": 460,
+        "width": 400,
+        "height": 400
+      },
+      "departmentId": 2,
+      "patientId": 4
+    },
+    {
+      "id": 5,
+      "name": "Room 204",
+      "type": "base",
+      "coordinates": {
+        "x": 690,
+        "y": 50,
+        "width": 350,
         "height": 300
       },
       "departmentId": 2,
       "patientId": 5
     },
     {
-      "id": 5,
-      "name": "Room 204",
-      "type": "basis",
-      "coordinates": {
-        "x": 550,
-        "y": 50,
-        "width": 250,
-        "height": 250
-      },
-      "departmentId": 2
-    },
-    {
       "id": 6,
       "name": "Room 205",
-      "type": "basis",
+      "type": "base",
       "coordinates": {
-        "x": 550,
-        "y": 310,
-        "width": 250,
-        "height": 250
+        "x": 690,
+        "y": 360,
+        "width": 350,
+        "height": 300
       },
       "departmentId": 2
     },
     {
       "id": 7,
       "name": "Room 206",
-      "type": "basis",
+      "type": "luxe",
       "coordinates": {
-        "x": 550,
-        "y": 570,
-        "width": 250,
-        "height": 250
+        "x": 690,
+        "y": 670,
+        "width": 350,
+        "height": 400
       },
       "departmentId": 2
     },
     {
       "id": 8,
       "name": "Room 207",
-      "type": "basis",
+      "type": "luxe",
       "coordinates": {
-        "x": 810,
-        "y": 570,
-        "width": 250,
-        "height": 250
+        "x": 1050,
+        "y": 670,
+        "width": 350,
+        "height": 400
       },
       "departmentId": 2
     },
     {
       "id": 9,
       "name": "Room 208",
-      "type": "basis",
+      "type": "base",
       "coordinates": {
-        "x": 810,
-        "y": 310,
-        "width": 250,
-        "height": 250
+        "x": 1050,
+        "y": 360,
+        "width": 350,
+        "height": 300
       },
       "departmentId": 2
-    },
-    {
-      "id": 10,
-      "name": "Room 209",
-      "type": "basis",
-      "coordinates": {
-        "x": 810,
-        "y": 50,
-        "width": 250,
-        "height": 250
-      },
-      "departmentId": 2,
-      "patientId": 4
     },
     {
       "id": 11,
       "name": "Room 210",
       "type": "luxe",
       "coordinates": {
-        "x": 1300,
+        "x": 1600,
         "y": 50,
-        "width": 250,
-        "height": 300
+        "width": 400,
+        "height": 400
       },
       "departmentId": 2
     },
@@ -156,10 +144,10 @@
       "name": "Room 211",
       "type": "luxe",
       "coordinates": {
-        "x": 1300,
-        "y": 360,
-        "width": 250,
-        "height": 300
+        "x": 1600,
+        "y": 460,
+        "width": 400,
+        "height": 400
       },
       "departmentId": 2
     },
@@ -168,10 +156,10 @@
       "name": "Room 212",
       "type": "luxe",
       "coordinates": {
-        "x": 1300,
-        "y": 670,
-        "width": 250,
-        "height": 300
+        "x": 1600,
+        "y": 870,
+        "width": 400,
+        "height": 400
       },
       "departmentId": 2
     },
@@ -181,26 +169,11 @@
       "type": "luxe",
       "coordinates": {
         "x": 50,
-        "y": 670,
-        "width": 250,
-        "height": 300
+        "y": 870,
+        "width": 400,
+        "height": 400
       },
       "departmentId": 2
-    },
-    {
-      "roomId": 4,
-      "patientId": "5",
-      "id": 15
-    },
-    {
-      "roomId": 15,
-      "patientId": "5",
-      "id": 16
-    },
-    {
-      "roomId": 5,
-      "patientId": "5",
-      "id": 17
     }
   ],
   "patients": [
@@ -215,10 +188,10 @@
       "rijksregisternummer": "12.34.56.789.01",
       "geboortedatum": "1980-01-01",
       "geslacht": "male",
-      "voorkeurVoeding": "standaard",
+      "voorkeurVoeding": "Standard",
       "redenVanOpname": "Heart surgery",
       "hulpNodig": true,
-      "opmerkingen": "test"
+      "opmerkingen": "No known allergies"
     },
     {
       "id": 2,
@@ -231,7 +204,7 @@
       "rijksregisternummer": "23.45.67.890.12",
       "geboortedatum": "1990-02-02",
       "geslacht": "female",
-      "voorkeurVoeding": "vegetarisch",
+      "voorkeurVoeding": "Vegetarian",
       "redenVanOpname": "Arrhythmia",
       "hulpNodig": false
     },
@@ -246,7 +219,7 @@
       "rijksregisternummer": "34.56.78.901.23",
       "geboortedatum": "1975-03-03",
       "geslacht": "male",
-      "voorkeurVoeding": "suikervrij",
+      "voorkeurVoeding": "Sugarfree",
       "redenVanOpname": "Stroke",
       "hulpNodig": false
     },
@@ -261,7 +234,7 @@
       "rijksregisternummer": "45.67.89.012.34",
       "geboortedatum": "1965-04-04",
       "geslacht": "male",
-      "voorkeurVoeding": "standaard",
+      "voorkeurVoeding": "Standard",
       "redenVanOpname": "Epilepsy",
       "hulpNodig": false
     },
@@ -276,7 +249,7 @@
       "rijksregisternummer": "67.23.45.890.12",
       "geboortedatum": "1999-03-17",
       "geslacht": "male",
-      "voorkeurVoeding": "vegetarisch",
+      "voorkeurVoeding": "Vegetarian",
       "redenVanOpname": "Big ouch",
       "hulpNodig": false
     },
@@ -291,7 +264,7 @@
       "rijksregisternummer": "67.23.32.140.12",
       "geboortedatum": "2001-06-14",
       "geslacht": "male",
-      "voorkeurVoeding": "vegetarisch",
+      "voorkeurVoeding": "Vegetarian",
       "redenVanOpname": "Pain",
       "hulpNodig": false
     }
@@ -304,7 +277,7 @@
       "hoeveelheid": 100,
       "dagelijksTijdstipVanToediening": "08:00",
       "reden": "Pain relief",
-      "laatstEffectiefToegediend": "2024-11-02T05:58:09.782Z"
+      "laatstEffectiefToegediend": "2024-11-06T10:39:45.910Z"
     },
     {
       "id": 2,
@@ -360,12 +333,13 @@
       "laatstEffectiefToegediend": "2024-11-01T08:56:50.520Z"
     },
     {
-      "id": 8,
-      "type": "Aspirin",
-      "hoeveelheid": 500,
-      "dagelijksTijdstipVanToediening": "16:00",
-      "reden": "test",
-      "laatstEffectiefToegediend": "2024-11-05T15:48:00.000Z"
+      "id": 9,
+      "patientId": 4,
+      "type": "Amiodarone",
+      "hoeveelheid": 100,
+      "dagelijksTijdstipVanToediening": "04:00",
+      "reden": "To annoy the nurses",
+      "laatstEffectiefToegediend": ""
     }
   ],
   "medications": [
@@ -394,5 +368,30 @@
       "type": "Lamotrigine"
     }
   ],
-  "notes": []
+  "notes": [
+    {
+      "id": 1,
+      "content": "<p><strong style=\"color: rgb(188, 190, 196);\">contentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontent</strong></p>",
+      "canPatientRead": false,
+      "patientId": 1
+    },
+    {
+      "id": 2,
+      "content": "<h1><span class=\"ql-font-serif\">test</span></h1><p><strong>fred</strong></p><p><a rel=\"noopener noreferrer\">test</a></p><p><br></p><p><span style=\"color: rgb(250, 204, 204);\">freeeee</span><span style=\"color: rgb(230, 0, 0);\">dom</span></p>",
+      "canPatientRead": true,
+      "patientId": 1
+    },
+    {
+      "id": 3,
+      "content": "<p>test</p>",
+      "canPatientRead": false,
+      "patientId": 4
+    },
+    {
+      "id": 4,
+      "content": "<p>freeeeee</p>",
+      "canPatientRead": false,
+      "patientId": 4
+    }
+  ]
 }

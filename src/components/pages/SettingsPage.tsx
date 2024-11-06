@@ -44,6 +44,7 @@ const SettingsPage: React.FC = () => {
     const [funnyMode, setFunnyMode] = useState(false);
     const prevSettingsRef = useRef(settings);
 
+    document.title = 'Settings - MedBuddy';
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const {name, checked} = event.target;
@@ -108,9 +109,10 @@ const SettingsPage: React.FC = () => {
     }
 
     return (
-        <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', height: '90vh'}}>
+        <div className={"settings-container"}
+             style={{display: 'flex', justifyContent: 'center', alignItems: 'center', height: '90vh'}}>
             <Paper elevation={3} style={{padding: '20px', maxWidth: '600px', width: '100%', position: 'relative'}}>
-                <Typography variant="h4" gutterBottom>Settings</Typography>
+                <Typography variant="h4" gutterBottom>Settings - MedBuddy</Typography>
                 <Tooltip title={"This button does nothing..."}>
                     <Fab
                         size={'small'}

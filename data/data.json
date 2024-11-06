@@ -21,8 +21,8 @@
       "coordinates": {
         "x": 50,
         "y": 50,
-        "width": 200,
-        "height": 200
+        "width": 400,
+        "height": 400
       },
       "departmentId": 1,
       "patientId": 3
@@ -33,9 +33,9 @@
       "type": "luxe",
       "coordinates": {
         "x": 50,
-        "y": 260,
-        "width": 200,
-        "height": 200
+        "y": 460,
+        "width": 400,
+        "height": 400
       },
       "departmentId": 1,
       "patientId": 2
@@ -47,8 +47,8 @@
       "coordinates": {
         "x": 50,
         "y": 50,
-        "width": 250,
-        "height": 300
+        "width": 400,
+        "height": 400
       },
       "departmentId": 2,
       "patientId": 1
@@ -59,22 +59,22 @@
       "type": "luxe",
       "coordinates": {
         "x": 50,
-        "y": 360,
-        "width": 250,
-        "height": 300
+        "y": 460,
+        "width": 400,
+        "height": 400
       },
       "departmentId": 2,
-      "patientId": -1
+      "patientId": 4
     },
     {
       "id": 5,
       "name": "Room 204",
-      "type": "basis",
+      "type": "base",
       "coordinates": {
-        "x": 550,
+        "x": 690,
         "y": 50,
-        "width": 250,
-        "height": 250
+        "width": 350,
+        "height": 300
       },
       "departmentId": 2,
       "patientId": 5
@@ -82,73 +82,60 @@
     {
       "id": 6,
       "name": "Room 205",
-      "type": "basis",
+      "type": "base",
       "coordinates": {
-        "x": 550,
-        "y": 310,
-        "width": 250,
-        "height": 250
+        "x": 690,
+        "y": 360,
+        "width": 350,
+        "height": 300
       },
       "departmentId": 2
     },
     {
       "id": 7,
       "name": "Room 206",
-      "type": "basis",
+      "type": "luxe",
       "coordinates": {
-        "x": 550,
-        "y": 570,
-        "width": 250,
-        "height": 250
+        "x": 690,
+        "y": 670,
+        "width": 350,
+        "height": 400
       },
       "departmentId": 2
     },
     {
       "id": 8,
       "name": "Room 207",
-      "type": "basis",
+      "type": "luxe",
       "coordinates": {
-        "x": 810,
-        "y": 570,
-        "width": 250,
-        "height": 250
+        "x": 1050,
+        "y": 670,
+        "width": 350,
+        "height": 400
       },
       "departmentId": 2
     },
     {
       "id": 9,
       "name": "Room 208",
-      "type": "basis",
+      "type": "base",
       "coordinates": {
-        "x": 810,
-        "y": 310,
-        "width": 250,
-        "height": 250
+        "x": 1050,
+        "y": 360,
+        "width": 350,
+        "height": 300
       },
       "departmentId": 2
-    },
-    {
-      "id": 10,
-      "name": "Room 209",
-      "type": "basis",
-      "coordinates": {
-        "x": 810,
-        "y": 50,
-        "width": 250,
-        "height": 250
-      },
-      "departmentId": 2,
-      "patientId": 4
     },
     {
       "id": 11,
       "name": "Room 210",
       "type": "luxe",
       "coordinates": {
-        "x": 1300,
+        "x": 1600,
         "y": 50,
-        "width": 250,
-        "height": 300
+        "width": 400,
+        "height": 400
       },
       "departmentId": 2
     },
@@ -157,10 +144,10 @@
       "name": "Room 211",
       "type": "luxe",
       "coordinates": {
-        "x": 1300,
-        "y": 360,
-        "width": 250,
-        "height": 300
+        "x": 1600,
+        "y": 460,
+        "width": 400,
+        "height": 400
       },
       "departmentId": 2
     },
@@ -169,10 +156,10 @@
       "name": "Room 212",
       "type": "luxe",
       "coordinates": {
-        "x": 1300,
-        "y": 670,
-        "width": 250,
-        "height": 300
+        "x": 1600,
+        "y": 870,
+        "width": 400,
+        "height": 400
       },
       "departmentId": 2
     },
@@ -182,26 +169,11 @@
       "type": "luxe",
       "coordinates": {
         "x": 50,
-        "y": 670,
-        "width": 250,
-        "height": 300
+        "y": 870,
+        "width": 400,
+        "height": 400
       },
       "departmentId": 2
-    },
-    {
-      "roomId": 4,
-      "patientId": "5",
-      "id": 15
-    },
-    {
-      "roomId": 15,
-      "patientId": "5",
-      "id": 16
-    },
-    {
-      "roomId": 5,
-      "patientId": "5",
-      "id": 17
     }
   ],
   "patients": [
@@ -361,12 +333,13 @@
       "laatstEffectiefToegediend": "2024-11-01T08:56:50.520Z"
     },
     {
-      "id": 8,
-      "type": "Aspirin",
-      "hoeveelheid": 500,
-      "dagelijksTijdstipVanToediening": "16:00",
-      "reden": "test",
-      "laatstEffectiefToegediend": "2024-11-05T15:48:00.000Z"
+      "id": 9,
+      "patientId": 4,
+      "type": "Amiodarone",
+      "hoeveelheid": 100,
+      "dagelijksTijdstipVanToediening": "04:00",
+      "reden": "To annoy the nurses",
+      "laatstEffectiefToegediend": ""
     }
   ],
   "medications": [
@@ -398,7 +371,7 @@
   "notes": [
     {
       "id": 1,
-      "content": "<p><span style=\"color: rgb(188, 190, 196);\">{</span><span style=\"color: rgb(169, 183, 198);\">user </span><span style=\"color: rgb(188, 190, 196);\">&amp;&amp; (</span><span style=\"color: rgb(169, 183, 198);\">user</span><span style=\"color: rgb(188, 190, 196);\">.</span><span style=\"color: rgb(199, 125, 187);\">role </span><span style=\"color: rgb(188, 190, 196);\">=== </span><span style=\"color: rgb(106, 171, 115);\">'nurse' </span><span style=\"color: rgb(188, 190, 196);\">|| </span><span style=\"color: rgb(169, 183, 198);\">user</span><span style=\"color: rgb(188, 190, 196);\">.</span><span style=\"color: rgb(199, 125, 187);\">role </span><span style=\"color: rgb(188, 190, 196);\">=== </span><span style=\"color: rgb(106, 171, 115);\">'doctor'</span><span style=\"color: rgb(188, 190, 196);\">) &amp;&amp; </span><span style=\"color: rgb(169, 183, 198);\">showEditor </span><span style=\"color: rgb(188, 190, 196);\">&amp;&amp; (</span></p><p><span style=\"color: rgb(188, 190, 196);\">    </span><span style=\"color: rgb(213, 183, 120);\">&lt;div </span><span style=\"color: rgb(188, 190, 196);\">style</span><span style=\"color: rgb(106, 171, 115);\">=</span><span style=\"color: rgb(188, 190, 196);\">{{</span><span style=\"color: rgb(199, 125, 187);\">marginTop</span><span style=\"color: rgb(188, 190, 196);\">: </span><span style=\"color: rgb(106, 171, 115);\">'5px'</span><span style=\"color: rgb(188, 190, 196);\">, </span><span style=\"color: rgb(199, 125, 187);\">marginBottom</span><span style=\"color: rgb(188, 190, 196);\">: </span><span style=\"color: rgb(106, 171, 115);\">'60px'</span><span style=\"color: rgb(188, 190, 196);\">, </span><span style=\"color: rgb(199, 125, 187);\">display</span><span style=\"color: rgb(188, 190, 196);\">: </span><span style=\"color: rgb(106, 171, 115);\">'flex'</span><span style=\"color: rgb(188, 190, 196);\">, </span><span style=\"color: rgb(199, 125, 187);\">gap</span><span style=\"color: rgb(188, 190, 196);\">: </span><span style=\"color: rgb(106, 171, 115);\">'20px'</span><span style=\"color: rgb(188, 190, 196);\">}}</span><span style=\"color: rgb(213, 183, 120);\">&gt;</span></p><p><span style=\"color: rgb(213, 183, 120);\">        &lt;Editor </span><span style=\"color: rgb(188, 190, 196);\">value</span><span style=\"color: rgb(106, 171, 115);\">=</span><span style=\"color: rgb(188, 190, 196);\">{</span><span style=\"color: rgb(169, 183, 198);\">currentNote</span><span style=\"color: rgb(188, 190, 196);\">} onChange</span><span style=\"color: rgb(106, 171, 115);\">=</span><span style=\"color: rgb(188, 190, 196);\">{</span><span style=\"color: rgb(86, 168, 245);\">handleEditorChange</span><span style=\"color: rgb(188, 190, 196);\">}</span><span style=\"color: rgb(213, 183, 120);\">/&gt;</span></p><p><span style=\"color: rgb(213, 183, 120);\">        &lt;div </span><span style=\"color: rgb(188, 190, 196);\">style</span><span style=\"color: rgb(106, 171, 115);\">=</span><span style=\"color: rgb(188, 190, 196);\">{{</span><span style=\"color: rgb(199, 125, 187);\">display</span><span style=\"color: rgb(188, 190, 196);\">: </span><span style=\"color: rgb(106, 171, 115);\">'flex'</span><span style=\"color: rgb(188, 190, 196);\">, </span><span style=\"color: rgb(199, 125, 187);\">flexDirection</span><span style=\"color: rgb(188, 190, 196);\">: </span><span style=\"color: rgb(106, 171, 115);\">'column'</span><span style=\"color: rgb(188, 190, 196);\">, </span><span style=\"color: rgb(199, 125, 187);\">gap</span><span style=\"color: rgb(188, 190, 196);\">: </span><span style=\"color: rgb(106, 171, 115);\">'10px'</span><span style=\"color: rgb(188, 190, 196);\">}}</span><span style=\"color: rgb(213, 183, 120);\">&gt;</span></p><p><span style=\"color: rgb(213, 183, 120);\">            &lt;Tooltip</span></p><p><span style=\"color: rgb(213, 183, 120);\">                </span><span style=\"color: rgb(188, 190, 196);\">title</span><span style=\"color: rgb(106, 171, 115);\">=</span><span style=\"color: rgb(188, 190, 196);\">{</span><span style=\"color: rgb(169, 183, 198);\">canPatientRead </span><span style=\"color: rgb(188, 190, 196);\">? </span><span style=\"color: rgb(106, 171, 115);\">\"Revoke Patient Read Permission\" </span><span style=\"color: rgb(188, 190, 196);\">: </span><span style=\"color: rgb(106, 171, 115);\">\"Grant Patient Read Permission\"</span><span style=\"color: rgb(188, 190, 196);\">}</span><span style=\"color: rgb(213, 183, 120);\">&gt;</span></p><p><span style=\"color: rgb(213, 183, 120);\">                &lt;Fab </span><span style=\"color: rgb(188, 190, 196);\">size</span><span style=\"color: rgb(106, 171, 115);\">=\"small\" </span><span style=\"color: rgb(188, 190, 196);\">color</span><span style=\"color: rgb(106, 171, 115);\">=\"primary\" </span><span style=\"color: rgb(188, 190, 196);\">onClick</span><span style=\"color: rgb(106, 171, 115);\">=</span><span style=\"color: rgb(188, 190, 196);\">{() =&gt; </span><span style=\"color: rgb(86, 168, 245);\">setCanPatientRead</span><span style=\"color: rgb(188, 190, 196);\">(!</span><span style=\"color: rgb(169, 183, 198);\">canPatientRead</span><span style=\"color: rgb(188, 190, 196);\">)}</span><span style=\"color: rgb(213, 183, 120);\">&gt;</span></p><p><span style=\"color: rgb(213, 183, 120);\">                    </span><span style=\"color: rgb(188, 190, 196);\">{</span><span style=\"color: rgb(169, 183, 198);\">canPatientRead </span><span style=\"color: rgb(188, 190, 196);\">? </span><span style=\"color: rgb(213, 183, 120);\">&lt;VisibilityIcon/&gt; </span><span style=\"color: rgb(188, 190, 196);\">: </span><span style=\"color: rgb(213, 183, 120);\">&lt;VisibilityOffIcon/&gt;</span><span style=\"color: rgb(188, 190, 196);\">}</span></p><p><span style=\"color: rgb(188, 190, 196);\">                </span><span style=\"color: rgb(213, 183, 120);\">&lt;/Fab&gt;</span></p><p><span style=\"color: rgb(213, 183, 120);\">            &lt;/Tooltip&gt;</span></p><p><span style=\"color: rgb(213, 183, 120);\">            &lt;Tooltip </span><span style=\"color: rgb(188, 190, 196);\">title</span><span style=\"color: rgb(106, 171, 115);\">=</span><span style=\"color: rgb(188, 190, 196);\">{</span><span style=\"color: rgb(169, 183, 198);\">editingNoteId </span><span style=\"color: rgb(188, 190, 196);\">!== </span><span style=\"color: rgb(207, 142, 109);\">null </span><span style=\"color: rgb(188, 190, 196);\">? </span><span style=\"color: rgb(106, 171, 115);\">'Update Note' </span><span style=\"color: rgb(188, 190, 196);\">: </span><span style=\"color: rgb(106, 171, 115);\">'Add Note'</span><span style=\"color: rgb(188, 190, 196);\">}</span><span style=\"color: rgb(213, 183, 120);\">&gt;</span></p><p><span style=\"color: rgb(213, 183, 120);\">                &lt;Fab </span><span style=\"color: rgb(188, 190, 196);\">size</span><span style=\"color: rgb(106, 171, 115);\">=\"small\" </span><span style=\"color: rgb(188, 190, 196);\">color</span><span style=\"color: rgb(106, 171, 115);\">=\"primary\" </span><span style=\"color: rgb(188, 190, 196);\">onClick</span><span style=\"color: rgb(106, 171, 115);\">=</span><span style=\"color: rgb(188, 190, 196);\">{</span><span style=\"color: rgb(86, 168, 245);\">handleSaveNote</span><span style=\"color: rgb(188, 190, 196);\">}</span><span style=\"color: rgb(213, 183, 120);\">&gt;</span></p><p><span style=\"color: rgb(213, 183, 120);\">                    </span><span style=\"color: rgb(188, 190, 196);\">{</span><span style=\"color: rgb(169, 183, 198);\">editingNoteId </span><span style=\"color: rgb(188, 190, 196);\">!== </span><span style=\"color: rgb(207, 142, 109);\">null </span><span style=\"color: rgb(188, 190, 196);\">? </span><span style=\"color: rgb(213, 183, 120);\">&lt;SaveIcon/&gt; </span><span style=\"color: rgb(188, 190, 196);\">: </span><span style=\"color: rgb(213, 183, 120);\">&lt;NoteAddIcon/&gt;</span><span style=\"color: rgb(188, 190, 196);\">}</span></p><p><span style=\"color: rgb(188, 190, 196);\">                </span><span style=\"color: rgb(213, 183, 120);\">&lt;/Fab&gt;</span></p><p><span style=\"color: rgb(213, 183, 120);\">            &lt;/Tooltip&gt;</span></p><p><span style=\"color: rgb(213, 183, 120);\">            &lt;Tooltip </span><span style=\"color: rgb(188, 190, 196);\">title</span><span style=\"color: rgb(106, 171, 115);\">=\"Cancel\"</span><span style=\"color: rgb(213, 183, 120);\">&gt;</span></p><p><span style=\"color: rgb(213, 183, 120);\">                &lt;Fab </span><span style=\"color: rgb(188, 190, 196);\">size</span><span style=\"color: rgb(106, 171, 115);\">=\"small\" </span><span style=\"color: rgb(188, 190, 196);\">color</span><span style=\"color: rgb(106, 171, 115);\">=\"primary\" </span><span style=\"color: rgb(188, 190, 196);\">onClick</span><span style=\"color: rgb(106, 171, 115);\">=</span><span style=\"color: rgb(188, 190, 196);\">{</span><span style=\"color: rgb(86, 168, 245);\">handleCancelEdit</span><span style=\"color: rgb(188, 190, 196);\">}</span><span style=\"color: rgb(213, 183, 120);\">&gt;</span></p><p><span style=\"color: rgb(213, 183, 120);\">                    &lt;CancelIcon/&gt;</span></p><p><span style=\"color: rgb(213, 183, 120);\">                &lt;/Fab&gt;</span></p><p><span style=\"color: rgb(213, 183, 120);\">            &lt;/Tooltip&gt;</span></p><p><span style=\"color: rgb(213, 183, 120);\">        &lt;/div&gt;</span></p><p><span style=\"color: rgb(213, 183, 120);\">    &lt;/div&gt;</span></p><p><span style=\"color: rgb(188, 190, 196);\">)}</span></p><p><br></p>",
+      "content": "<p><strong style=\"color: rgb(188, 190, 196);\">contentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontent</strong></p>",
       "canPatientRead": false,
       "patientId": 1
     },
@@ -407,6 +380,18 @@
       "content": "<h1><span class=\"ql-font-serif\">test</span></h1><p><strong>fred</strong></p><p><a rel=\"noopener noreferrer\">test</a></p><p><br></p><p><span style=\"color: rgb(250, 204, 204);\">freeeee</span><span style=\"color: rgb(230, 0, 0);\">dom</span></p>",
       "canPatientRead": true,
       "patientId": 1
+    },
+    {
+      "id": 3,
+      "content": "<p>test</p>",
+      "canPatientRead": false,
+      "patientId": 4
+    },
+    {
+      "id": 4,
+      "content": "<p>freeeeee</p>",
+      "canPatientRead": false,
+      "patientId": 4
     }
   ]
 }

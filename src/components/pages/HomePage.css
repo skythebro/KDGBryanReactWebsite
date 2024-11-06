@@ -1,12 +1,25 @@
 .homepage-container {
     display: flex;
     justify-content: space-between;
+    padding: 0 100px;
 }
 
-@media (max-width: 983px) {
+@media (max-width: 1200px) {
+    .homepage-container {
+        padding: 0 50px;
+    }
+}
+
+@media (max-width: 900px) {
     .homepage-container {
         flex-direction: column;
         align-items: center;
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    .left-div-home {
+        margin-bottom: 20px;
     }
 
     .homepage-container > div {
@@ -16,10 +29,38 @@
 }
 
 .custom-carousel {
-
     min-width: 500px;
     width: 100%;
     max-width: 600px;
+}
+
+.custom-carousel .carousel .slide {
+    background: none;
+    text-align: center;
+}
+
+.custom-carousel .carousel .slide img {
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.custom-carousel .carousel .slide img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+.carousel-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 600px;
+}
+
+.carousel-slide img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: cover;
 }
 
 .main-content {

@@ -78,6 +78,8 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             label="Name"
                             name="voornaam"
                             value={editedPatient.voornaam}
+                            error={!!errors.voornaam}
+                            helperText={errors.voornaam}
                             onChange={handleChange}
                             fullWidth
                             margin="normal"
@@ -97,6 +99,8 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             value={editedPatient.naam}
                             onChange={handleChange}
                             fullWidth
+                            error={!!errors.achternaam}
+                            helperText={errors.achternaam}
                             margin="normal"
                             required={true}
                             slotProps={{

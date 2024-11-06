@@ -1,50 +1,46 @@
-# React + TypeScript + Vite
+# Examenproject Bryan Cant
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Usability Tests Report
 
-Currently, two official plugins are available:
+### Test 1: Patient Presses Help Button
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Objective:** Ensure the help button is easily accessible and functional.
+- **Participants:** 3 patients (girlfriend and parents)
+- **Procedure:** Participants were asked to locate and press the help button.
+- **Results:**
+    - All participants found the button on the home page.
+    - But they would like the button to be on the profile page as well.
+- **Feedback:** The button is clear and intuitive but needs to be on multiple pages.
 
-## Expanding the ESLint configuration
+### Test 2: Nursing Staff Changes Patient Room
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+- **Objective:** Verify the process of changing a patient's room.
+- **Participants:** 3 nursing staff members (girlfriend and parents)
+- **Procedure:** Participants were asked to reassign a patient to a different room.
+- **Results:**
+    - Participants did not know the rooms were in the departments tab.
+    - But afterwards they found the process easy and intuitive.
+- **Feedback:** The process is efficient although maybe a dedicated transfer button would be good, instead of 2 clicks (
+  remove patient from room and add patient to other room) it could've been 1.
 
-- Configure the top-level `parserOptions` property like this:
+### Test 3: Doctor Adds Medication
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
-```
+- **Objective:** Ensure doctors can easily add a medication prescription.
+- **Participants:** 3 doctors (girlfriend and parents)
+- **Procedure:** Participants were asked to add a daily medication for a patient.
+- **Results:**
+    - After the previous test participants knew where to find the rooms and could easily locate the add medication
+      button in the room.
+    - The form was easy and intuitive to fill out.
+- **Feedback:** The medication addition process is easy and efficient to complete.
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+### Test 4: Doctor Adds Note to patient
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
-
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+- **Objective:** Ensure doctors can easily add a note.
+- **Participants:** 3 doctors (girlfriend and parents)
+- **Procedure:** Participants were asked to add a note to the patient.
+- **Results:**
+    - The not UI was easy to find and use.
+    - The rich text editor worked well.
+    - Granting patient read permission was understood.
+- **Feedback:** The medication addition process is simple and effective.

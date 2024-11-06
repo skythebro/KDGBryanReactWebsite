@@ -19,6 +19,7 @@ const DepartmentDetailPage: React.FC = () => {
     const isDragging = useRef(false);
     const startX = useRef(0);
     const scrollLeft = useRef(0);
+    const hospitalPlanRef = useRef<HTMLDivElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const {handleConfirmAddPatient, handleRemovePatientFromRoom, handleHelpStatusReset} = setupRoomHandlers();
     const {
@@ -40,6 +41,32 @@ const DepartmentDetailPage: React.FC = () => {
 
     const rooms = fetchedRooms || [];
     const {patients, medications, isLoading: isLoadingRoomData, isError: isErrorRoomData} = useRoomData(rooms);
+
+    useEffect(() => {
+        const updateHospitalPlanWidth = () => {
+            const hospitalPlan = hospitalPlanRef.current;
+            if (hospitalPlan) {
+                const roomElements = hospitalPlan.querySelectorAll<HTMLDivElement>('.room');
+                let maxWidth = 0;
+
+                roomElements.forEach(room => {
+                    const roomRect = room.getBoundingClientRect();
+                    const hospitalPlanRect = hospitalPlan.getBoundingClientRect();
+                    const roomRightEdge = roomRect.right - hospitalPlanRect.left;
+                    if (roomRightEdge > maxWidth) {
+                        maxWidth = roomRightEdge;
+                    }
+                });
+                hospitalPlan.style.width = `${maxWidth + 60}px`;
+            }
+        };
+
+        updateHospitalPlanWidth();
+        window.addEventListener('resize', updateHospitalPlanWidth);
+        return () => {
+            window.removeEventListener('resize', updateHospitalPlanWidth);
+        };
+    }, [rooms]);
 
     useEffect(() => {
         if (!isMapView) return;
@@ -86,20 +113,21 @@ const DepartmentDetailPage: React.FC = () => {
     }, [isMapView]);
 
     if (isLoadingDepartmentById || isLoadingRoomData || isLoadingPatientsWithoutRoom || isLoadingRoomsByDepartmentId) {
+        document.title = "department"
         return <CircularProgress color="info" size="6rem"/>;
     }
 
     if (isErrorDepartmentById || isErrorRoomData || isErrorPatientsWithoutRoom || isErrorRoomsByDepartmentId) {
         return <Alert severity="error">An error occurred while loading the data. Please try again later.</Alert>;
     }
-
     if (!department) {
         return <Alert severity="error">An error occurred no department id provided. If you think this is not right
             contact administrators.</Alert>;
     }
+    document.title = department.name + " department"
 
     return (
-        <div>
+        <div className={"main-content-dep"}>
             <h1>Department {department.name}</h1>
             <p>{department.desc}</p>
             <div
@@ -117,7 +145,8 @@ const DepartmentDetailPage: React.FC = () => {
             />
             {isMapView ? (
                 <div className="hospital-plan-container" ref={containerRef}>
-                    <div style={{backgroundColor: theme.palette.primary.dark}} className="hospital-plan">
+                    <div ref={hospitalPlanRef} style={{backgroundColor: theme.palette.primary.dark}}
+                         className="hospital-plan">
                         {rooms.map((room) => (
                             <MapRoomCard key={room.id} room={room} patient={patients[room.id]}
                                          medications={medications[room.id]} patients={noRoomPatientsData}
@@ -129,7 +158,7 @@ const DepartmentDetailPage: React.FC = () => {
                     </div>
                 </div>
             ) : (
-                <Grid container spacing={{xs: 2, md: 3}} columns={{xs: 4, sm: 8, md: 12}}
+                <Grid container spacing={{xs: 1, sm: 2, md: 3}} columns={{xs: 2, sm: 8, md: 12}}
                       style={{marginTop: '20px', marginBottom: '20px'}}>
                     {rooms.map((room) => (
                         <Grid key={room.id} size={{xs: 2, sm: 4, md: 4}}>

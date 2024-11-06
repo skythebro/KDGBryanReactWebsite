@@ -47,15 +47,18 @@ const AddMedicationCard: React.FC<AddMedicationCardProps> = ({
                     </FormControl>
                     <TextField
                         error={!!errors.hoeveelheid}
+                        helperText={errors.hoeveelheid}
                         required={true}
                         type={'number'}
-                        aria-valuemin={0}
-                        aria-valuemax={1000}
-                        label="Hoeveelheid (mg)"
+                        label="Amount (mg)"
                         value={newMedication.hoeveelheid}
                         onChange={(e) => handleNewMedicationChange('hoeveelheid', Number(e.target.value))}
                         fullWidth
                         margin="normal"
+                        inputProps={{
+                            min: 0,
+                            max: 2000
+                        }}
                         slotProps={{
                             input: {
                                 style: {color: 'inherit'}
@@ -67,6 +70,7 @@ const AddMedicationCard: React.FC<AddMedicationCardProps> = ({
                     />
                     <TextField
                         error={!!errors.dagelijksTijdstipVanToediening}
+                        helperText={errors.dagelijksTijdstipVanToediening}
                         required={true}
                         label="Daily Time of Administration"
                         type="time"
@@ -85,6 +89,7 @@ const AddMedicationCard: React.FC<AddMedicationCardProps> = ({
                     />
                     <TextField
                         error={!!errors.reden}
+                        helperText={errors.reden}
                         label="Reason for admission"
                         value={newMedication.reden}
                         onChange={(e) => handleNewMedicationChange('reden', e.target.value)}
@@ -101,6 +106,7 @@ const AddMedicationCard: React.FC<AddMedicationCardProps> = ({
                     />
                     <TextField
                         error={!!errors.laatstEffectiefToegediend}
+                        helperText={errors.laatstEffectiefToegediend}
                         label="Last Effectively Administered"
                         type="datetime-local"
                         value={newMedication.laatstEffectiefToegediend ? new Date(newMedication.laatstEffectiefToegediend).toISOString().slice(0, -1) : ''}

@@ -1,0 +1,7 @@
+.editor {
+    width: 400px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+    max-height: 120px;
+}

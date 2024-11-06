@@ -12,6 +12,8 @@ const DepartmentsPage: React.FC = () => {
         isError: isDepartmentsError
     } = useDepartments();
 
+    document.title = 'Departments';
+
     if (isDepartmentsLoading) {
         return (
             <div className="departments-page">

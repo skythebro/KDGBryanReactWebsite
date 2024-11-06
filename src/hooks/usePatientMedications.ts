@@ -20,7 +20,9 @@ export const usePatientMedications = () => {
 export const useMedicationsByPatientId = (patientId: number) => {
     const {isLoading, isError, data: medications} = useQuery({
         queryKey: ['patientMedications', patientId],
-        queryFn: () => getMedicationsByPatientId(patientId)
+        queryFn: () => getMedicationsByPatientId(patientId),
+        refetchInterval: 30000,
+        enabled: patientId !== undefined
     });
     return {isLoading, isError, medications};
 };

@@ -6,7 +6,9 @@ export const useNotesByPatientId = (patientId: number) => {
     const {isLoading, isError, data: notes} = useQuery({
         queryKey: ['notes', patientId],
         queryFn: () => getNotesByPatientId(patientId),
-        enabled: patientId !== 0
+        enabled: patientId !== 0,
+        refetchInterval: 30000
+
     });
     return {isLoading, isError, notes};
 };

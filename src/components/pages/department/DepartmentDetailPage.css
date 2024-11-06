@@ -5,8 +5,7 @@
 
 .hospital-plan {
     position: relative;
-    min-width: 1783px;
-    height: 1000px;
+    height: 1500px;
     margin-bottom: 20px;
     background-color: #b5b5b5;
     border: 2px solid #000000;
@@ -32,8 +31,14 @@
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
+.map-room-help-button {
+    position: absolute;
+    top: -65px;
+    z-index: 2;
+}
+
 .hospital-plan .room:hover {
-    transform: scale(1.05);
+    transform: scale(1.01);
     z-index: 1;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
 }
@@ -56,20 +61,20 @@
     -ms-user-select: none;
 }
 
-.main-content {
+.main-content-dep {
     margin-left: 40px;
     margin-right: 40px;
 }
 
-@media (max-width: 1200px) {
-    .main-content {
+@media (max-width: 1100px) {
+    .main-content-dep {
         margin-left: 0;
         margin-right: 0;
     }
 }
 
 @media (max-width: 983px) {
-    main {
+    .main-content-dep {
         margin-top: 80px;
     }
 }

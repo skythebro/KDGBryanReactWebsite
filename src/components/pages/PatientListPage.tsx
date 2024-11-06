@@ -31,12 +31,12 @@ const PatientListPage: React.FC = () => {
         rijksregisternummer: '',
         geboortedatum: '',
         geslacht: 'male',
-        voorkeurVoeding: 'standaard',
+        voorkeurVoeding: 'Standard',
         redenVanOpname: '',
         hulpNodig: false,
         opmerkingen: ""
     };
-
+    document.title = 'Patients';
     const {
         editedPatient,
         handleEditClick,
@@ -51,8 +51,8 @@ const PatientListPage: React.FC = () => {
 
     if (isLoadingPatients) {
         return (
-            <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', height: '90vh'}}>
-                <div className="list-page-container" style={{marginTop: '20px'}}>
+            <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
+                <div className="list-page-container">
                     <div>
                         <Skeleton style={{paddingBottom: '20px'}} width="15%" height={52}/>
                         <Skeleton variant="circular" className="add-patient-button" width={48} height={48}/>
@@ -74,7 +74,7 @@ const PatientListPage: React.FC = () => {
     }
 
     return (
-        <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', height: '110vh'}}>
+        <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
             <div className="list-page-container">
                 {isAdding || editingPatient ? (
                     <>

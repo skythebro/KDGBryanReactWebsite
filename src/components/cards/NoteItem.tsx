@@ -47,7 +47,14 @@ const NoteItem: React.FC<{
                     </Typography>
                 </div>
                 <Collapse in={isOpen}>
-                    <div style={{padding: '5px', maxHeight: '200px', overflowY: 'auto'}}>
+                    <div style={{
+                        padding: '5px',
+                        maxHeight: '200px',
+                        overflowY: 'auto',
+                        wordBreak: 'break-word',
+                        overflowWrap: 'break-word',
+                        whiteSpace: 'pre-wrap'
+                    }}>
                         <div dangerouslySetInnerHTML={{__html: DOMPurify.sanitize(note.content)}}
                              style={{margin: '0'}}/>
                     </div>

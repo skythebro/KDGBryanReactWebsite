@@ -12,7 +12,7 @@ import DOMPurify from 'dompurify';
 import {Note} from '../../model/Note.ts';
 import Editor from '../RichTextEditor/editor';
 import NoteItem from "./NoteItem.tsx";
-
+import './NotesCard.css';
 
 interface NotesProps {
     patientId: number;
@@ -29,6 +29,8 @@ const NotesCard: React.FC<NotesProps> = ({patientId}) => {
     const {mutate: updateNote} = useUpdateNote();
     const {mutate: removeNote} = useRemoveNote();
     const readableNotes = notes?.filter(note => note.canPatientRead || user && (user.role === 'nurse' || user.role === 'doctor'));
+    const MAX_NOTE_LENGTH = 500;
+    const [alertShown, setAlertShown] = useState(false);
 
     if (isLoading) {
         return (
@@ -44,13 +46,26 @@ const NotesCard: React.FC<NotesProps> = ({patientId}) => {
         return <Alert severity="error">An error occurred while loading notes. Please try again later.</Alert>;
     }
 
+    const stripHtmlTags = (html: string): string => {
+        const div = document.createElement('div');
+        div.innerHTML = html;
+        return div.textContent || div.innerText || '';
+    };
+
     const handleSaveNote = () => {
         const sanitizedContent = DOMPurify.sanitize(currentNote);
+
+        if (stripHtmlTags(sanitizedContent).length > MAX_NOTE_LENGTH) {
+            alert(`Note content exceeds the maximum length of ${MAX_NOTE_LENGTH} characters.`);
+            return;
+        }
+        console.log("saving note");
         if (editingNoteId !== null) {
+            console.log("updating note");
             updateNote({id: editingNoteId, content: sanitizedContent, canPatientRead, patientId: patientId});
         } else {
             if (notes) {
-                addNote({id: notes.length + 1, content: sanitizedContent, canPatientRead, patientId: patientId});
+                addNote({id: 0, content: sanitizedContent, canPatientRead, patientId: patientId});
             }
         }
         setCurrentNote('');
@@ -83,7 +98,13 @@ const NotesCard: React.FC<NotesProps> = ({patientId}) => {
     }
 
     const handleEditorChange = (content: string) => {
-        setCurrentNote(content);
+        if (stripHtmlTags(content).length <= MAX_NOTE_LENGTH) {
+            setCurrentNote(content);
+            setAlertShown(false);
+        } else if (!alertShown) {
+            alert(`Note content exceeds the maximum length of ${MAX_NOTE_LENGTH} characters.`);
+            setAlertShown(true);
+        }
     };
 
     return (
@@ -111,7 +132,8 @@ const NotesCard: React.FC<NotesProps> = ({patientId}) => {
                     )}
                 </div>
                 {user && (user.role === 'nurse' || user.role === 'doctor') && showEditor && (
-                    <div style={{marginTop: '5px', marginBottom: '60px', display: 'flex', gap: '20px'}}>
+                    <div
+                        style={{marginTop: '5px', marginBottom: '60px', display: 'flex', gap: '20px'}}>
                         <Editor value={currentNote} onChange={handleEditorChange}/>
                         <div style={{display: 'flex', flexDirection: 'column', gap: '10px'}}>
                             <Tooltip

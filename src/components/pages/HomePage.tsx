@@ -25,7 +25,7 @@ const HomePage: React.FC = () => {
             }
         }
     }
-
+    document.title = 'Welcome to the Little River General Hospital';
     const handleClick = () => {
         navigate(`/departments`);
     };
@@ -36,14 +36,14 @@ const HomePage: React.FC = () => {
 
     return (
         <div className="homepage-container" style={{marginTop: '50px', marginBottom: '50px'}}>
-            <div style={{flex: 1, marginRight: '200px'}}>
+            <div className={"left-div-home"} style={{flex: 1}}>
                 <h1 style={{marginTop: '0'}}>Welcome{user ? `, ${user.userName}` : ''}!</h1>
                 <div>
                     {user ? (
                         user.role === 'patient' ? <PatientContent/> : <GeneralContent/>
                     ) : <GuestContent/>}
                 </div>
-                <div style={{marginTop: '20px', marginLeft: '20px'}}>
+                <div>
                     {user && user.role === 'patient' ? (
                         <Button
                             variant="contained"
@@ -67,19 +67,19 @@ const HomePage: React.FC = () => {
             <div style={{flex: 1}}>
                 <Carousel className="custom-carousel" showThumbs={false} showStatus={false} autoPlay infiniteLoop
                           interval={30000}>
-                    <div>
+                    <div className="carousel-slide">
                         <img src="/images/Atrium.jpeg" alt="Hospital Atrium"/>
                     </div>
-                    <div>
+                    <div className="carousel-slide">
                         <img src="/images/Reception.jpg" alt="Hospital Reception"/>
                     </div>
-                    <div>
+                    <div className="carousel-slide">
                         <img src="/images/People.jpeg" alt="Hospital People"/>
                     </div>
-                    <div>
+                    <div className="carousel-slide">
                         <img src="/images/Inschrijving.jpeg" alt="Hospital Registration"/>
                     </div>
-                    <div>
+                    <div className="carousel-slide">
                         <img src="/images/Cute.jpg" alt="Kid getting measured by nurse"/>
                     </div>
                 </Carousel>
@@ -101,17 +101,23 @@ const GuestContent: React.FC = () => (
 
 const PatientContent: React.FC = () => (
     <div>
+        <p>Please remember to</p>
         <ul>
-            <li>Press the "I need help!" button if you need assistance!</li>
-            <li>Have you checked your medication schedule?</li>
-            <li>Remember to stay hydrated and follow your dietary preferences.</li>
+            <li>stay hydrated and follow your dietary preferences.</li>
+            <li>press the "I need help!" button if you need assistance!</li>
+            <li>check your medication schedule.</li>
         </ul>
     </div>
 );
 
 const GeneralContent: React.FC = () => (
     <div>
-        <p>Have a good day!</p>
+        <p>Don't forget to</p>
+        <ul>
+            <li>check your patients' charts regularly.</li>
+            <li>Ensure all medical records are up to date.</li>
+            <li>Attend the daily briefing at 9 AM.</li>
+        </ul>
     </div>
 );
 

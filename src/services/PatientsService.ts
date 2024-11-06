@@ -31,7 +31,7 @@ export const getPatientsByIds = async (ids: number[]): Promise<Patient[]> => {
 };
 
 export const getMedicationsByPatientIds = async (ids: number[]): Promise<PatientMedication[]> => {
-    const allMedications = await axios.get<PatientMedication[]>('/medications').then(res => res.data);
+    const allMedications = await axios.get<PatientMedication[]>('/patientMedications').then(res => res.data);
     return allMedications.filter(medication => ids.includes(medication.patientId));
 };
 

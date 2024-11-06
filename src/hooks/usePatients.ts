@@ -44,7 +44,8 @@ export const usePatientById = (patientId: number) => {
     const {isLoading, isError, data: patient} = useQuery({
         queryKey: ['patient', patientId],
         queryFn: () => getPatientById(patientId),
-        enabled: patientId !== 0
+        enabled: patientId !== 0,
+        refetchInterval: 30000
     });
     return {isLoading, isError, patient};
 };
@@ -52,7 +53,8 @@ export const usePatientById = (patientId: number) => {
 export const usePatientByUsername = (userName: string | undefined) => {
     const {isLoading, isError, data: patient} = useQuery({
         queryKey: ['patient', userName],
-        queryFn: () => getPatientByUsername(userName)
+        queryFn: () => getPatientByUsername(userName),
+        refetchInterval: 30000
     });
 
     return {isLoading, isError, patient};
@@ -62,16 +64,18 @@ export const usePatientsByIds = (patientIds: number[]) => {
     const {isLoading, isError, data: patients} = useQuery({
         queryKey: ['patients', patientIds],
         queryFn: () => getPatientsByIds(patientIds),
-        enabled: patientIds.length > 0
+        enabled: patientIds.length > 0,
+        refetchInterval: 30000
     });
     return {isLoading, isError, patients};
 };
 
 export const useMedicationsByPatientIds = (patientIds: number[]) => {
     const {isLoading, isError, data: medications} = useQuery({
-        queryKey: ['medications', patientIds],
+        queryKey: ['patientMedications', patientIds],
         queryFn: () => getMedicationsByPatientIds(patientIds),
-        enabled: patientIds.length > 0
+        enabled: patientIds.length > 0,
+        refetchInterval: 30000
     });
     return {isLoading, isError, medications};
 };

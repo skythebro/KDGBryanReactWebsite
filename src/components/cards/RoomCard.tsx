@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Button, Card, CardContent, Fab, Tooltip, Typography, useTheme} from '@mui/material';
+import {Button, Card, CardContent, Tooltip, Typography, useTheme} from '@mui/material';
 import {Room} from '../../model/Room.ts';
 import {Patient} from "../../model/Patient.ts";
 import {PatientMedication} from "../../model/PatientMedication.ts";
@@ -12,13 +12,12 @@ import {User} from '../../context/UserContext.ts';
 import RestaurantIcon from '@mui/icons-material/Restaurant';
 import PatientIcon from "@mui/icons-material/Person";
 import {getGenderIcons, getRoomTypeIcon} from "../utils/GetIcons.tsx";
-import ExitToAppIcon from '@mui/icons-material/ExitToApp';
-import AddCircleIcon from '@mui/icons-material/AddCircle';
 import './RoomCard.css';
 import useLocalStorage from '../../hooks/useLocalStorage.ts';
 import {SettingsModel} from '../../model/SettingsModel.ts';
 import LocalHospitalIcon from '@mui/icons-material/LocalHospital';
 import EventIcon from '@mui/icons-material/Event';
+import RoomActions from "../utils/RoomActions.tsx";
 
 interface RoomCardProps {
     room: Room;
@@ -121,67 +120,16 @@ const RoomCard: React.FC<RoomCardProps> = ({
                                 }}></span>
                             </span>
                             <span>
-                                {isNurseOrDoctor && (
-                                    <span style={{
-                                        marginBottom: '4px',
-                                        display: 'inline-flex',
-                                        verticalAlign: 'middle',
-                                        color: patient ? 'red' : 'green'
-                                    }}>
-                                        <Tooltip
-                                            title={patient ? "Remove patient from room" : (patients.length === 0 ? "No patients to add" : "Add patient to room")}
-                                            disableInteractive
-                                        >
-                                        <span>
-                                            {patient ? (
-                                                <Fab
-                                                    color="primary"
-                                                    aria-label="remove"
-                                                    onClick={async () => {
-                                                        await handleRemovePatientFromRoom(patient, room);
-                                                    }}
-                                                    sx={{
-                                                        marginLeft: '10px',
-                                                        transition: 'transform 0.3s, box-shadow 0.3s',
-                                                        backgroundColor: 'red',
-                                                        '&:hover': {
-                                                            transform: 'translateY(-2px)',
-                                                            boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.5)',
-                                                            backgroundColor: '#da0000',
-                                                        },
-                                                    }}
-                                                >
-                                                    <ExitToAppIcon/>
-                                                </Fab>
-                                            ) : (
-                                                <Fab
-                                                    color="primary"
-                                                    aria-label="add"
-                                                    onClick={async () => {
-                                                        if (patients.length > 0) {
-                                                            await handleAddPatientToRoom(setIsModalOpen);
-                                                        }
-                                                    }}
-                                                    sx={{
-                                                        marginLeft: '10px',
-                                                        transition: 'transform 0.3s, box-shadow 0.3s',
-                                                        backgroundColor: patients.length === 0 ? 'grey' : '#00a500',
-                                                        '&:hover': {
-                                                            transform: 'translateY(-2px)',
-                                                            boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.5)',
-                                                            backgroundColor: 'green',
-                                                        },
-                                                    }}
-                                                    disabled={patients.length === 0}
-                                                >
-                                                    <AddCircleIcon/>
-                                                </Fab>
-                                            )}
-                                        </span>
-                                    </Tooltip>
-                                </span>
-                                )}
-                            </span>
+                            <RoomActions
+                                isNurseOrDoctor={isNurseOrDoctor}
+                                patient={patient}
+                                patients={patients}
+                                room={room}
+                                handleRemovePatientFromRoom={handleRemovePatientFromRoom}
+                                handleAddPatientToRoom={handleAddPatientToRoom}
+                                setIsModalOpen={setIsModalOpen}
+                            />
+                        </span>
                         </div>
                     </Typography>
                     {isNurseOrDoctor && patient && (

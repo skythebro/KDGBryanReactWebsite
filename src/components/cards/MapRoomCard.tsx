@@ -11,9 +11,13 @@ import {handleAddPatientToRoom} from "../../handlers/PatientRoomHandlers.ts";
 import {User} from "../../context/UserContext.ts";
 import PatientIcon from "@mui/icons-material/Person";
 import RestaurantIcon from "@mui/icons-material/Restaurant";
-import {getGenderIcons, getOccupancyIcon, getRoomTypeIcon} from '../utils/GetIcons.tsx';
+import {getGenderIcons, getRoomTypeIcon} from '../utils/GetIcons.tsx';
 import useLocalStorage from "../../hooks/useLocalStorage.ts";
 import {SettingsModel} from "../../model/SettingsModel.ts";
+import LocalHospitalIcon from '@mui/icons-material/LocalHospital';
+import EventIcon from '@mui/icons-material/Event';
+import RoomActions from '../utils/RoomActions.tsx';
+
 
 interface MapRoomProps {
     room: Room;
@@ -24,7 +28,6 @@ interface MapRoomProps {
     handleConfirmAddPatient: (selectedPatientId: string, room: Room, setIsModalOpen: (isOpen: boolean) => void) => Promise<void>;
     handleRemovePatientFromRoom: (patient: Patient | null, room: Room) => Promise<void>;
     handleHelpStatusReset: (patient: Patient | null, user: User | null, isNurseOrDoctor: boolean) => void;
-
 }
 
 const MapRoomCard: React.FC<MapRoomProps> = ({
@@ -87,9 +90,10 @@ const MapRoomCard: React.FC<MapRoomProps> = ({
 
     return (
         <div style={{
-            backgroundColor: theme.palette.background.default,
-            border: '8px solid ' + borderColor,
-            borderRadius: '15px',
+            backgroundColor: theme.palette.background.paper,
+            border: '5px solid ' + borderColor,
+            padding: '30px 30px 25px 30px',
+            borderRadius: '10px',
             position: 'absolute',
             left: `${initialRoom.coordinates.x}px`,
             top: `${initialRoom.coordinates.y}px`,
@@ -97,67 +101,126 @@ const MapRoomCard: React.FC<MapRoomProps> = ({
             height: `${initialRoom.coordinates.height}px`,
         }}>
             <Card sx={{
+                backgroundColor: theme.palette.background.paper,
                 position: 'relative',
                 height: '100%',
-                backgroundColor: theme.palette.background.default,
-                border: '2px solid ' + theme.palette.primary.dark
-            }} className={className}
-            >
+                boxShadow: '0px 4px 8px rgba(0, 0, 0, 0.3)'
+            }} className={className}>
                 <CardContent>
                     <Typography variant="h5">
-                        {room.name} {getRoomTypeIcon(room.type)} <br/>
-                        <span style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            color: room.patientId ? 'orange' : 'green'
-                        }}>
-                            {getOccupancyIcon(!!room.patientId)} {room.patientId ? 'Occupied' : 'Free'}
+                        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+                            <span style={{display: 'flex', alignItems: 'center'}}>
+                                <Tooltip title={room.type}>
+                                    <span style={{
+                                        marginBottom: '4px',
+                                        display: 'inline-flex',
+                                        verticalAlign: 'middle',
+                                        color: 'orange'
+                                    }}>
+                                        {getRoomTypeIcon(room.type)}
+                                    </span>
+                                </Tooltip>
+                                {room.name}
+                                <Tooltip
+                                    title={room.patientId ? "Room is occupied" : "Room is unoccupied"}>
+                                    <div style={{
+                                        width: '10px',
+                                        height: '10px',
+                                        borderRadius: '50%',
+                                        backgroundColor: room.patientId ? 'red' : 'green',
+                                        marginLeft: '8px',
+                                        marginRight: '8px'
+                                    }}></div>
+                                </Tooltip>
+                            </span>
+                            <span>
+                            <RoomActions
+                                isNurseOrDoctor={isNurseOrDoctor}
+                                patient={patient}
+                                patients={patients}
+                                room={room}
+                                handleRemovePatientFromRoom={handleRemovePatientFromRoom}
+                                handleAddPatientToRoom={handleAddPatientToRoom}
+                                setIsModalOpen={setIsModalOpen}
+                            />
                         </span>
-                    </Typography> {isNurseOrDoctor && patient && (
-                    <>
-                        <Typography variant="body1"><PatientIcon/> {patient.voornaam} {patient.naam}</Typography>
-                        <Typography
-                            variant="body1">{getGenderIcons(patient.geslacht)} {patient.geslacht}</Typography>
-                        <Typography variant="body1"><RestaurantIcon/> {patient.voorkeurVoeding}
-                        </Typography> <Button variant="contained" color="primary" sx={{marginTop: '10px'}}
-                                              onClick={handleViewProfile}>
-                        View room
-                    </Button>
-                        <Button variant="contained" color="error" sx={{marginTop: '10px', marginLeft: '10px'}}
-                                onClick={async () => {
-                                    await handleRemovePatientFromRoom(patient, room);
-                                }}>
-                            Remove from room
-                        </Button>
-                    </>
-                )}
-                    {isNurseOrDoctor && !patient && (
-                        <Button variant="contained" color="primary" sx={{marginTop: '10px'}}
-                                onClick={() => handleAddPatientToRoom(setIsModalOpen)}>
-                            Add Patient
-                        </Button>
-                    )}
-                    {patientNeedsHelp && isNurseOrDoctor && (
-                        <Tooltip title="Click to mark help request as resolved">
+                        </div>
+                    </Typography>
+                    {isNurseOrDoctor && patient && (
+                        <>
+                            {settings.patientDataVisibility.voornaamEnNaam && (
+                                <Typography variant="body1">
+                                    <span style={{display: 'inline-flex', alignItems: 'center'}}>
+                                        <PatientIcon style={{fontSize: 30}}/> {patient.voornaam} {patient.naam}
+                                    </span>
+                                </Typography>
+                            )}
+                            {settings.patientDataVisibility.geboortedatum && (
+                                <Typography variant="body1">
+                                    <span style={{display: 'inline-flex', alignItems: 'center'}}>
+                                        <EventIcon
+                                            style={{fontSize: 30}}/> {new Date(patient.geboortedatum).toLocaleDateString()}
+                                    </span>
+                                </Typography>
+                            )}
+                            {settings.patientDataVisibility.geslacht && (
+                                <Typography variant="body1">
+                                    <span style={{display: 'inline-flex', alignItems: 'center'}}>
+                                        {getGenderIcons(patient.geslacht)} {patient.geslacht.charAt(0).toUpperCase() + patient.geslacht.slice(1)}
+                                    </span>
+                                </Typography>
+                            )}
+                            {settings.patientDataVisibility.voorkeur_voeding && (
+                                <Typography variant="body1">
+                                    <span style={{display: 'inline-flex', alignItems: 'center'}}>
+                                        <RestaurantIcon
+                                            style={{fontSize: 30}}/> {patient.voorkeurVoeding.charAt(0).toUpperCase() + patient.voorkeurVoeding.slice(1)}
+                                    </span>
+                                </Typography>
+                            )}
+                            {settings.patientDataVisibility.reden_van_opname && (
+                                <Typography variant="body1">
+                                    <span style={{display: 'inline-flex', alignItems: 'center'}}>
+                                        <LocalHospitalIcon style={{fontSize: 30}}/> {patient.redenVanOpname}
+                                    </span>
+                                </Typography>
+                            )}
                             <Button
+                                variant="contained"
+                                color="primary"
                                 sx={{
-                                    border: '2px solid black',
-                                    padding: '10px',
                                     marginTop: '10px',
-                                    backgroundColor: '#CB0000',
+                                    transition: 'transform 0.3s, box-shadow 0.3s',
                                     '&:hover': {
-                                        backgroundColor: '#9B0000',
-                                        boxShadow: '0px 4px 8px rgba(0, 0, 0, 0.5)',
-                                    }
+                                        transform: 'translateY(-2px)',
+                                        boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.7)',
+                                    },
                                 }}
-                                onClick={() => handleHelpStatusReset(patient, user, isNurseOrDoctor)}
+                                onClick={handleViewProfile}
                             >
-                                <Typography variant="body2" color={"textPrimary"}>Patient needs help!</Typography>
+                                View room
                             </Button>
-                        </Tooltip>
+                        </>
                     )}
                 </CardContent>
             </Card>
+            {(patient?.hulpNodig || false) && isNurseOrDoctor && (
+                <div style={{display: 'flex', justifyContent: 'center', marginTop: '10px'}}>
+                    <Tooltip title="Click to mark help request as resolved">
+                        <Button
+                            className="pulsate map-room-help-button"
+                            sx={{
+                                border: '2px solid black',
+                                padding: '10px',
+                            }}
+                            variant="contained" color="error"
+                            onClick={() => handleHelpStatusReset(patient, user, isNurseOrDoctor)}
+                        >
+                            <Typography variant="body2">Patient needs help!</Typography>
+                        </Button>
+                    </Tooltip>
+                </div>
+            )}
             <AddPatientDialog
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
