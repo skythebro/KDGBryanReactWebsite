@@ -40,7 +40,7 @@
 - **Participants:** 3 doctors (girlfriend and parents)
 - **Procedure:** Participants were asked to add a note to the patient.
 - **Results:**
-    - The not UI was easy to find and use.
+    - The note UI was easy to find and use.
     - The rich text editor worked well.
     - Granting patient read permission was understood.
-- **Feedback:** The medication addition process is simple and effective.
+- **Feedback:** The note addition process was simple enough and efficient.
