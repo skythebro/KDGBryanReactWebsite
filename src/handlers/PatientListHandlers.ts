@@ -1,5 +1,5 @@
-import {useAddPatient, useRemovePatient, useUpdatePatient} from "../../hooks/usePatients.ts";
-import {Patient} from '../../model/Patient';
+import {useAddPatient, useRemovePatient, useUpdatePatient} from "../hooks/usePatients.ts";
+import {Patient} from '../model/Patient.ts';
 
 export const setupPatientHandlers = () => {
     const {mutate: addPatient} = useAddPatient();

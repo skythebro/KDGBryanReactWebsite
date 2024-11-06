@@ -44,7 +44,10 @@ export const useAddPatientToRoom = () => {
     const queryClient = useQueryClient();
     const {mutate, isPending: isAddingPatientToRoom, isError: isErrorAddingPatientToRoom} = useMutation({
         mutationFn: ({patientId, roomId}: { patientId: number, roomId: number }) => addPatientToRoom(patientId, roomId),
-        onSuccess: () => queryClient.invalidateQueries({queryKey: ['rooms']})
+        onSuccess: () => {
+            queryClient.invalidateQueries({queryKey: ['rooms']});
+            queryClient.invalidateQueries({queryKey: ['patientsWithoutRoom']});
+        }
     });
     return {mutate, isAddingPatientToRoom, isErrorAddingPatientToRoom};
 };
@@ -53,7 +56,10 @@ export const useRemovePatientFromRoom = () => {
     const queryClient = useQueryClient();
     const {mutate, isPending: isRemovingPatientFromRoom, isError: isErrorRemovingPatientFromRoom} = useMutation({
         mutationFn: (roomId: number) => removePatientFromRoom(roomId),
-        onSuccess: () => queryClient.invalidateQueries({queryKey: ['rooms']})
+        onSuccess: () => {
+            queryClient.invalidateQueries({queryKey: ['rooms']});
+            queryClient.invalidateQueries({queryKey: ['patientsWithoutRoom']});
+        }
     });
     return {mutate, isRemovingPatientFromRoom, isErrorRemovingPatientFromRoom};
 };

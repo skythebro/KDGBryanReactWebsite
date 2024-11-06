@@ -3,15 +3,17 @@ import {Button, Card, CardContent, Tooltip, Typography, useTheme} from '@mui/mat
 import {Room} from '../../model/Room.ts';
 import {Patient} from "../../model/Patient.ts";
 import {PatientMedication} from "../../model/PatientMedication.ts";
-import {useUser} from "../../hooks/UseUser.tsx";
+import {useUser} from "../../hooks/useUser.tsx";
 import {useNavigate} from 'react-router-dom';
 import {getSharedLogic} from '../utils/RoomLogicUtil.ts';
 import AddPatientDialog from "../pages/department/AddPatientDialog.tsx";
-import {handleAddPatientToRoom} from "../utils/PatientRoomHandlers.ts";
+import {handleAddPatientToRoom} from "../../handlers/PatientRoomHandlers.ts";
 import {User} from "../../context/UserContext.ts";
 import PatientIcon from "@mui/icons-material/Person";
 import RestaurantIcon from "@mui/icons-material/Restaurant";
 import {getGenderIcons, getOccupancyIcon, getRoomTypeIcon} from '../utils/GetIcons.tsx';
+import useLocalStorage from "../../hooks/useLocalStorage.ts";
+import {SettingsModel} from "../../model/SettingsModel.ts";
 
 interface MapRoomProps {
     room: Room;
@@ -54,13 +56,33 @@ const MapRoomCard: React.FC<MapRoomProps> = ({
         setPatientNeedsHelp(initialPatient?.hulpNodig || false);
     }, [room, initialPatient]);
 
+    const defaultSettings: SettingsModel = {
+        warningColorClose: 'red',
+        warningColorMid: 'orange',
+        warningColorFar: 'green',
+        medicationWarningThresholds: {
+            close: 10,
+            far: 60,
+        },
+        patientDataVisibility: {
+            voornaamEnNaam: true,
+            geboortedatum: false,
+            geslacht: true,
+            voorkeur_voeding: true,
+            reden_van_opname: false,
+        },
+    };
+
+    const [settings] = isNurseOrDoctor ? useLocalStorage<SettingsModel>('settings', defaultSettings) : [defaultSettings];
+
     const {handleViewProfile, borderColor} = getSharedLogic({
         user,
         patient,
         room,
-        listMedications: medications,
+        medications,
         patientNeedsHelp,
-        navigate
+        navigate,
+        settings
     });
 
     return (

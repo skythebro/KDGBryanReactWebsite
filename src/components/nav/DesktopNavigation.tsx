@@ -4,7 +4,7 @@ import useMenuItems from "../../hooks/useMenuItems.tsx";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import SettingsIcon from "@mui/icons-material/Settings";
-import {useUser} from "../../hooks/UseUser.tsx";
+import {useUser} from "../../hooks/useUser.tsx";
 
 interface DesktopNavigationProps {
     toggleDarkMode: () => void;

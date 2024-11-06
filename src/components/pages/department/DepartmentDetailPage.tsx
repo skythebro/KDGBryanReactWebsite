@@ -9,7 +9,7 @@ import {useDepartmentById} from "../../../hooks/useDepartments.ts";
 import {useRoomsByDepartmentId} from "../../../hooks/useRooms.ts";
 import {usePatientsWithoutRoom} from "../../../hooks/usePatients.ts";
 import useRoomData from '../../../hooks/useRoomsData.ts';
-import {setupRoomHandlers} from "../../utils/PatientRoomHandlers.ts";
+import {setupRoomHandlers} from "../../../handlers/PatientRoomHandlers.ts";
 
 const DepartmentDetailPage: React.FC = () => {
     const {id} = useParams<{ id: string }>();

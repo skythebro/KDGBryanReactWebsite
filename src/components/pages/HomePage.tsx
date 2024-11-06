@@ -4,7 +4,7 @@ import {Carousel} from 'react-responsive-carousel';
 import {useNavigate} from 'react-router-dom';
 import 'react-responsive-carousel/lib/styles/carousel.min.css';
 import './HomePage.css';
-import {useUser} from "../../hooks/UseUser.tsx";
+import {useUser} from "../../hooks/useUser.tsx";
 import {usePatientByUsername, useUpdatePatientHelpStatusByUserName} from "../../hooks/usePatients.ts";
 
 const HomePage: React.FC = () => {
@@ -37,7 +37,7 @@ const HomePage: React.FC = () => {
     return (
         <div className="homepage-container" style={{marginTop: '50px', marginBottom: '50px'}}>
             <div style={{flex: 1, marginRight: '200px'}}>
-                <h1>Welcome{user ? `, ${user.userName}` : ''}!</h1>
+                <h1 style={{marginTop: '0'}}>Welcome{user ? `, ${user.userName}` : ''}!</h1>
                 <div>
                     {user ? (
                         user.role === 'patient' ? <PatientContent/> : <GeneralContent/>

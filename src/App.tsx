@@ -13,7 +13,7 @@ import DepartmentDetailPage from "./components/pages/department/DepartmentDetail
 import ProfilePage from "./components/pages/ProfilePage.tsx";
 import PatientListPage from "./components/pages/PatientListPage.tsx";
 import useLocalStorage from "./hooks/useLocalStorage.ts";
-import SettingsPage from "./components/settings/Settings.tsx";
+import SettingsPage from "./components/pages/SettingsPage.tsx";
 
 
 axios.defaults.baseURL = import.meta.env.VITE_BACKEND_URL

@@ -1,14 +1,24 @@
 import React, {useEffect} from 'react';
 import {Card, CardContent, MenuItem, TextField, Typography} from '@mui/material';
 import {Patient} from '../../model/Patient.ts';
-import {useUser} from '../../hooks/UseUser.tsx';
-import {usePatientForm} from '../utils/PatientFormHandlers.ts';
+import {useUser} from '../../hooks/useUser.tsx';
+import {usePatientForm} from '../../handlers/PatientFormHandlers.ts';
 import Fab from '@mui/material/Fab';
 import EditIcon from '@mui/icons-material/Edit';
 import SaveIcon from '@mui/icons-material/Save';
 import CancelIcon from '@mui/icons-material/Cancel';
 import Tooltip from '@mui/material/Tooltip';
-
+import EmailIcon from '@mui/icons-material/Email';
+import PhoneIcon from '@mui/icons-material/Phone';
+import HomeIcon from '@mui/icons-material/Home';
+import BadgeIcon from '@mui/icons-material/Badge';
+import CakeIcon from '@mui/icons-material/Cake';
+import WcIcon from '@mui/icons-material/Wc';
+import RestaurantIcon from '@mui/icons-material/Restaurant';
+import NoteIcon from '@mui/icons-material/Note';
+import InfoIcon from '@mui/icons-material/Info';
+import Divider from '@mui/material/Divider';
+import Avatar from '@mui/material/Avatar';
 
 interface PatientCardProps {
     patient: Patient;
@@ -46,11 +56,13 @@ const PatientCard: React.FC<PatientCardProps> = ({
     };
 
     return (
-        <Card sx={{margin: '20px 0', maxWidth: '500px', position: 'relative'}}>
+        <Card className="patient-card"
+              sx={{width: "100%", minWidth: "400px", maxWidth: '500px', position: 'relative', marginBottom: '10px'}}>
             <CardContent>
                 {user && (user.role === 'nurse' || user.role === 'doctor') && !isEditing && (
                     <Tooltip title="Edit">
                         <Fab
+                            size="small"
                             color="primary"
                             aria-label="edit"
                             onClick={() => handleEditClick(patient)}
@@ -70,6 +82,14 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             fullWidth
                             margin="normal"
                             required={true}
+                            slotProps={{
+                                input: {
+                                    style: {color: 'inherit'}
+                                },
+                                inputLabel: {
+                                    style: {color: 'inherit'}
+                                }
+                            }}
                         />
                         <TextField
                             label="LastName"
@@ -79,6 +99,14 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             fullWidth
                             margin="normal"
                             required={true}
+                            slotProps={{
+                                input: {
+                                    style: {color: 'inherit'}
+                                },
+                                inputLabel: {
+                                    style: {color: 'inherit'}
+                                }
+                            }}
                         />
                         <TextField
                             label="Username"
@@ -90,6 +118,14 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             error={!!errors.gebruikersnaam}
                             helperText={errors.gebruikersnaam}
                             required={true}
+                            slotProps={{
+                                input: {
+                                    style: {color: 'inherit'}
+                                },
+                                inputLabel: {
+                                    style: {color: 'inherit'}
+                                }
+                            }}
                         />
                         <TextField
                             label="Email"
@@ -101,6 +137,14 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             error={!!errors.email}
                             helperText={errors.email}
                             required={true}
+                            slotProps={{
+                                input: {
+                                    style: {color: 'inherit'}
+                                },
+                                inputLabel: {
+                                    style: {color: 'inherit'}
+                                }
+                            }}
                         />
                         <TextField
                             label="Number"
@@ -112,6 +156,14 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             error={!!errors.telefoonnummer}
                             helperText={errors.telefoonnummer}
                             required={true}
+                            slotProps={{
+                                input: {
+                                    style: {color: 'inherit'}
+                                },
+                                inputLabel: {
+                                    style: {color: 'inherit'}
+                                }
+                            }}
                         />
                         <TextField
                             label="Address"
@@ -121,6 +173,14 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             fullWidth
                             margin="normal"
                             required={true}
+                            slotProps={{
+                                input: {
+                                    style: {color: 'inherit'}
+                                },
+                                inputLabel: {
+                                    style: {color: 'inherit'}
+                                }
+                            }}
                         />
                         <TextField
                             label="National registration number"
@@ -132,6 +192,14 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             error={!!errors.rijksregisternummer}
                             helperText={errors.rijksregisternummer}
                             required={true}
+                            slotProps={{
+                                input: {
+                                    style: {color: 'inherit'}
+                                },
+                                inputLabel: {
+                                    style: {color: 'inherit'}
+                                }
+                            }}
                         />
                         <TextField
                             label="Date of birth"
@@ -144,7 +212,13 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             error={!!errors.geboortedatum}
                             helperText={errors.geboortedatum}
                             slotProps={{
-                                inputLabel: {shrink: true}
+                                input: {
+                                    style: {color: 'inherit'}
+                                },
+                                inputLabel: {
+                                    style: {color: 'inherit'},
+                                    shrink: true
+                                }
                             }}
                             required={true}
                         />
@@ -159,6 +233,14 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             error={!!errors.geslacht}
                             helperText={errors.geslacht}
                             required={true}
+                            slotProps={{
+                                input: {
+                                    style: {color: 'inherit'}
+                                },
+                                inputLabel: {
+                                    style: {color: 'inherit'},
+                                }
+                            }}
                         >
                             <MenuItem value="male">Male</MenuItem>
                             <MenuItem value="female">Female</MenuItem>
@@ -175,10 +257,18 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             error={!!errors.voorkeurVoeding}
                             helperText={errors.voorkeurVoeding}
                             required={true}
+                            slotProps={{
+                                input: {
+                                    style: {color: 'inherit'}
+                                },
+                                inputLabel: {
+                                    style: {color: 'inherit'},
+                                }
+                            }}
                         >
-                            <MenuItem value="standaard">Standaard</MenuItem>
-                            <MenuItem value="vegetarisch">Vegetarisch</MenuItem>
-                            <MenuItem value="suikervrij">Suikervrij</MenuItem>
+                            <MenuItem value="Standard">Standard</MenuItem>
+                            <MenuItem value="Vegetarian">Vegetarian</MenuItem>
+                            <MenuItem value="Sugarfree">Sugarfree</MenuItem>
                         </TextField>
                         <TextField
                             label="Reason for Admission"
@@ -190,6 +280,14 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             error={!!errors.redenVanOpname}
                             helperText={errors.redenVanOpname}
                             required={true}
+                            slotProps={{
+                                input: {
+                                    style: {color: 'inherit'}
+                                },
+                                inputLabel: {
+                                    style: {color: 'inherit'},
+                                }
+                            }}
                         />
                         <TextField
                             label="Remarks"
@@ -200,9 +298,18 @@ const PatientCard: React.FC<PatientCardProps> = ({
                             margin="normal"
                             error={!!errors.opmerkingen}
                             helperText={errors.opmerkingen}
+                            slotProps={{
+                                input: {
+                                    style: {color: 'inherit'}
+                                },
+                                inputLabel: {
+                                    style: {color: 'inherit'},
+                                }
+                            }}
                         />
                         <Tooltip title="Save">
                             <Fab
+                                size={'medium'}
                                 color="primary"
                                 aria-label="save"
                                 onClick={() => handleSaveClick(onSave)}
@@ -213,6 +320,7 @@ const PatientCard: React.FC<PatientCardProps> = ({
                         </Tooltip>
                         <Tooltip title="Cancel">
                             <Fab
+                                size={'medium'}
                                 color="primary"
                                 aria-label="cancel"
                                 onClick={() => handleCancelClick()}
@@ -224,20 +332,35 @@ const PatientCard: React.FC<PatientCardProps> = ({
                     </>
                 ) : (
                     <>
-                        <Typography variant="body1"><b>Name:</b> {patient.voornaam} {patient.naam}</Typography>
-                        <Typography variant="body1"><b>Username</b>: {patient.gebruikersnaam}</Typography>
-                        <Typography variant="body1"><b>Email</b>: {patient.email}</Typography>
-                        <Typography variant="body1"><b>Number</b>: {patient.telefoonnummer}</Typography>
-                        <Typography variant="body1"><b>Address</b>: {patient.adres}</Typography>
-                        <Typography variant="body1"><b>National registration number</b>: {patient.rijksregisternummer}
+                        <Avatar sx={{
+                            width: 80,
+                            height: 80,
+                            mb: 2,
+                            mx: 'auto',
+                            marginBottom: '0'
+                        }}>{patient.voornaam[0]}{patient.naam[0]}</Avatar>
+                        <Typography style={{marginTop: '0', paddingBottom: '10px'}} variant="h6"
+                                    align="center">{patient.voornaam} {patient.naam}</Typography>
+                        <Typography variant="body1" sx={{display: 'flex', alignItems: 'center'}}><EmailIcon
+                            sx={{mr: 1}}/> {patient.email}</Typography>
+                        <Typography variant="body1" sx={{display: 'flex', alignItems: 'center'}}><PhoneIcon
+                            sx={{mr: 1}}/> {patient.telefoonnummer}</Typography>
+                        <Typography variant="body1" sx={{display: 'flex', alignItems: 'center'}}><HomeIcon
+                            sx={{mr: 1}}/> {patient.adres}</Typography>
+                        <Typography variant="body1" sx={{display: 'flex', alignItems: 'center'}}><BadgeIcon
+                            sx={{mr: 1}}/> {patient.rijksregisternummer}</Typography>
+                        <Typography variant="body1" sx={{display: 'flex', alignItems: 'center'}}><CakeIcon
+                            sx={{mr: 1}}/> {new Date(patient.geboortedatum).toLocaleDateString()}</Typography>
+                        <Typography variant="body1" sx={{display: 'flex', alignItems: 'center'}}><WcIcon
+                            sx={{mr: 1}}/> {patient.geslacht.charAt(0).toUpperCase() + patient.geslacht.slice(1)}
                         </Typography>
-                        <Typography variant="body1"><b>Date of
-                            birth</b>: {new Date(patient.geboortedatum).toLocaleDateString()}</Typography>
-                        <Typography variant="body1"><b>Gender</b>: {patient.geslacht}</Typography>
-                        <Typography variant="body1"><b>Preferred Food</b>: {patient.voorkeurVoeding}</Typography>
-                        <Typography variant="body1"><b>Reason for Admission</b>: {patient.redenVanOpname}</Typography>
-                        <Typography variant="body1"><b>Remarks</b>: {patient.opmerkingen ? patient.opmerkingen : 'none'}
-                        </Typography>
+                        <Divider sx={{my: 2}}/>
+                        <Typography variant="body1" sx={{display: 'flex', alignItems: 'center'}}><RestaurantIcon
+                            sx={{mr: 1}}/> {patient.voorkeurVoeding}</Typography>
+                        <Typography variant="body1" sx={{display: 'flex', alignItems: 'center'}}><InfoIcon
+                            sx={{mr: 1}}/> {patient.redenVanOpname}</Typography>
+                        <Typography variant="body1" sx={{display: 'flex', alignItems: 'center'}}><NoteIcon
+                            sx={{mr: 1}}/> {patient.opmerkingen ? patient.opmerkingen : 'none'}</Typography>
                     </>
                 )}
             </CardContent>

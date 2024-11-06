@@ -3,10 +3,10 @@ import {
     useRemoveMedication,
     useUpdateMedication,
     useUpdateMedicationAdministered
-} from "../../hooks/usePatientMedications.ts";
-import {useUpdatePatient} from "../../hooks/usePatients.ts";
-import {Patient} from '../../model/Patient';
-import {PatientMedication} from '../../model/PatientMedication.ts';
+} from "../hooks/usePatientMedications.ts";
+import {useUpdatePatient} from "../hooks/usePatients.ts";
+import {Patient} from '../model/Patient.ts';
+import {PatientMedication} from '../model/PatientMedication.ts';
 
 export const setupProfileHandlers = (patientId: number) => {
     const {mutate: updateMedicationAdministered} = useUpdateMedicationAdministered();

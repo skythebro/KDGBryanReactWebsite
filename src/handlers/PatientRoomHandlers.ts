@@ -1,8 +1,8 @@
-import {Room} from '../../model/Room';
-import {Patient} from '../../model/Patient';
-import {useAddPatientToRoom, useRemovePatientFromRoom} from "../../hooks/useRooms.ts";
-import {useUpdatePatientHelpStatusById} from '../../hooks/usePatients.ts';
-import {User} from '../../context/UserContext.ts';
+import {Room} from '../model/Room.ts';
+import {Patient} from '../model/Patient.ts';
+import {useAddPatientToRoom, useRemovePatientFromRoom} from "../hooks/useRooms.ts";
+import {useUpdatePatientHelpStatusById} from '../hooks/usePatients.ts';
+import {User} from '../context/UserContext.ts';
 
 export const handleAddPatientToRoom = (setIsModalOpen: (isOpen: boolean) => void) => {
     setIsModalOpen(true);

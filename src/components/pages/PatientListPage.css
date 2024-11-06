@@ -1,0 +1,29 @@
+.list-page-container {
+    padding-top: 40px;
+    width: 100%;
+    min-width: 400px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+.add-patient-button {
+    margin-bottom: 20px !important;
+}
+
+.patient-card {
+    margin-bottom: 20px !important;
+    position: relative !important;
+}
+
+.edit-button {
+    position: absolute !important;
+    top: 10px !important;
+    right: 80px !important;
+}
+
+.remove-button {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+}

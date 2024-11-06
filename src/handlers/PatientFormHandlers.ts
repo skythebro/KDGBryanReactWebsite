@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
-import {Patient} from '../../model/Patient';
+import {Patient} from '../model/Patient.ts';
+import DOMPurify from "dompurify";
 
 export const usePatientForm = (initialPatient: Patient) => {
     const [isEditing, setIsEditing] = useState(false);
@@ -28,16 +29,14 @@ export const usePatientForm = (initialPatient: Patient) => {
     const validateForm = () => {
         const newErrors: { [key: string]: string } = {};
 
-        const stripHTML = (input: string) => input.replace(/<\/?[^>]+(>|$)/g, '');
-
-        const cleanedRijksregisternummer = editedPatient.rijksregisternummer.replace(/\D/g, '').trim();
-        const cleanedEmail = stripHTML(editedPatient.email).trim();
-        const cleanedTelefoonnummer = stripHTML(editedPatient.telefoonnummer).trim();
-        const cleanedGeboortedatum = stripHTML(editedPatient.geboortedatum).trim();
-        const cleanedVoorkeurVoeding = stripHTML(editedPatient.voorkeurVoeding).trim();
-        const cleanedRedenVanOpname = stripHTML(editedPatient.redenVanOpname).trim();
-        const cleanedGebruikersnaam = stripHTML(editedPatient.gebruikersnaam).trim();
-        const cleanedOpmerkingen = stripHTML(editedPatient.opmerkingen).trim();
+        const cleanedRijksregisternummer = DOMPurify.sanitize(editedPatient.rijksregisternummer.replace(/\D/g, '')).trim();
+        const cleanedEmail = DOMPurify.sanitize(editedPatient.email).trim();
+        const cleanedTelefoonnummer = DOMPurify.sanitize(editedPatient.telefoonnummer).trim();
+        const cleanedGeboortedatum = DOMPurify.sanitize(editedPatient.geboortedatum).trim();
+        const cleanedVoorkeurVoeding = DOMPurify.sanitize(editedPatient.voorkeurVoeding).trim();
+        const cleanedRedenVanOpname = DOMPurify.sanitize(editedPatient.redenVanOpname).trim();
+        const cleanedGebruikersnaam = DOMPurify.sanitize(editedPatient.gebruikersnaam).trim();
+        const cleanedOpmerkingen = DOMPurify.sanitize(editedPatient.opmerkingen).trim();
 
         if (!/^\d{11}$/.test(cleanedRijksregisternummer)) {
             newErrors.rijksregisternummer = 'National registration number must be 11 digits';
@@ -54,7 +53,7 @@ export const usePatientForm = (initialPatient: Patient) => {
         if (new Date(cleanedGeboortedatum) > new Date()) {
             newErrors.geboortedatum = 'Date of birth cannot be in the future';
         }
-        if (!['standaard', 'vegetarisch', 'suikervrij'].includes(cleanedVoorkeurVoeding)) {
+        if (!['Standard', 'Vegetarian', 'Sugarfree'].includes(cleanedVoorkeurVoeding)) {
             newErrors.voorkeurVoeding = 'Preferred food must be standaard, vegetarisch, or suikervrij';
         }
         if (cleanedRedenVanOpname.length > 200) {
@@ -64,8 +63,8 @@ export const usePatientForm = (initialPatient: Patient) => {
             newErrors.gebruikersnaam = 'Username cannot exceed 50 characters';
         }
 
-        if (cleanedOpmerkingen.length > 300) {
-            newErrors.cleanedOpmerkingen = 'Remarks cannot go over 300 characters';
+        if (cleanedOpmerkingen.length > 50) {
+            newErrors.cleanedOpmerkingen = 'Remarks cannot go over 50 characters';
         }
 
         setErrors(newErrors);

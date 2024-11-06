@@ -1,7 +1,7 @@
 import React from 'react';
 import DepartmentCard from '../../cards/DepartmentCard.tsx';
 import './DepartmentsPage.css';
-import {CircularProgress, useTheme} from "@mui/material";
+import {Skeleton, useTheme} from "@mui/material";
 import {useDepartments} from "../../../hooks/useDepartments.ts";
 
 const DepartmentsPage: React.FC = () => {
@@ -13,7 +13,16 @@ const DepartmentsPage: React.FC = () => {
     } = useDepartments();
 
     if (isDepartmentsLoading) {
-        return <CircularProgress color="info" size="6rem"/>;
+        return (
+            <div className="departments-page">
+                <div className="departments-container">
+                    {[...Array(2)].map((_, index) => (
+                        <Skeleton height={427.7} key={index} variant="rectangular"
+                                  className="department-card"/>
+                    ))}
+                </div>
+            </div>
+        );
     }
 
     if (isDepartmentsError) {

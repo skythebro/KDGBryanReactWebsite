@@ -3,11 +3,11 @@ import {Button, Card, CardContent, Fab, Tooltip, Typography, useTheme} from '@mu
 import {Room} from '../../model/Room.ts';
 import {Patient} from "../../model/Patient.ts";
 import {PatientMedication} from "../../model/PatientMedication.ts";
-import {useUser} from "../../hooks/UseUser.tsx";
+import {useUser} from "../../hooks/useUser.tsx";
 import {useNavigate} from 'react-router-dom';
 import {getSharedLogic} from '../utils/RoomLogicUtil.ts';
 import AddPatientDialog from '../pages/department/AddPatientDialog.tsx';
-import {handleAddPatientToRoom} from '../utils/PatientRoomHandlers.ts';
+import {handleAddPatientToRoom} from '../../handlers/PatientRoomHandlers.ts';
 import {User} from '../../context/UserContext.ts';
 import RestaurantIcon from '@mui/icons-material/Restaurant';
 import PatientIcon from "@mui/icons-material/Person";
@@ -76,7 +76,7 @@ const RoomCard: React.FC<RoomCardProps> = ({
         user,
         patient,
         room,
-        listMedications: medications,
+        medications: medications,
         patientNeedsHelp: patient?.hulpNodig || false,
         navigate,
         settings
@@ -84,13 +84,13 @@ const RoomCard: React.FC<RoomCardProps> = ({
 
     return (
         <div style={{
-            backgroundColor: theme.palette.background.default,
+            backgroundColor: theme.palette.background.paper,
             border: '5px solid ' + borderColor,
             padding: '30px 30px 25px 30px',
             borderRadius: '10px'
         }}>
             <Card sx={{
-                backgroundColor: theme.palette.background.default,
+                backgroundColor: theme.palette.background.paper,
                 position: 'relative',
                 height: '100%',
                 boxShadow: '0px 4px 8px rgba(0, 0, 0, 0.3)'
@@ -100,14 +100,16 @@ const RoomCard: React.FC<RoomCardProps> = ({
                     <Typography variant="h5">
                         <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
                             <span style={{display: 'flex', alignItems: 'center'}}>
-                                <span style={{
-                                    marginBottom: '4px',
-                                    display: 'inline-flex',
-                                    verticalAlign: 'middle',
-                                    color: 'orange'
-                                }}>
-                                    {getRoomTypeIcon(room.type)}
-                                </span>
+                                <Tooltip title={room.type}>
+                                    <span style={{
+                                        marginBottom: '4px',
+                                        display: 'inline-flex',
+                                        verticalAlign: 'middle',
+                                        color: 'orange'
+                                    }}>
+                                        {getRoomTypeIcon(room.type)}
+                                    </span>
+                                </Tooltip>
                                 {room.name}
                                 <span style={{
                                     width: '10px',
@@ -126,34 +128,58 @@ const RoomCard: React.FC<RoomCardProps> = ({
                                         verticalAlign: 'middle',
                                         color: patient ? 'red' : 'green'
                                     }}>
-                                        <Tooltip title={patient ? "Remove patient from room" : "Add patient to room"}>
-                                        {patient ? (
-                                            <Fab
-                                                style={{backgroundColor: 'red'}}
-                                                color="primary"
-                                                aria-label="remove"
-                                                onClick={async () => {
-                                                    await handleRemovePatientFromRoom(patient, room);
-                                                }}
-                                                sx={{marginLeft: '10px'}}
-                                            >
-                                                <ExitToAppIcon/>
-                                            </Fab>
-                                        ) : (
-                                            <Fab
-                                                style={{backgroundColor: 'green'}}
-                                                color="primary"
-                                                aria-label="add"
-                                                onClick={async () => {
-                                                    await handleAddPatientToRoom(setIsModalOpen);
-                                                }}
-                                                sx={{marginLeft: '10px'}}
-                                            >
-                                                <AddCircleIcon/>
-                                            </Fab>
-                                        )}
+                                        <Tooltip
+                                            title={patient ? "Remove patient from room" : (patients.length === 0 ? "No patients to add" : "Add patient to room")}
+                                            disableInteractive
+                                        >
+                                        <span>
+                                            {patient ? (
+                                                <Fab
+                                                    color="primary"
+                                                    aria-label="remove"
+                                                    onClick={async () => {
+                                                        await handleRemovePatientFromRoom(patient, room);
+                                                    }}
+                                                    sx={{
+                                                        marginLeft: '10px',
+                                                        transition: 'transform 0.3s, box-shadow 0.3s',
+                                                        backgroundColor: 'red',
+                                                        '&:hover': {
+                                                            transform: 'translateY(-2px)',
+                                                            boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.5)',
+                                                            backgroundColor: '#da0000',
+                                                        },
+                                                    }}
+                                                >
+                                                    <ExitToAppIcon/>
+                                                </Fab>
+                                            ) : (
+                                                <Fab
+                                                    color="primary"
+                                                    aria-label="add"
+                                                    onClick={async () => {
+                                                        if (patients.length > 0) {
+                                                            await handleAddPatientToRoom(setIsModalOpen);
+                                                        }
+                                                    }}
+                                                    sx={{
+                                                        marginLeft: '10px',
+                                                        transition: 'transform 0.3s, box-shadow 0.3s',
+                                                        backgroundColor: patients.length === 0 ? 'grey' : '#00a500',
+                                                        '&:hover': {
+                                                            transform: 'translateY(-2px)',
+                                                            boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.5)',
+                                                            backgroundColor: 'green',
+                                                        },
+                                                    }}
+                                                    disabled={patients.length === 0}
+                                                >
+                                                    <AddCircleIcon/>
+                                                </Fab>
+                                            )}
+                                        </span>
                                     </Tooltip>
-                                    </span>
+                                </span>
                                 )}
                             </span>
                         </div>
@@ -197,8 +223,19 @@ const RoomCard: React.FC<RoomCardProps> = ({
                                     </span>
                                 </Typography>
                             )}
-                            <Button variant="contained" color="primary" sx={{marginTop: '10px'}}
-                                    onClick={handleViewProfile}>
+                            <Button
+                                variant="contained"
+                                color="primary"
+                                sx={{
+                                    marginTop: '10px',
+                                    transition: 'transform 0.3s, box-shadow 0.3s',
+                                    '&:hover': {
+                                        transform: 'translateY(-2px)',
+                                        boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.7)',
+                                    },
+                                }}
+                                onClick={handleViewProfile}
+                            >
                                 View room
                             </Button>
                         </>

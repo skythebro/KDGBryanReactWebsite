@@ -15,10 +15,10 @@ import {
 } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import SaveIcon from "@mui/icons-material/Save";
-import {useUser} from '../../hooks/UseUser';
-import './Settings.css';
+import {useUser} from '../../hooks/useUser.tsx';
+import './SettingsPage.css';
 import {SelectChangeEvent} from '@mui/material/Select';
-import useLocalStorage from '../../hooks/useLocalStorage';
+import useLocalStorage from '../../hooks/useLocalStorage.ts';
 import {SettingsModel} from "../../model/SettingsModel.ts";
 
 const SettingsPage: React.FC = () => {
@@ -279,7 +279,7 @@ const SettingsPage: React.FC = () => {
                         name="far"
                         value={tempSettings.medicationWarningThresholds.far}
                         onChange={handleSliderChange('far')}
-                        min={10}
+                        min={60}
                         max={180}
                         valueLabelDisplay="auto"
                         sx={{

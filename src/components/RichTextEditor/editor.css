@@ -1,0 +1,76 @@
+.editor {
+    height: 260px;
+}
+
+.ql-toolbar .ql-picker-label:hover,
+.ql-toolbar .ql-picker-item:hover,
+.ql-toolbar .ql-picker-label.ql-active,
+.ql-toolbar .ql-picker-item.ql-active {
+    color: #1e90ff !important;
+}
+
+.ql-toolbar .ql-picker-label:hover .ql-stroke,
+.ql-toolbar .ql-picker-item:hover .ql-stroke,
+.ql-toolbar .ql-picker-label.ql-active .ql-stroke,
+.ql-toolbar .ql-picker-item.ql-active .ql-stroke {
+    stroke: #1e90ff !important;
+}
+
+.ql-toolbar .ql-picker-label {
+    color: #757575 !important;
+}
+
+.ql-snow .ql-stroke {
+    stroke: #757575 !important;
+}
+
+.ql-toolbar button .ql-fill {
+    fill: #757575 !important;
+}
+
+.ql-toolbar button:hover .ql-fill,
+.ql-toolbar button.ql-active .ql-fill {
+    fill: #1e90ff !important;
+}
+
+.ql-toolbar button:hover .ql-stroke,
+.ql-toolbar button.ql-active .ql-stroke {
+    stroke: #1e90ff !important;
+}
+
+.ql-editor h1,
+.ql-editor h2,
+.ql-editor h3,
+.ql-editor h4,
+.ql-editor h5,
+.ql-editor h6 {
+    font-weight: normal;
+}
+
+.ql-editor .ql-bold {
+    font-weight: bold;
+}
+
+.ql-toolbar button[title] {
+    position: relative;
+}
+
+.ql-toolbar button[title]::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: #fff;
+    padding: 5px;
+    border-radius: 3px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.ql-toolbar button[title]:hover::after {
+    opacity: 1;
+}

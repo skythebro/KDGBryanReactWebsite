@@ -7,7 +7,7 @@ import DoctorIcon from "@mui/icons-material/LocalHospital";
 import LogoutIcon from "@mui/icons-material/Logout";
 import ListIcon from "@mui/icons-material/List";
 
-import {useUser} from "./UseUser.tsx";
+import {useUser} from "./useUser.tsx";
 
 interface MenuItem {
     label: string;

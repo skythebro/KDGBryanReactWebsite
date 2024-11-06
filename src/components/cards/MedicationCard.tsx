@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {
-    Button,
+    Box,
     Card,
     CardContent,
     Fab,
@@ -16,8 +16,10 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import SaveIcon from '@mui/icons-material/Save';
 import {PatientMedication} from '../../model/PatientMedication.ts';
-import {useUser} from "../../hooks/UseUser.tsx";
+import {useUser} from "../../hooks/useUser.tsx";
 import {useMedications} from "../../hooks/useMedications.ts";
+import VaccinesIcon from '@mui/icons-material/Vaccines';
+
 
 interface MedicationCardProps {
     med: PatientMedication;
@@ -68,8 +70,13 @@ const MedicationCard: React.FC<MedicationCardProps> = ({
 
     if (user) {
         return (
-            <Card key={med.id} sx={{maxWidth: '500px', position: 'relative'}}>
-                <CardContent sx={{padding: '16px 97px 0 16px'}}>
+            <Card key={med.id} sx={{minWidth: "400px", maxWidth: '500px', position: 'relative'}}>
+                <CardContent sx={{
+                    padding: {
+                        xs: '16px 64px 0 16px',
+                        sm: '16px 97px 0 16px'
+                    }
+                }}>
                     {isEditMode && user.role === 'doctor' ? (
                         <>
                             <FormControl fullWidth margin="normal">
@@ -119,6 +126,7 @@ const MedicationCard: React.FC<MedicationCardProps> = ({
                             />
                             <Tooltip title="Save">
                                 <Fab
+                                    size="small"
                                     color="primary"
                                     onClick={handleSave}
                                     sx={{marginTop: '16px'}}
@@ -130,7 +138,7 @@ const MedicationCard: React.FC<MedicationCardProps> = ({
                     ) : (
                         <>
                             <Typography
-                                variant="body1"><b>PatientMedication</b>: {med.type}, {med.hoeveelheid}mg</Typography>
+                                variant="body1"><b>Medication</b>: {med.type}, {med.hoeveelheid}mg</Typography>
                             <Typography variant="body1"><b>Daily Time of
                                 Administration</b>: {med.dagelijksTijdstipVanToediening}</Typography>
                             <Typography variant="body1"><b>Reason for admission</b>: {med.reden}</Typography>
@@ -142,36 +150,52 @@ const MedicationCard: React.FC<MedicationCardProps> = ({
                         </>
                     )}
                     {(user.role === 'nurse' || user.role === 'doctor') && !isEditMode && (
-                        <Button
-                            variant="contained"
-                            color="primary"
-                            onClick={() => handleMedicationAdministered(med.id)}
-                            disabled={!needsAdministering}
-                        >
-                            {needsAdministering ? 'Administer patients Medication' : 'Patients medication Already Administered'}
-                        </Button>
-                    )}
-                    {user.role === 'doctor' && !isEditMode && (
-                        <>
-                            <Tooltip title="Remove patients medication">
+                        <Box sx={{
+                            position: 'absolute',
+                            top: '10px',
+                            right: '10px',
+                            display: 'flex',
+                            gap: '10px',
+                            flexDirection: {xs: 'column', sm: 'row'},
+                        }}>
+                            <Tooltip
+                                title={needsAdministering ? 'Administer patients Medication' : 'Patients medication Already Administered'}
+                                disableInteractive
+                            >
+                            <span>
                                 <Fab
-                                    color="error"
-                                    sx={{position: 'absolute', top: '10px', right: '10px'}}
-                                    onClick={() => handleRemoveMedication(med.id)}
-                                >
-                                    <DeleteIcon/>
-                                </Fab>
-                            </Tooltip>
-                            <Tooltip title="Update patients medication">
-                                <Fab
+                                    size="small"
                                     color="primary"
-                                    sx={{position: 'absolute', top: '10px', right: '80px'}}
-                                    onClick={() => setIsEditMode(!isEditMode)}
+                                    onClick={() => handleMedicationAdministered(med.id)}
+                                    disabled={!needsAdministering}
                                 >
-                                    <EditIcon/>
+                                    <VaccinesIcon/>
                                 </Fab>
+                            </span>
                             </Tooltip>
-                        </>
+                            {user.role === 'doctor' && (
+                                <>
+                                    <Tooltip title="Update patients medication">
+                                        <Fab
+                                            size="small"
+                                            color="primary"
+                                            onClick={() => setIsEditMode(!isEditMode)}
+                                        >
+                                            <EditIcon/>
+                                        </Fab>
+                                    </Tooltip>
+                                    <Tooltip title="Remove patients medication">
+                                        <Fab
+                                            size="small"
+                                            color="error"
+                                            onClick={() => handleRemoveMedication(med.id)}
+                                        >
+                                            <DeleteIcon/>
+                                        </Fab>
+                                    </Tooltip>
+                                </>
+                            )}
+                        </Box>
                     )}
                 </CardContent>
             </Card>

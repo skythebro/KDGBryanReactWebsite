@@ -217,7 +217,8 @@
       "geslacht": "male",
       "voorkeurVoeding": "standaard",
       "redenVanOpname": "Heart surgery",
-      "hulpNodig": true
+      "hulpNodig": true,
+      "opmerkingen": "test"
     },
     {
       "id": 2,
@@ -229,7 +230,7 @@
       "adres": "JaneStreet 2, 2000 Janestad",
       "rijksregisternummer": "23.45.67.890.12",
       "geboortedatum": "1990-02-02",
-      "geslacht": "vrouw",
+      "geslacht": "female",
       "voorkeurVoeding": "vegetarisch",
       "redenVanOpname": "Arrhythmia",
       "hulpNodig": false
@@ -244,7 +245,7 @@
       "adres": "AliceStreet 3, 3000 Alicetown",
       "rijksregisternummer": "34.56.78.901.23",
       "geboortedatum": "1975-03-03",
-      "geslacht": "vrouw",
+      "geslacht": "male",
       "voorkeurVoeding": "suikervrij",
       "redenVanOpname": "Stroke",
       "hulpNodig": false
@@ -295,7 +296,7 @@
       "hulpNodig": false
     }
   ],
-  "medications": [
+  "patientMedications": [
     {
       "id": 1,
       "patientId": 1,
@@ -357,6 +358,41 @@
       "dagelijksTijdstipVanToediening": "09:00",
       "reden": "Seizure control",
       "laatstEffectiefToegediend": "2024-11-01T08:56:50.520Z"
+    },
+    {
+      "id": 8,
+      "type": "Aspirin",
+      "hoeveelheid": 500,
+      "dagelijksTijdstipVanToediening": "16:00",
+      "reden": "test",
+      "laatstEffectiefToegediend": "2024-11-05T15:48:00.000Z"
     }
-  ]
+  ],
+  "medications": [
+    {
+      "id": 1,
+      "type": "Aspirin"
+    },
+    {
+      "id": 3,
+      "type": "Beta Blocker"
+    },
+    {
+      "id": 4,
+      "type": "Amiodarone"
+    },
+    {
+      "id": 5,
+      "type": "Clopidogrel"
+    },
+    {
+      "id": 6,
+      "type": "Levetiracetam"
+    },
+    {
+      "id": 7,
+      "type": "Lamotrigine"
+    }
+  ],
+  "notes": []
 }
